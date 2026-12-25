@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Adaptive VLA：面向硬件偏移的测试时自适应 VLA | 具身智能每日精读 (2026-12-25)</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="article-wrap">
+    <div class="back-bar">
+      <a class="back-link" href="../../index.html?date=2026-12-25">← 返回 2026-12-25 每日列表</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </div>
+
+    <header class="article-hero">
+      <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">灵巧手</span></div>
+      <h1>Self-Adaptive VLA：面向硬件偏移的测试时自适应 VLA</h1>
+      <p class="en-title">Self-Adaptive VLA: Self-Adaptive VLA for Robust Robot Deployment</p>
+      <div class="meta-list">
+        <div><strong>arXiv / ID：</strong>2609.30092（发布时间：2026-09）</div>
+        <div><strong>作者：</strong>Hongxin Zhang, Chunru Lin, Tsun-Hsuan Wang, Zhenjia Xu, Chuang Gan</div>
+        <div><strong>机构：</strong>UMass Amherst · Genesis AI</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge-endorse">🏛 背书：UMass Amherst Chuang Gan 团队 + Genesis AI，真机双臂/灵巧手硬件偏移恢复 &gt;80%</div>
+        <div class="badge-exp">🧪 实验亮点：4 项高精度双臂/灵巧手真机任务 | 硬件偏移下恢复 &gt;80% 性能</div>
+      </div>
+      <div class="link-bar"><a class="link-chip" href="https://arxiv.org/abs/2609.30092" target="_blank" rel="noopener">📄 arXiv 原文</a><a class="link-chip" href="https://icefoxzhx.github.io/self-adaptive-vla" target="_blank" rel="noopener">🌐 项目主页</a></div>
+    </header>
+
+    <section class="section-card">
+      <h2>一句话总结（TL;DR）</h2>
+      <p>直击 VLA 部署时因机械磨损、标定漂移或执行器偏置导致的脆弱性：通过轻量级即插即用上下文编码器将历史试错轨迹编码为潜变量，经 AdaLN 调制冻结策略主干，在严重硬件偏移下零样本恢复超 80% 性能。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 核心问题与动机</h2>
+      <p>现有 VLA 本质上是“无记忆（memoryless）”的：部署到真实产线或新工位时，哪怕出现轻微的关节编码器零点漂移、连杆磨损或执行器偏置，策略就会在同一错误上反复失败，无法像人类一样根据前一次试错即时微调手感。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>2. 方法架构与关键创新</h2>
+      <ul><li>即插即用上下文编码器（Plug-in Context Encoder）：将近期真机交互轨迹（视觉、本体感觉、执行动作）压缩为紧凑的潜上下文 Token，无需改动底层 VLA 结构。</li><li>AdaLN 动态调制冻结主干：利用自适应层归一化（Adaptive Layer Normalization）将上下文 Token 注入冻结的 VLA 策略主干，实现在线隐式误差补偿。</li><li>失败轨迹集成自适应：迁移至未标定新工位时，仅需将少量失败试错产生的上下文 Token 进行集成，即可驱动策略在后续回合中快速纠偏。</li></ul>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 实验设置与核心定量结果</h2>
+      <ul><li>在四项对精度要求极高的真机双臂（Bimanual）与灵巧手操作任务上进行评估，人为注入显著硬件偏移与标定误差。</li><li>Self-Adaptive VLA 成功恢复了基础策略超过 80% 的原始性能，而标准无记忆 VLA 几乎完全失效。</li><li>在跨未标定新工位迁移实验中，展示了基于自身失败历史快速零样本纠偏的能力。</li></ul>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 开源代码与复现要点</h2>
+      <p>已发布项目主页与演示（icefoxzhx.github.io/self-adaptive-vla）。由于采用“冻结 VLA 主干 + 轻量 AdaLN 插件”的后训练范式，显存与数据开销可控，极适合真机落地团队集成。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>5. 局限性与研究启发</h2>
+      <ul><li>启发 1：真实机器人部署的“最后一公里”往往死于标定漂移与硬件个体差异，测试时上下文自适应（Test-Time In-Context Adaptation）是极具实用价值的工程解法。</li><li>启发 2：将“失败轨迹”转化为实时推理条件，把传统令人头疼的部署失败直接变成了免费的系统辨识信号。</li></ul>
+    </section>
+
+    <nav class="pager">
+      <a href="vla-delta-physical-state-transition.html">← 上一篇：VLA-Δ：面向 VLA 的显式物理状态转移学习</a>
+      <span></span>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>具身智能每日精选 | Embodied AI Daily Research</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>🤖 具身智能每日精选 · Embodied AI Daily</h1>
+        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 1 天 · 7 篇）</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </header>
+
+    <section class="controls">
+      <div class="control-row" id="date-bar">
+        <span class="control-label">日期：</span>
+        <button class="pill active" data-date="2026-12-25">2026-12-25 (7)</button><button class="pill" data-date="ALL">全部日期</button>
+      </div>
+      <div class="control-row" id="tag-bar">
+        <span class="control-label">方向：</span>
+        <button class="pill active" data-tag="ALL">全部方向</button><button class="pill" data-tag="具身智能">具身智能</button><button class="pill" data-tag="机械臂操作">机械臂操作</button><button class="pill" data-tag="灵巧手">灵巧手</button><button class="pill" data-tag="Agent/Harness">Agent/Harness</button><button class="pill" data-tag="VLA/WAM/JEPA">VLA/WAM/JEPA</button>
+      </div>
+      <div class="control-row">
+        <input id="search-input" class="search-input" type="search" placeholder="搜索论文标题、机构、关键词（如 VLA、JEPA、灵巧手、Harness、π0.5）..." />
+      </div>
+    </section>
+
+    <main id="content">
+      
+    <section class="day-section" data-section-date="2026-12-25">
+      <div class="day-header">
+        <h2 class="day-title">📅 2026-12-25 精选论文与项目</h2>
+        <span class="day-count">共 7 篇</span>
+      </div>
+      <div class="day-summary"><strong>今日导读：</strong>本期精选 7 篇具备强机构背书与扎实真机/基准实验验证的具身智能前沿工作，重点聚焦：实时延迟约束下的具身评测基准（RUABench）、零权重更新的递归自进化 Harness（Embodied-Harness）、跨异构数据源的人形灵巧全身操作（Σ-0）、极简冻结特征世界动作模型（FAR）与紧凑潜空间 JEPA 策略（La-JEPA），以及面向真机部署鲁棒性的物理状态转移（VLA-Δ）与测试时自适应 VLA（Self-Adaptive VLA）。</div>
+      <div class="grid">
+      <article class="card" data-tags="Agent/Harness|具身智能|机械臂操作|灵巧手" data-search="ruabench: benchmarking robot-use agents under real-time dynamic manipulation constraints ruabench：实时动态约束下的具身 agent 基准 ruabench team (tsinghua university, tencent robotics x, sharpa, infinigence ai, striding ai, xspark ai et al.) 清华大学 tencent robotics x sharpa infinigence ai 首次将物理仿真时间与大模型推理墙钟延迟强绑定，提出 73 个动态操作场景（覆盖单/双臂夹爪与灵巧手），系统揭示现有 robot-use agent 在真机实时节拍下“推理越深、响应越慢、成功率断崖式下跌”的核心瓶颈。 20+ 顶尖高校与产业机器人实验室联合开源（清华 + 腾讯 robotics x 等） 73 动态任务 × 4 构型 × 4 实时延迟档位 agent/harness 具身智能 机械臂操作 灵巧手">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span><span class="tag">灵巧手</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/ruabench-robot-use-agent-benchmark.html">RUABench：实时动态约束下的具身 Agent 基准</a></h3>
+          <p class="card-title-en">RUABench: Benchmarking Robot-Use Agents under Real-Time Dynamic Manipulation Constraints</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 20+ 顶尖高校与产业机器人实验室联合开源（清华 + 腾讯 Robotics X 等）</div>
+            <div class="badge-exp">🧪 73 动态任务 × 4 构型 × 4 实时延迟档位</div>
+          </div>
+          <p class="card-tldr">首次将物理仿真时间与大模型推理墙钟延迟强绑定，提出 73 个动态操作场景（覆盖单/双臂夹爪与灵巧手），系统揭示现有 Robot-Use Agent 在真机实时节拍下“推理越深、响应越慢、成功率断崖式下跌”的核心瓶颈。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.25287" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/ruabench-robot-use-agent-benchmark.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|具身智能|机械臂操作" data-search="σ-0: learning humanoid dexterous whole-body manipulation from any demonstration σ-0：从任意异构演示学习人形灵巧全身操作 sheng yin*, rui li*, jiabao tang*, yingzhu wang, hanfang liang, qingyao xu, zibo zhou, jiayue du, weixin li, yue hu, yunhong wang, siheng chen 上海交通大学 北京航空航天大学 北京中关村学院 密歇根大学 打破硬件绑定与动作空间隔离：通过直接监督“达成的几何姿态”（头/根/手腕位姿 + 10 指尖位置）并配对统一全身控制器，使人形灵巧操作策略能直接混合人类动捕、异构遥操与公开数据集联合训练。 上交 siheng chen 团队 + 北航 + 密歇根大学联合出品，unitree g1 真机验证 unitree g1 真机：分布内 53.3%→83.3%，未见物体 8.3%→61.7% 灵巧手 具身智能 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/sigma-0-humanoid-dexterous-whole-body-manipulation.html">Σ-0：从任意异构演示学习人形灵巧全身操作</a></h3>
+          <p class="card-title-en">Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 上交 Siheng Chen 团队 + 北航 + 密歇根大学联合出品，Unitree G1 真机验证</div>
+            <div class="badge-exp">🧪 Unitree G1 真机：分布内 53.3%→83.3%，未见物体 8.3%→61.7%</div>
+          </div>
+          <p class="card-tldr">打破硬件绑定与动作空间隔离：通过直接监督“达成的几何姿态”（头/根/手腕位姿 + 10 指尖位置）并配对统一全身控制器，使人形灵巧操作策略能直接混合人类动捕、异构遥操与公开数据集联合训练。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.18396" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/shengyin1224/sigma0-humanoid" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/sigma-0-humanoid-dexterous-whole-body-manipulation.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="a simple world action model (far: feature-to-action regression) far：极简冻结特征回归的世界动作模型 haodong li, shaoteng liu, wei huang, tianyu wang, chongjian ge, shuai yang, chenzhi liu, zanyi wang, xi chen, xiaojuan qi, yukang chen, zhe lin, manmohan chandraker uc san diego adobe research 犀利质疑当前 wam 中“未来视频想象 + 视觉主干微调 + 迭代扩散去噪”的必要性：提出仅用冻结预训练视觉特征 + 单步 l1 回归的极简配方 far，h100 推理仅 5.7ms，动态传送带真机抓取以 60% 完胜 fastwam 与 π0.5（均为 0%）。 ucsd manmohan chandraker 组 + adobe research，含高速传送带真机对比 π0.5 libero 98.5% | robotwin 2.0 93.0% | 真机传送带 60% vs π0.5 0% | 5.7ms 延迟 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/far-a-simple-world-action-model.html">FAR：极简冻结特征回归的世界动作模型</a></h3>
+          <p class="card-title-en">A Simple World Action Model (FAR: Feature-to-Action Regression)</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UCSD Manmohan Chandraker 组 + Adobe Research，含高速传送带真机对比 π0.5</div>
+            <div class="badge-exp">🧪 LIBERO 98.5% | RoboTwin 2.0 93.0% | 真机传送带 60% vs π0.5 0% | 5.7ms 延迟</div>
+          </div>
+          <p class="card-tldr">犀利质疑当前 WAM 中“未来视频想象 + 视觉主干微调 + 迭代扩散去噪”的必要性：提出仅用冻结预训练视觉特征 + 单步 L1 回归的极简配方 FAR，H100 推理仅 5.7ms，动态传送带真机抓取以 60% 完胜 FastWAM 与 π0.5（均为 0%）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.04313" target="_blank" rel="noopener">arXiv</a><a href="https://haodong2000.github.io/FAR/" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/far-a-simple-world-action-model.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|机械臂操作|具身智能" data-search="embodied-harness: towards recursive self-improvement for robotic manipulation embodied-harness：面向机械臂操作的递归自进化 harness zhenxuan fan, zhuoya wang, yuqian yuan, wenqiao zhang, juncheng li, jun xiao, siliang tang, yueting zhuang 浙江大学 (zju-real) 华中科技大学 不微调任何模型权重，通过“actor-reflector 双智能体 + 分层记忆 + 证据驱动反思”实现具身操作 harness 的递归自进化，在真机 3 项操作任务上达到 96.7% 平均成功率。 浙大庄越挺/汤斯亮团队（zju-real），三基准 + 真机 96.7% 验证 robotwin 2.0 82.4% | rmbench 94.4% | 真机 3 任务平均 96.7% agent/harness 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/embodied-harness-recursive-self-improvement.html">Embodied-Harness：面向机械臂操作的递归自进化 Harness</a></h3>
+          <p class="card-title-en">Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 浙大庄越挺/汤斯亮团队（ZJU-REAL），三基准 + 真机 96.7% 验证</div>
+            <div class="badge-exp">🧪 RoboTwin 2.0 82.4% | RMBench 94.4% | 真机 3 任务平均 96.7%</div>
+          </div>
+          <p class="card-tldr">不微调任何模型权重，通过“Actor-Reflector 双智能体 + 分层记忆 + 证据驱动反思”实现具身操作 Harness 的递归自进化，在真机 3 项操作任务上达到 96.7% 平均成功率。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2611.27689" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/ZJU-REAL" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/embodied-harness-recursive-self-improvement.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="la-jepa: compact robot policies with latent world modeling la-jepa：基于 v-jepa 2.1 潜空间世界建模的紧凑机器人策略 mateo clémente, george z. xue, amin abyaneh, liheng ma, rui heng yang, tongtong cao, zhanguang zhang, yingxue zhang 华为技术 多伦多大学 麦吉尔大学 mila 抛弃臃肿的 vlm 与像素级视频生成骨干，在预训练 v-jepa 2.1 特征空间中从零训练紧凑的世界-动作 transformer（训练期联合预测未来潜特征与动作，推理期仅输出动作），速度比 fast-wam 快 2–5 倍且真机追平 π0.5。 mila + 多伦多大学 + 麦吉尔 + 华为联合研究，无具身预训练达 sota 且真机媲美 π0.5 比 fast-wam/faster-wam 快 2–5× | 真机长程/接触任务媲美 π0.5 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/la-jepa-compact-robot-policies.html">La-JEPA：基于 V-JEPA 2.1 潜空间世界建模的紧凑机器人策略</a></h3>
+          <p class="card-title-en">La-JEPA: Compact Robot Policies with Latent World Modeling</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Mila + 多伦多大学 + 麦吉尔 + 华为联合研究，无具身预训练达 SOTA 且真机媲美 π0.5</div>
+            <div class="badge-exp">🧪 比 Fast-WAM/Faster-WAM 快 2–5× | 真机长程/接触任务媲美 π0.5</div>
+          </div>
+          <p class="card-tldr">抛弃臃肿的 VLM 与像素级视频生成骨干，在预训练 V-JEPA 2.1 特征空间中从零训练紧凑的世界-动作 Transformer（训练期联合预测未来潜特征与动作，推理期仅输出动作），速度比 Fast-WAM 快 2–5 倍且真机追平 π0.5。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2611.08156" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-25/la-jepa-compact-robot-policies.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="vla-δ: learning physical state transition for vision-language-action models vla-δ：面向 vla 的显式物理状态转移学习 qi lu, jiarun li, ce zhang, miao pan, yi pan, xu wang, wenqi zhang, xuhong zhang 浙江大学 (zju-omniai) 针对 vla 直接拟合“观测→动作”易陷入记忆陷阱的问题，vla-δ 在预训练阶段引入结构化状态转移槽、稠密光流与未来状态文本差分作为显式监督，推理零开销且真机操作超越 π0.5。 浙大 zju-omniai 开源，484 小时 / 2400 万帧预训练，真机超越 π0.5 484h 预训练 | 零推理额外开销 | 真机超越 π0.5 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/vla-delta-physical-state-transition.html">VLA-Δ：面向 VLA 的显式物理状态转移学习</a></h3>
+          <p class="card-title-en">VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 浙大 ZJU-OmniAI 开源，484 小时 / 2400 万帧预训练，真机超越 π0.5</div>
+            <div class="badge-exp">🧪 484h 预训练 | 零推理额外开销 | 真机超越 π0.5</div>
+          </div>
+          <p class="card-tldr">针对 VLA 直接拟合“观测→动作”易陷入记忆陷阱的问题，VLA-Δ 在预训练阶段引入结构化状态转移槽、稠密光流与未来状态文本差分作为显式监督，推理零开销且真机操作超越 π0.5。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2610.21306" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/ZJU-OmniAI/VLA-Delta" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/vla-delta-physical-state-transition.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|灵巧手" data-search="self-adaptive vla: self-adaptive vla for robust robot deployment self-adaptive vla：面向硬件偏移的测试时自适应 vla hongxin zhang, chunru lin, tsun-hsuan wang, zhenjia xu, chuang gan umass amherst genesis ai 直击 vla 部署时因机械磨损、标定漂移或执行器偏置导致的脆弱性：通过轻量级即插即用上下文编码器将历史试错轨迹编码为潜变量，经 adaln 调制冻结策略主干，在严重硬件偏移下零样本恢复超 80% 性能。 umass amherst chuang gan 团队 + genesis ai，真机双臂/灵巧手硬件偏移恢复 &gt;80% 4 项高精度双臂/灵巧手真机任务 | 硬件偏移下恢复 &gt;80% 性能 vla/wam/jepa 机械臂操作 灵巧手">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">灵巧手</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/self-adaptive-vla-robust-deployment.html">Self-Adaptive VLA：面向硬件偏移的测试时自适应 VLA</a></h3>
+          <p class="card-title-en">Self-Adaptive VLA: Self-Adaptive VLA for Robust Robot Deployment</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UMass Amherst Chuang Gan 团队 + Genesis AI，真机双臂/灵巧手硬件偏移恢复 &gt;80%</div>
+            <div class="badge-exp">🧪 4 项高精度双臂/灵巧手真机任务 | 硬件偏移下恢复 &gt;80% 性能</div>
+          </div>
+          <p class="card-tldr">直击 VLA 部署时因机械磨损、标定漂移或执行器偏置导致的脆弱性：通过轻量级即插即用上下文编码器将历史试错轨迹编码为潜变量，经 AdaLN 调制冻结策略主干，在严重硬件偏移下零样本恢复超 80% 性能。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2609.30092" target="_blank" rel="noopener">arXiv</a><a href="https://icefoxzhx.github.io/self-adaptive-vla" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/self-adaptive-vla-robust-deployment.html">进入精读 →</a>
+        </div>
+      </article></div>
+    </section>
+    </main>
+    <div id="empty-state" class="empty-state" style="display:none;">当前筛选条件下暂无匹配论文，请切换日期或清空关键词。</div>
+  </div>
+
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      let activeDate = params.get('date') || '2026-12-25';
+      let activeTag = 'ALL';
+      let query = '';
+
+      const dateBtns = Array.from(document.querySelectorAll('#date-bar .pill'));
+      const tagBtns = Array.from(document.querySelectorAll('#tag-bar .pill'));
+      const searchInput = document.getElementById('search-input');
+      const sections = Array.from(document.querySelectorAll('.day-section'));
+      const emptyEl = document.getElementById('empty-state');
+
+      if (!dateBtns.some(b => b.dataset.date === activeDate)) {
+        activeDate = '2026-12-25';
+      }
+
+      function applyFilters() {
+        dateBtns.forEach(b => b.classList.toggle('active', b.dataset.date === activeDate));
+        tagBtns.forEach(b => b.classList.toggle('active', b.dataset.tag === activeTag));
+
+        let visibleTotal = 0;
+        sections.forEach(sec => {
+          const matchDate = (activeDate === 'ALL' || sec.dataset.sectionDate === activeDate);
+          if (!matchDate) {
+            sec.style.display = 'none';
+            return;
+          }
+          let secVisible = 0;
+          sec.querySelectorAll('.card').forEach(card => {
+            const tags = (card.dataset.tags || '').split('|');
+            const blob = card.dataset.search || '';
+            const okTag = (activeTag === 'ALL' || tags.includes(activeTag));
+            const okQ = (!query || blob.includes(query));
+            const show = okTag && okQ;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) secVisible++;
+          });
+          sec.style.display = secVisible > 0 ? 'block' : 'none';
+          visibleTotal += secVisible;
+        });
+        emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
+      }
+
+      dateBtns.forEach(btn => btn.addEventListener('click', () => {
+        activeDate = btn.dataset.date;
+        applyFilters();
+      }));
+      tagBtns.forEach(btn => btn.addEventListener('click', () => {
+        activeTag = btn.dataset.tag;
+        applyFilters();
+      }));
+      searchInput.addEventListener('input', e => {
+        query = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

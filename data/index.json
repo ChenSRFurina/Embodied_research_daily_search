@@ -1,0 +1,49 @@
+{
+  "days": [
+    "2026-12-25"
+  ],
+  "papers": [
+    {
+      "id": "2612.25287",
+      "slug": "ruabench-robot-use-agent-benchmark",
+      "title": "RUABench: Benchmarking Robot-Use Agents under Real-Time Dynamic Manipulation Constraints",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.18396",
+      "slug": "sigma-0-humanoid-dexterous-whole-body-manipulation",
+      "title": "Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.04313",
+      "slug": "far-a-simple-world-action-model",
+      "title": "A Simple World Action Model (FAR: Feature-to-Action Regression)",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2611.27689",
+      "slug": "embodied-harness-recursive-self-improvement",
+      "title": "Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2611.08156",
+      "slug": "la-jepa-compact-robot-policies",
+      "title": "La-JEPA: Compact Robot Policies with Latent World Modeling",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2610.21306",
+      "slug": "vla-delta-physical-state-transition",
+      "title": "VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2609.30092",
+      "slug": "self-adaptive-vla-robust-deployment",
+      "title": "Self-Adaptive VLA: Self-Adaptive VLA for Robust Robot Deployment",
+      "date": "2026-12-25"
+    }
+  ]
+}

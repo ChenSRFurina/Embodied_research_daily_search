@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-25",
+  "daily_summary": "本期精选 7 篇具备强机构背书与扎实真机/基准实验验证的具身智能前沿工作，重点聚焦：实时延迟约束下的具身评测基准（RUABench）、零权重更新的递归自进化 Harness（Embodied-Harness）、跨异构数据源的人形灵巧全身操作（Σ-0）、极简冻结特征世界动作模型（FAR）与紧凑潜空间 JEPA 策略（La-JEPA），以及面向真机部署鲁棒性的物理状态转移（VLA-Δ）与测试时自适应 VLA（Self-Adaptive VLA）。",
+  "papers": [
+    {
+      "id": "2612.25287",
+      "slug": "ruabench-robot-use-agent-benchmark",
+      "title": "RUABench: Benchmarking Robot-Use Agents under Real-Time Dynamic Manipulation Constraints",
+      "short_title": "RUABench：实时动态约束下的具身 Agent 基准",
+      "published": "2026-12",
+      "authors": "RUABench Team (Tsinghua University, Tencent Robotics X, Sharpa, Infinigence AI, Striding AI, Xspark AI et al.)",
+      "institutions": ["清华大学", "Tencent Robotics X", "Sharpa", "Infinigence AI"],
+      "tags": ["Agent/Harness", "具身智能", "机械臂操作", "灵巧手"],
+      "endorsement": "20+ 顶尖高校与产业机器人实验室联合开源（清华 + 腾讯 Robotics X 等）",
+      "experiment_badge": "73 动态任务 × 4 构型 × 4 实时延迟档位",
+      "tldr": "首次将物理仿真时间与大模型推理墙钟延迟强绑定，提出 73 个动态操作场景（覆盖单/双臂夹爪与灵巧手），系统揭示现有 Robot-Use Agent 在真机实时节拍下“推理越深、响应越慢、成功率断崖式下跌”的核心瓶颈。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.25287",
+        "project": "https://ruabench.github.io/",
+        "code": "https://github.com/RLinf/RUABench",
+        "dataset": "https://huggingface.co/datasets/RLinf/RUABench"
+      },
+      "deep_read": {
+        "motivation": "现有具身操作基准（如 LIBERO、CALVIN）在模型推理期间会冻结物理仿真时间，导致评测结果掩盖了 VLM/Agent 推理延迟对真实物理交互的致命影响。在传送带抓取、滚动物体拦截、热/化学过程干预等动态场景中，“晚一步就等于失败（late is the same as wrong）”。RUABench 旨在填补实时动态约束评测的空白。",
+        "method": [
+          "墙钟-仿真时间强耦合架构：仿真环境持续按真实物理时钟推进，Agent 的每次推理耗时直接消耗环境时间窗口。",
+          "四档渐进式时序压力模式：提供 Offline Execution（离线）、Online-Slow（1/8× 速）、Online-Medium（1/4× 速）以及 Online-Real-Time（1× 实时），定量拆解推理能力与延迟敏感度。",
+          "多构型全覆盖：涵盖 4 类机器人本体共 73 个动态任务配置（57 条独立工作流），包括 42 个单臂夹爪、8 个单臂灵巧手、18 个双臂夹爪与 5 个双臂灵巧手任务，横跨家居、物流与实验室场景。"
+        ],
+        "experiments": [
+          "对主流 VLM-based Robot-Use Agent 与端到端策略的系统评测表明：从 Offline 切换到 Online-Real-Time 后，几乎所有依赖多步慢思考的 Agent 成功率均出现剧烈下滑。",
+          "揭示了关键的 Reasoning vs. Responsiveness 权衡：在宽松时间模式下深度推理架构优势显著，但在 1× 实时约束下，同步阻塞式调用使其反而落后于更轻量的异步/反应式策略。",
+          "通过 5 个核心操作维度（抓取、追踪、时机干预、双臂协同、灵巧手精细操作）提供细粒度诊断指标，清晰定位系统瓶颈究竟来自视觉感知、规划推理还是控制频率。"
+        ],
+        "reproducibility": "完全开源评测框架、环境代码与 HuggingFace 数据集（RLinf/RUABench），支持自定义 Agent Harness 与异步推理管线接入，非常适合作为具身 Agent / VLA 系统的标准化压力测试集。",
+        "limitations_and_takeaways": [
+          "启发 1：未来具身 Agent/Harness 的核心工程方向必须是“快慢系统解耦（异步双环）”与“流式增量推理”，而非单纯堆叠同步 CoT 长度。",
+          "启发 2：在评估自家 VLA/WAM 模型时，除了报离线成功率，应同步报告在不同推理延迟（如 50ms / 200ms / 1s）下的性能衰减曲线。"
+        ]
+      }
+    },
+    {
+      "id": "2612.18396",
+      "slug": "sigma-0-humanoid-dexterous-whole-body-manipulation",
+      "title": "Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+      "short_title": "Σ-0：从任意异构演示学习人形灵巧全身操作",
+      "published": "2026-12-11",
+      "authors": "Sheng Yin*, Rui Li*, Jiabao Tang*, Yingzhu Wang, Hanfang Liang, Qingyao Xu, Zibo Zhou, Jiayue Du, Weixin Li, Yue Hu, Yunhong Wang, Siheng Chen",
+      "institutions": ["上海交通大学", "北京航空航天大学", "北京中关村学院", "密歇根大学"],
+      "tags": ["灵巧手", "具身智能", "机械臂操作"],
+      "endorsement": "上交 Siheng Chen 团队 + 北航 + 密歇根大学联合出品，Unitree G1 真机验证",
+      "experiment_badge": "Unitree G1 真机：分布内 53.3%→83.3%，未见物体 8.3%→61.7%",
+      "tldr": "打破硬件绑定与动作空间隔离：通过直接监督“达成的几何姿态”（头/根/手腕位姿 + 10 指尖位置）并配对统一全身控制器，使人形灵巧操作策略能直接混合人类动捕、异构遥操与公开数据集联合训练。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.18396",
+        "project": "https://shengyin1224.github.io/sigma0-humanoid/",
+        "code": "https://github.com/shengyin1224/sigma0-humanoid"
+      },
+      "deep_read": {
+        "motivation": "人形机器人灵巧全身操作（Whole-Body Dexterous Manipulation）的真机遥操数据采集成本极高，而不同实验室的遥操外骨骼、VR 控制器、人类动捕设备与公开数据集在硬件构型和底层控制空间上完全不兼容，导致数据孤岛严重。",
+        "method": [
+          "硬件无关的几何监督表征（Achieved Geometry）：摒弃对特定控制器动作空间或 UMI 类专用夹具的依赖，将所有异构演示统一映射到同一几何目标空间——头部、根节点（Root）、双腕位姿以及 10 个指尖的三维位置（通过正运动学或人体动捕直接提取）。",
+          "固定全身底层控制器解耦：策略网络只负责输出高层几何目标，所有任务与数据源共享同一个稳定的全身控制器（Whole-Body Controller），将运动学重定向和平衡控制下沉到执行层。",
+          "跨源异构数据池化：支持将人类自然演示、第二套异构遥操数据与第三方公开数据集无缝混合训练，显著扩展物体与场景覆盖面。"
+        ],
+        "experiments": [
+          "在 Unitree G1 人形机器人真机三项本地操作任务上：引入人类演示与第二套遥操源进行联合训练后，分布内任务平均成功率从 53.3% 跃升至 83.3%（+30.0%）。",
+          "在初始遥操中从未见过的泛化物体上，成功率从 8.3% 暴涨至 61.7%（+53.4%），证明了人类演示对灵巧手泛化的巨大价值。",
+          "更令人印象深刻的是，完全仅使用公开演示数据训练的策略，在 5 项评测任务（含复杂分拣序列前期阶段）上直接取得了 65%–100% 的真机成功率。"
+        ],
+        "reproducibility": "已发布项目主页与真机视频演示（shengyin1224.github.io/sigma0-humanoid），代码库持续更新，技术路线清晰且对 Unitree G1 等主流人形平台迁移友好。",
+        "limitations_and_takeaways": [
+          "启发 1：对于高自由度灵巧手 + 人形全身操作，“以几何达成状态（尤其是 10 指尖 + 腕部轨迹）为统一接口”是打通人类视频/动捕与真机数据的极佳范式。",
+          "局限性：纯几何监督在强接触力控场景（如精细插拔、易碎品抓握）中仍缺乏显式触觉/力反馈约束，后续结合触觉表征值得重点关注。"
+        ]
+      }
+    },
+    {
+      "id": "2612.04313",
+      "slug": "far-a-simple-world-action-model",
+      "title": "A Simple World Action Model (FAR: Feature-to-Action Regression)",
+      "short_title": "FAR：极简冻结特征回归的世界动作模型",
+      "published": "2026-12",
+      "authors": "Haodong Li, Shaoteng Liu, Wei Huang, Tianyu Wang, Chongjian Ge, Shuai Yang, Chenzhi Liu, Zanyi Wang, Xi Chen, Xiaojuan Qi, Yukang Chen, Zhe Lin, Manmohan Chandraker",
+      "institutions": ["UC San Diego", "Adobe Research"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "UCSD Manmohan Chandraker 组 + Adobe Research，含高速传送带真机对比 π0.5",
+      "experiment_badge": "LIBERO 98.5% | RoboTwin 2.0 93.0% | 真机传送带 60% vs π0.5 0% | 5.7ms 延迟",
+      "tldr": "犀利质疑当前 WAM 中“未来视频想象 + 视觉主干微调 + 迭代扩散去噪”的必要性：提出仅用冻结预训练视觉特征 + 单步 L1 回归的极简配方 FAR，H100 推理仅 5.7ms，动态传送带真机抓取以 60% 完胜 FastWAM 与 π0.5（均为 0%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.04313",
+        "project": "https://haodong2000.github.io/FAR/",
+        "code": "https://haodong2000.github.io/FAR/"
+      },
+      "deep_read": {
+        "motivation": "近期世界动作模型（WAM）普遍叠加了视频生成预测、重型视觉编码器微调和数十步迭代去噪头，导致训练与推理开销暴增，难以满足高速动态操作需求。作者系统性地追问：这些复杂组件究竟有多少是真贡献，多少是冗余负担？",
+        "method": [
+          "冻结预训练视觉特征（Frozen Visual Backbone）：不对视觉主干做下游微调，完整保留大规模预训练获得的强空间与语义表征，彻底规避小数据微调导致的表征坍塌。",
+          "单步特征到动作回归（Feature-to-Action Regression, FAR）：移除未来视频/帧想象循环与多步迭代去噪，直接从冻结特征通过轻量策略头以纯 L1 损失单次前向回归连续动作块。",
+          "跨 7 种主流预训练视觉编码器的系统对照：横向剖析不同视觉表征（含视频/世界模型预训练特征）对单步回归上限的决定性作用。"
+        ],
+        "experiments": [
+          "LIBERO 基准取得 98.50% 的顶尖成功率，RoboTwin 2.0 取得 93.00% 成功率，全面持平或超越重型扩散/视频 WAM 方案。",
+          "真机高速动态测试（6.0 cm/s 移动传送带抓取）：由于推理极快且响应及时，FAR 取得 60% 真机成功率，而推理延迟高昂的 FastWAM 与 π0.5 在该速度下均为 0%。",
+          "推理效率：硬件加速配置下在 H100 上中位推理延迟低至 5.70 ms，可直接支撑 100Hz+ 高频实时闭环控制。"
+        ],
+        "reproducibility": "项目主页（haodong2000.github.io/FAR）公开实验视频与方案细节，架构极简（冻结视觉编码器 + L1 回归头），工程复现门槛极低，非常适合做任何 VLA/WAM 项目的强基线（Strong Baseline）。",
+        "limitations_and_takeaways": [
+          "启发 1：与 RUABench 的结论高度呼应——在动态真实世界中，5.7ms 的高频闭环控制带来的收益往往远超重型模型的“慢思考”或视频生成。",
+          "启发 2：单步 L1 回归在多模态动作分布（如绕障左/右对称路径）上的理论局限仍存在，但在强条件约束或高频闭环纠偏下，其实际表现远比社区刻板印象更强。"
+        ]
+      }
+    },
+    {
+      "id": "2611.27689",
+      "slug": "embodied-harness-recursive-self-improvement",
+      "title": "Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation",
+      "short_title": "Embodied-Harness：面向机械臂操作的递归自进化 Harness",
+      "published": "2026-11",
+      "authors": "Zhenxuan Fan, Zhuoya Wang, Yuqian Yuan, Wenqiao Zhang, Juncheng Li, Jun Xiao, Siliang Tang, Yueting Zhuang",
+      "institutions": ["浙江大学 (ZJU-REAL)", "华中科技大学"],
+      "tags": ["Agent/Harness", "机械臂操作", "具身智能"],
+      "endorsement": "浙大庄越挺/汤斯亮团队（ZJU-REAL），三基准 + 真机 96.7% 验证",
+      "experiment_badge": "RoboTwin 2.0 82.4% | RMBench 94.4% | 真机 3 任务平均 96.7%",
+      "tldr": "不微调任何模型权重，通过“Actor-Reflector 双智能体 + 分层记忆 + 证据驱动反思”实现具身操作 Harness 的递归自进化，在真机 3 项操作任务上达到 96.7% 平均成功率。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.27689",
+        "project": "https://github.com/ZJU-REAL",
+        "code": "https://github.com/ZJU-REAL"
+      },
+      "deep_read": {
+        "motivation": "基于大视觉语言模型（VLM）的具身智能体在真实操作中常因空间估计偏差、子技能调用不当或边界条件遗漏而失败；若每次部署都重新收集数据微调模型权重，成本极高且难以在线快速迭代。",
+        "method": [
+          "Actor-Reflector 双智能体架构：Actor 负责通过机器人控制接口与环境交互执行任务；Reflector 负责基于执行轨迹与视觉/状态证据进行归因分析，将失败经验提炼为可复用的结构化操作准则。",
+          "分层记忆体系（Hierarchical Memory Architecture）：将短期执行上下文（当前回合观察与反馈）与长期经验知识库（跨回合沉淀的任务级/技能级 Harness 规则）解耦管理。",
+          "递归 Harness 自进化（Recursive Harness Self-Improvement）：完全冻结底层 VLM 权重，在多轮试错中持续修订提示词约束、工具调用策略与检查点，实现系统级自我升级。"
+        ],
+        "experiments": [
+          "三大仿真操作基准均取得优异成绩：RoboTwin 2.0 达到 82.4%，RoboSPA 达到 76.7%，RMBench 达到 94.4%。",
+          "真机物理评估：在三项真实机械臂操作任务上实现 96.7% 的平均成功率，验证了纯 Harness 进化在真实物理噪声下的有效性。"
+        ],
+        "reproducibility": "无需 GPU 训练/微调集群，核心依赖 VLM API、标准机器人技能接口与分层经验库维护，适合快速部署到实验室现有机械臂系统进行任务级自迭代。",
+        "limitations_and_takeaways": [
+          "启发 1：具身智能正在复现 Coding Agent 的演进规律——“模型权重冻结 + 外围 Harness（记忆/反思/验证器）递归优化”是极高性价比的性能放大器。",
+          "局限性：底层原子操作技能（Primitives）的能力上限仍决定最终天花板，若底层抓取/力控策略本身不可靠，高层 Harness 反思难以凭空弥补。"
+        ]
+      }
+    },
+    {
+      "id": "2611.08156",
+      "slug": "la-jepa-compact-robot-policies",
+      "title": "La-JEPA: Compact Robot Policies with Latent World Modeling",
+      "short_title": "La-JEPA：基于 V-JEPA 2.1 潜空间世界建模的紧凑机器人策略",
+      "published": "2026-11",
+      "authors": "Mateo Clémente, George Z. Xue, Amin Abyaneh, Liheng Ma, Rui Heng Yang, Tongtong Cao, Zhanguang Zhang, Yingxue Zhang",
+      "institutions": ["华为技术", "多伦多大学", "麦吉尔大学", "Mila"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "Mila + 多伦多大学 + 麦吉尔 + 华为联合研究，无具身预训练达 SOTA 且真机媲美 π0.5",
+      "experiment_badge": "比 Fast-WAM/Faster-WAM 快 2–5× | 真机长程/接触任务媲美 π0.5",
+      "tldr": "抛弃臃肿的 VLM 与像素级视频生成骨干，在预训练 V-JEPA 2.1 特征空间中从零训练紧凑的世界-动作 Transformer（训练期联合预测未来潜特征与动作，推理期仅输出动作），速度比 Fast-WAM 快 2–5 倍且真机追平 π0.5。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.08156",
+        "project": "https://arxiv.org/abs/2611.08156",
+        "code": "https://arxiv.org/abs/2611.08156"
+      },
+      "deep_read": {
+        "motivation": "许多现有 VLA 与视频 WAM 直接继承了面向图文/视频生成的超大规模骨干，引入了与机器人控制无关的巨大参数与计算冗余；而将世界建模放在像素空间又极度耗时且易受无关背景纹理干扰。",
+        "method": [
+          "V-JEPA 2.1 潜空间对齐：利用预训练 V-JEPA 2.1 视频编码器提取稠密时空特征，在其表征空间内从零训练轻量级 World & Action Diffusion Transformer（DiT）策略模块。",
+          "训练-推理非对称设计：训练阶段同时监督未来潜空间特征预测（潜世界建模）与连续动作生成，强迫策略理解物理动力学；推理阶段完全跳过未来特征生成，仅输出动作，最大化控制频率。",
+          "模块化容量缩放：提供 Small (S) 与 Base (B) 紧凑尺寸，支持世界模型与动作头的独立容量调节。"
+        ],
+        "experiments": [
+          "在无大规模具身预训练的策略阵营中，于 RoboTwin 2.0（干净与随机化场景）及修正指令版 LIBERO-Plus 上刷新 SOTA，同时参数量远小于生成式 WAM 对手。",
+          "推理速度对比：La-JEPA (S/B) 相比 Fast-WAM 与 Faster-WAM 提速 2–5 倍，同时成功率更高。",
+          "真机评估：在接触密集型推动（contact-heavy pushing）与长程多步骤操作任务上，真机表现追平经过大规模具身预训练的 π0.5。"
+        ],
+        "reproducibility": "依托开源 V-JEPA 2.1 编码器与紧凑 DiT 架构，相比十亿级 VLM-VLA 显著降低了单卡训练与真机边缘部署门槛。",
+        "limitations_and_takeaways": [
+          "启发 1：JEPA 路线（潜空间预测 + 推理零视频开销）正在成为 WAM 的主流收敛方向，兼顾了物理表征学习与实时部署效率。",
+          "启发 2：与 FAR 结合来看，高质量视频自监督表征（如 V-JEPA 2.1）可能是比传统图文 VLM 更适合机械臂动力学控制的基础底座。"
+        ]
+      }
+    },
+    {
+      "id": "2610.21306",
+      "slug": "vla-delta-physical-state-transition",
+      "title": "VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models",
+      "short_title": "VLA-Δ：面向 VLA 的显式物理状态转移学习",
+      "published": "2026-10",
+      "authors": "Qi Lu, Jiarun Li, Ce Zhang, Miao Pan, Yi Pan, Xu Wang, Wenqi Zhang, Xuhong Zhang",
+      "institutions": ["浙江大学 (ZJU-OmniAI)"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "浙大 ZJU-OmniAI 开源，484 小时 / 2400 万帧预训练，真机超越 π0.5",
+      "experiment_badge": "484h 预训练 | 零推理额外开销 | 真机超越 π0.5",
+      "tldr": "针对 VLA 直接拟合“观测→动作”易陷入记忆陷阱的问题，VLA-Δ 在预训练阶段引入结构化状态转移槽、稠密光流与未来状态文本差分作为显式监督，推理零开销且真机操作超越 π0.5。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2610.21306",
+        "project": "https://github.com/ZJU-OmniAI/VLA-Delta",
+        "code": "https://github.com/ZJU-OmniAI/VLA-Delta"
+      },
+      "deep_read": {
+        "motivation": "主流 VLA 模型直接从当前视觉观测映射到底层动作，缺乏对“动作如何引发物理状态变化（Δ State）”的显式建模。一旦执行过程中出现微小偏移，模型极易落入“记忆陷阱（memorization trap）”而无法恢复。",
+        "method": [
+          "显式物理状态转移监督：在预训练阶段将当前状态与未来状态之间的物理变化（Δ）作为核心辅助学习目标。",
+          "多模态 Δ 信号融合：引入结构化转移槽（Structured Transition Slots），联合监督稠密光流（捕捉像素/物体级连续运动）与未来状态文本差分（捕捉语义级交互结果）。",
+          "大规模预训练与零开销推理：在 484 小时、2400 万帧的大规模机器人语料上完成预训练；部署推理时直接生成动作，不增加任何额外解码步骤或延迟。"
+        ],
+        "experiments": [
+          "在 LIBERO 与 RoboTwin 基准上达到 SOTA 或极具竞争力的表现。",
+          "在真机机械臂操作实验中稳定超越 π0.5 等强基线，尤其在发生微小位置扰动时的恢复能力显著提升。"
+        ],
+        "reproducibility": "已开源 GitHub 仓库（ZJU-OmniAI/VLA-Delta），其“训练期加 Δ 物理监督、推理期零开销”的范式可直接迁移到 OpenVLA、π0 等主流 VLA 底座的微调/后训练中。",
+        "limitations_and_takeaways": [
+          "启发 1：让 VLA 理解“世界怎么变（Δ）”比单纯扩大动作 BC 数据量更能打破记忆陷阱。",
+          "启发 2：稠密光流 + 文本差分是一种成本远低于全视频生成的高信噪比物理监督信号。"
+        ]
+      }
+    },
+    {
+      "id": "2609.30092",
+      "slug": "self-adaptive-vla-robust-deployment",
+      "title": "Self-Adaptive VLA: Self-Adaptive VLA for Robust Robot Deployment",
+      "short_title": "Self-Adaptive VLA：面向硬件偏移的测试时自适应 VLA",
+      "published": "2026-09",
+      "authors": "Hongxin Zhang, Chunru Lin, Tsun-Hsuan Wang, Zhenjia Xu, Chuang Gan",
+      "institutions": ["UMass Amherst", "Genesis AI"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作", "灵巧手"],
+      "endorsement": "UMass Amherst Chuang Gan 团队 + Genesis AI，真机双臂/灵巧手硬件偏移恢复 >80%",
+      "experiment_badge": "4 项高精度双臂/灵巧手真机任务 | 硬件偏移下恢复 >80% 性能",
+      "tldr": "直击 VLA 部署时因机械磨损、标定漂移或执行器偏置导致的脆弱性：通过轻量级即插即用上下文编码器将历史试错轨迹编码为潜变量，经 AdaLN 调制冻结策略主干，在严重硬件偏移下零样本恢复超 80% 性能。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2609.30092",
+        "project": "https://icefoxzhx.github.io/self-adaptive-vla",
+        "code": "https://icefoxzhx.github.io/self-adaptive-vla"
+      },
+      "deep_read": {
+        "motivation": "现有 VLA 本质上是“无记忆（memoryless）”的：部署到真实产线或新工位时，哪怕出现轻微的关节编码器零点漂移、连杆磨损或执行器偏置，策略就会在同一错误上反复失败，无法像人类一样根据前一次试错即时微调手感。",
+        "method": [
+          "即插即用上下文编码器（Plug-in Context Encoder）：将近期真机交互轨迹（视觉、本体感觉、执行动作）压缩为紧凑的潜上下文 Token，无需改动底层 VLA 结构。",
+          "AdaLN 动态调制冻结主干：利用自适应层归一化（Adaptive Layer Normalization）将上下文 Token 注入冻结的 VLA 策略主干，实现在线隐式误差补偿。",
+          "失败轨迹集成自适应：迁移至未标定新工位时，仅需将少量失败试错产生的上下文 Token 进行集成，即可驱动策略在后续回合中快速纠偏。"
+        ],
+        "experiments": [
+          "在四项对精度要求极高的真机双臂（Bimanual）与灵巧手操作任务上进行评估，人为注入显著硬件偏移与标定误差。",
+          "Self-Adaptive VLA 成功恢复了基础策略超过 80% 的原始性能，而标准无记忆 VLA 几乎完全失效。",
+          "在跨未标定新工位迁移实验中，展示了基于自身失败历史快速零样本纠偏的能力。"
+        ],
+        "reproducibility": "已发布项目主页与演示（icefoxzhx.github.io/self-adaptive-vla）。由于采用“冻结 VLA 主干 + 轻量 AdaLN 插件”的后训练范式，显存与数据开销可控，极适合真机落地团队集成。",
+        "limitations_and_takeaways": [
+          "启发 1：真实机器人部署的“最后一公里”往往死于标定漂移与硬件个体差异，测试时上下文自适应（Test-Time In-Context Adaptation）是极具实用价值的工程解法。",
+          "启发 2：将“失败轨迹”转化为实时推理条件，把传统令人头疼的部署失败直接变成了免费的系统辨识信号。"
+        ]
+      }
+    }
+  ]
+}
