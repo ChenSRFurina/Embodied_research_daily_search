@@ -1,7 +1,282 @@
 {
   "date": "2026-12-25",
-  "daily_summary": "本期精选 7 篇具备强机构背书与扎实真机/基准实验验证的具身智能前沿工作，重点聚焦：实时延迟约束下的具身评测基准（RUABench）、零权重更新的递归自进化 Harness（Embodied-Harness）、跨异构数据源的人形灵巧全身操作（Σ-0）、极简冻结特征世界动作模型（FAR）与紧凑潜空间 JEPA 策略（La-JEPA），以及面向真机部署鲁棒性的物理状态转移（VLA-Δ）与测试时自适应 VLA（Self-Adaptive VLA）。",
+  "daily_summary": "本日在已有 7 篇基础上新增精选 8 篇（合计 15 篇）近期极具实验支撑与机构背书的具身智能前沿成果：新增涵盖无需文本推理的高效 Robot-Use Agent（JevBot）、跨本体统一执行协议（XR-Harness）、动作序保持的旋转位置编码（AT-RoPE / Ordered Action Transport）、跨视角 JEPA 物理世界模型（JEPA Dots 2）、3.2 万小时第一视角预训练灵巧手基座模型（DexWLA）、物理表征解耦灵巧世界动作模型（Sage-DexMan）、长程记忆耦合（CrossMemVLA）与分层生成式持续学习（STAGE-WAM）。",
   "papers": [
+    {
+      "id": "2612.38446",
+      "slug": "jevbot-efficient-robot-use-agent",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "short_title": "JevBot：摒弃长文本推理的高效具身决策 Robot-Use Agent",
+      "published": "2026-12-23",
+      "authors": "Tianshan Zhang, Arsh Chawla, Akira Zhao, Yue Yang, Hao Tang, Zeyu Zhang",
+      "institutions": ["Maincode (AIGeeksGroup)"],
+      "tags": ["Agent/Harness", "机械臂操作", "具身智能"],
+      "endorsement": "开源项目 AIGeeksGroup/JevBot，RLBench 提速约 165× 且真机零样本 83.3%",
+      "experiment_badge": "RLBench-18 59.1% (0.331s/轮，提速 165×) | 真机 RM75 零样本 83.3% (100/120)",
+      "tldr": "针对现有 Robot-Use Agent 每步生成上千文本推理 token 导致数秒级延迟的痛点，提出纯视觉-选择题式单次前向决策模型与 Robot-Use RL（RURL）训练范式，单卡 A800 推理仅 0.331 秒/轮（提速 ~165×），经数字孪生零样本迁移真机 RM75 机械臂达成 100/120（83.3%）成功率。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.38446",
+        "project": "https://aigeeksgroup.github.io/JevBot/",
+        "code": "https://github.com/AIGeeksGroup/JevBot"
+      },
+      "deep_read": {
+        "motivation": "当前基于 VLM 的 Robot-Use Agent（RUA）通常在每个控制回合生成数千个文本推理 token 来决定机械臂下一步动作，即使在高端数据中心 GPU 上也需要数秒响应，无法满足物理世界交互的实时性与效率需求。",
+        "method": [
+          "无文本单次前向选择题决策头：在每个控制周期，模型接收多视角相机图像（前视、双肩、腕部 4 视角），在单次前向传播中并行回答关于下一关键帧（Keyframe）的 8 道多选题，完全消除自回归文本生成。",
+          "结构化关键帧动作输出：直接输出绝对末端夹爪位姿、目标夹爪开合状态及碰撞规避标志，再由标准运动规划器平滑解算为连续机械臂轨迹。",
+          "Robot-Use Reinforcement Learning（RURL）：先在演示关键帧上进行监督微调，随后利用仿真环境的二值任务完成奖励开展自采样强化学习优化。"
+        ],
+        "experiments": [
+          "RLBench-18 基准测试取得 59.1% 平均成功率，单张 NVIDIA A800 上每回合推理仅耗时 0.331 秒，相比低推理基线 PEAR 实现约 165× 加速。",
+          "真机零样本迁移验证：完全不使用真机遥操训练数据，仅通过数字孪生适配迁移至 RM75 真实机械臂平台，在 120 次物理测试中成功完成 100 次（83.3% 成功率）。"
+        ],
+        "reproducibility": "已同步开源项目主页（aigeeksgroup.github.io/JevBot）与 GitHub 代码仓库（github.com/AIGeeksGroup/JevBot），架构对主流 VLM 骨干友好，单卡 A800 即可部署高频决策闭环。",
+        "limitations_and_takeaways": [
+          "启发 1：与 RUABench 的发现相互印证——在具身 Agent 中，“用结构化离散/选择题决策替代冗长自然语言 CoT”是兼具可解释接口与亚秒级响应的务实路线。",
+          "局限性：依赖关键帧（Keyframe）假设与底层运动规划器，对于需要高频连续力控或非准静态的动态灵巧操作任务仍需结合高频连续控制器。"
+        ]
+      }
+    },
+    {
+      "id": "2612.37738",
+      "slug": "ordered-action-transport-at-rope",
+      "title": "Ordered Action Transport for Generative Robot Policies",
+      "short_title": "AT-RoPE：保持动作执行序的生成式机器人策略位置编码",
+      "published": "2026-12-22",
+      "authors": "Guanting Ye, Wenhao Yu, Fangchuan Wang, Jiahao Li, Haohan Geng, Sai Li, Qiyan Zhao, Xiaofeng Zhang, Mingkai Li, Sin-Chi Kuok, Jianmin Ji, Ka-Veng Yuen",
+      "institutions": ["中国科学技术大学", "澳门大学", "中科院自动化所", "苏州大学", "香港理工大学"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "中科大 + 澳门大学 + 中科院自动化所等联合出品，4 大 VLA/WAM 骨干与双真机验证",
+      "experiment_badge": "LIBERO-Plus Fast-WAM 51.5%→72.2% | 真机插轴 20%→90% | 高频抖动 -44.0%",
+      "tldr": "指出生成式策略中标准 RoPE 仅编码固定时间步距而忽视动作物理执行顺序的问题，提出动作条件正交输运位置编码 AT-RoPE，作为即插即用模块提升 π0.5、Fast-WAM 等 4 类骨干的长程与零样本鲁棒性，真机圆柱插装成功率由 20% 跃升至 90%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.37738"
+      },
+      "deep_read": {
+        "motivation": "主流 VLA 与 WAM 在生成动作块（Action Chunk）时普遍采用标准 RoPE，仅以静态时间索引距离建模 token 关系，忽略了中间动作对机器人位姿和环境状态的真实物理改变及不可交换的执行顺序。",
+        "method": [
+          "动作条件正交输运（AT-RoPE）：将固定步长旋转替换为由当前噪声动作参数化的正交算子，沿执行时间序累乘复合，使任意两个动作 token 间的相对变换由其间所有动作共同决定。",
+          "数学退化兼容性：当步长变化与动作无关时自动退化为标准 RoPE；当动作算子可交换时简化为前缀求和，保证架构兼容性。",
+          "互补查询-键调制通路：在旋转注意力骨干中引入动作条件匹配的辅助通路，显式建模候选动作对历史动作序的依赖关系。"
+        ],
+        "experiments": [
+          "跨 4 类 VLA/WAM 骨干在 LIBERO 与 RoboTwin 2.0 上实现稳定提升；在 LIBERO-Pro 零样本扰动测试中，π0.5 平均成功率从 53.2% 升至 59.4%，Fast-WAM 从 40.9% 升至 45.9%。",
+          "在 LIBERO-Plus 零样本鲁棒性基准上，Fast-WAM 综合得分从 51.5% 大幅跃升至 72.2%（+20.7 pp）；RoboTwin 2.0 干净到随机化迁移中 OpenWAM-α 达 69.9%。",
+          "在 Franka 与 AgileX PiPER 真机评估中，高精度圆柱插装任务成功率从 20% 提升至 90%；末端 >2Hz 高频速度 RMS 降低 11.9%（8.01→7.06 mm/s），高频能量占比下降 44.0%（2.46%→1.37%），同时平均移动速度反而从 36.11 提升至 42.16 mm/s。"
+        ],
+        "reproducibility": "即插即用注意力位置编码改进，无需改动训练目标或额外推理阶段，可直接集成至基于 DiT / Flow Matching 的各类 VLA 与 WAM 动作专家中。",
+        "limitations_and_takeaways": [
+          "启发 1：动作块的建模不仅是序列生成，更是状态流形上的有序输运；改进位置编码就能显著抑制真机末端高频抖动（-44% HF energy）。",
+          "局限性：截至首发预印本尚未公开官方 GitHub 代码链接，需关注作者后续开源。"
+        ]
+      }
+    },
+    {
+      "id": "2612.36972",
+      "slug": "jepa-dots-2-cross-view-goal-queries",
+      "title": "JEPA Dots 2: Toward General Physical Intelligence: Grounding Robot Actions with Cross-View Object and Goal Queries",
+      "short_title": "JEPA Dots 2：基于跨视角目标与物体查询的物理世界模型",
+      "published": "2026-12-22",
+      "authors": "Xianhao Pan, Hanchao Li, Yunxin Liu, Jiankai Sun, Luhui Hu",
+      "institutions": ["Z Robotics", "清华大学", "斯坦福大学"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作", "具身智能"],
+      "endorsement": "Z Robotics + 清华 + 斯坦福联合研究，4000 次 LIBERO 闭环评测 + TR2 双臂真机验证",
+      "experiment_badge": "LIBERO 40 任务 92.25% (LIBERO-10 64.8%→86.3%) | TR2 双臂动态纠偏与掉物重抓",
+      "tldr": "针对 JEPA 潜空间世界模型在语言条件控制下易丢弃支撑/抓持物理状态及发生表征坍塌的缺陷，提出跨视角物体与目标查询、内容-结构解耦及子空间正则（Subspace SIGReg），在 4,000 次 LIBERO 评测中达到 92.25% 成功率并在 TR2 双臂真机实现动态目标追踪与掉物重抓。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.36972"
+      },
+      "deep_read": {
+        "motivation": "传统 JEPA 世界模型虽能预测未来视觉抽象表征，但在接入自然语言指令控制时，往往丢弃“物体是否被稳定抓持/支撑”等细粒度物理状态，且联合训练极易引发视觉特征子空间坍塌。",
+        "method": [
+          "跨视角物体与目标查询（Cross-View Object and Goal Queries）：由自然语言指令引导跨第三人称全局视角与腕部第一视角的交叉查询，精准锚定待操作物体与放置目标区域。",
+          "子空间正则化（Subspace SIGReg）：对视觉表征子空间施加显式正则约束，在双潜空间联合训练下有效防止表征坍塌。",
+          "内容-结构分解（Content-Structure Factorization）：将表面纹理外观（内容）与空间位置/动力学关系（结构）解耦，使策略对物体材质与外观变化具备更强鲁棒性。"
+        ],
+        "experiments": [
+          "在 40 个 LIBERO 任务（每任务 50 初始状态 × 2 随机种子，共 4,000 次闭环测试）中，JEPA Dots 2 成功率达 92.25%（3,690/4,000），显著超越初代 JEPA Dots 的 84.875%（3,395/4,000）。",
+          "长程任务收益尤为突出：LIBERO-10 成功率从 64.8% 跃升至 86.3%（+21.5 pp）。",
+          "在 Z Robotics 自研 TR2 双臂真机平台上实现测试时闭环自适应：当操作员中途移动目标框时可实时重定向方块，并在细长物体（如笔）滑落后自主检测并执行重抓。"
+        ],
+        "reproducibility": "论文详述了双潜空间架构、跨视角查询与 Subspace SIGReg 损失设计；社区已有初步复现对齐脚本，官方完整开源仓库尚待后续发布。",
+        "limitations_and_takeaways": [
+          "启发 1：在 JEPA 世界模型中显式分离“外观内容”与“空间结构”并做子空间防坍塌正则，是解决多视角长程操作物理一致性丢失的有效手段。",
+          "局限性：官方代码尚未随首发论文同步释出，跨视角几何校准对相机配置变化较敏感。"
+        ]
+      }
+    },
+    {
+      "id": "2612.35449",
+      "slug": "dexwla-agentic-dexterous-manipulation",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "short_title": "DexWLA：面向 Agentic 灵巧操作的具身基座大模型",
+      "published": "2026-12-21",
+      "authors": "Shuai Chen, Yiming Chen, Yiyang Chen, Zhongxi Chen, Zhijie Deng, Xiaoyang Du, Haotian He, Xiao Huang, Jiachun Jin, Jiacheng Li, Yaping Li, Zhanhui Lin, Xiangcheng Liu, Zhihong Liu, Haonan Wang, Yiqing Wang, Xiaoqian Wu, Ziheng Xi, Xiao Xia, Wei Xiao, Congsheng Xu, Yi Yang, Mingzhe Ye, Wenchao Yue, Qi Zhang, Zhisheng Zheng, Jianbo Zhou, Zetong Zhou",
+      "institutions": ["Sharpa Robotics", "上海交通大学"],
+      "tags": ["灵巧手", "具身智能", "Agent/Harness", "VLA/WAM/JEPA"],
+      "endorsement": "Sharpa Robotics + 上海交通大学联合发布，3.2 万小时预训练 + 22-DoF 灵巧手真机 25Hz",
+      "experiment_badge": "32,000+h 预训练 (灵巧手缩放收益 2.4×) | 真机 25Hz 零样本 65% | 扰动拼图 92.1% vs 55.6%",
+      "tldr": "提出融合通用 VLM 语义规划与反应式灵巧控制底座 DexWLA 的双层 Agentic 架构，基于超 32,000 小时人类第一视角、多构型轨迹与触觉数据开展 Omni-World 预训练，在 Sharpa North 灵巧手真机实现 25Hz 闭环控制、146.6ms 中断响应与 92.1% 抗扰拼图成功率。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35449",
+        "project": "https://dexwla.github.io"
+      },
+      "deep_read": {
+        "motivation": "多指灵巧手高自由度且接触密集，传统平行夹爪 VLA 架构难以兼顾高层语义推理、高频物理反应以及异构触觉/视觉多模态数据利用。",
+        "method": [
+          "双层 Agentic 协同架构：上层通用 VLM 负责多粒度语义理解与任务规划，通过多模态提示与 Critic 评估模型驱动下层反应式 DexWLA 基座，实现实时人机交互与闭环恢复。",
+          "32,000+ 小时异构 Omni-World 预训练：整合人类第一视角视频、跨本体轨迹与遥操触觉记录，利用视觉、语言及接触动力学特权信息进行世界建模。",
+          "灵巧手显著缩放律：实验表明在同等下游监督规模下，多指灵巧手从大规模预训练中获得的成功率增益是平行夹爪的 2.4 倍。"
+        ],
+        "experiments": [
+          "仿真全面 SOTA：在配备 22-DoF Sharpa W01 灵巧手的 MoMaInf Kitchen10，以及 Bench2Dex、DexJoCo、RoboCasa-GR1 等多构型灵巧手基准上均刷新 SOTA。",
+          "真机物理部署（Sharpa North 平台）：稳定运行于 25Hz 控制频率，在 10 项未微调任务上取得 65% 零样本成功率；在 6 项高难度接触密集型任务上微调后最高超越强基线 35%。",
+          "高动态交互与抗扰：面对用户中途语音/动作打断的平均响应延迟仅 146.6ms；在带人为扰动的拼图测试中成功率达 92.1%（Code as Policy 基线仅 55.6%）。"
+        ],
+        "reproducibility": "已上线项目主页（dexwla.github.io）展示真机视频与系统架构；官方代码与模型权重页面标注为 Coming soon，后续可重点跟进。",
+        "limitations_and_takeaways": [
+          "启发 1：高自由度灵巧手并非数据效率更低——相反，只要配对人类第一视角视频与触觉 Omni-World 预训练，灵巧手展现出了 2.4× 于夹爪的 Scaling 杠杆。",
+          "启发 2：Critic 模型 + 146.6ms 级中断接管机制展示了“双层 Agentic 灵巧操作”在真机人机协作中的工程可行性。"
+        ]
+      }
+    },
+    {
+      "id": "2612.30283",
+      "slug": "crossmemvla-anchor-event-memory-coupling",
+      "title": "CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models",
+      "short_title": "CrossMemVLA：面向长程操作 VLA 的锚点-事件双向记忆耦合",
+      "published": "2026-12-18",
+      "authors": "Wei Chai*, Jiahao Zhu*, Hongqing Liu*, Di Wu, Xuetao Xing†, Huaxia Xia",
+      "institutions": ["Linkerbot EvoLabs", "北京航空航天大学", "东南大学"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "Linkerbot + 北航 + 东南大学联合出品，双臂真机 70.7% 完胜 EventVLA (44.0%) 与 π0.5 (1.3%)",
+      "experiment_badge": "RMBench 83.2% | RoboTwin-MeM 84.0% | 双臂真机 70.7% vs EventVLA 44.0% / π0.5 1.3%",
+      "tldr": "针对长程操作中关键视觉线索被遮挡或跨阶段观测高度相似导致 VLA 迷失进度的问题，提出稀疏预测记忆框架 CrossMemVLA，双向耦合视觉关键帧“锚点记忆”与阶段语义“事件记忆”，双臂真机三项长程任务平均成功率达 70.7%（同期 π0.5 仅 1.3%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.30283"
+      },
+      "deep_read": {
+        "motivation": "长程非马尔可夫操作任务中，关键物体常在中间步骤被遮挡，且重复性子阶段在视觉上几乎不可区分，无记忆或纯滑动窗口 VLA 极易发生阶段混淆与无限循环。",
+        "method": [
+          "视觉锚点记忆（Visual Anchor Memory）：学习关键帧选择与紧凑视觉编码，在有界长度前缀内高保真留存历史关键外观与空间线索。",
+          "语义事件记忆（Semantic Event Memory）：记录各阶段执行状态，并与当前观测动态融合构建具备进度感知能力的查询信号。",
+          "双向锚点-事件耦合机制：事件进度引导锚点检索，视觉锚点反过来校验阶段转移，在可控上下文开销下为 VLA 动作头提供时空一致的条件输入。"
+        ],
+        "experiments": [
+          "长程记忆仿真基准：在 RMBench 上取得 83.2% 平均成功率，在 RoboTwin-MeM 上取得 84.0% 平均成功率。",
+          "物理双臂平台真机评测（3 项多步骤长程记忆任务）：CrossMemVLA 达到 70.7% 平均成功率，大幅领先 EventVLA（44.0%）及无长程记忆的 π0.5（1.3%）。"
+        ],
+        "reproducibility": "作者在论文中声明将公开代码与模型权重，目前 arXiv 首发版本尚待补充最终稳定 GitHub 链接，架构可与主流流匹配 VLA 骨干兼容。",
+        "limitations_and_takeaways": [
+          "启发 1：在需要“记住前面做了几步、物体被盖住前在哪”的长程真机任务中，无记忆 VLA 几乎完全失效（π0.5 仅 1.3%），有界“视觉关键帧 + 语义阶段”双记忆是必经之路。",
+          "局限性：关键帧选择阈值与阶段切分粒度在跨极新任务域迁移时仍需验证其自适应边界。"
+        ]
+      }
+    },
+    {
+      "id": "2612.29539",
+      "slug": "stage-wam-hierarchical-generative-replay",
+      "title": "STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models",
+      "short_title": "STAGE-WAM：面向世界动作模型持续学习的分层生成式回放",
+      "published": "2026-12-17",
+      "authors": "Youssef Ghallab, Asif Hanif, Shreya Shukla, Liang Ma, Xiaodan Liang, Fakhri Karray, Ivan Laptev",
+      "institutions": ["MBZUAI"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "MBZUAI Ivan Laptev & Xiaodan Liang 团队，LIBERO-Long 旧任务保持率 8.9%→70.4%",
+      "experiment_badge": "LIBERO-Long 8.9%→70.4% | LIBERO-Object 71.8%→93.6% | Franka 真机持续学习验证",
+      "tldr": "解决 VLA/WAM 在序贯学习新任务时的灾难性遗忘难题：摒弃误差累积严重的全轨迹生成回放，改为基于任务阶段定义合成多视角图像与本体感受“锚点状态”，由冻结教师模型展开短程局部回放并辅以分歧引导重采样，在 LIBERO-Long 上将旧任务保留率从 8.9% 暴拉至 70.4%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.29539",
+        "project": "https://youssef-ghallab.github.io/STAGE-WAM/"
+      },
+      "deep_read": {
+        "motivation": "世界动作模型在序贯学习新操作任务时面临严重的灾难性遗忘；传统无数据存储的生成式回放若从头推演整条长程轨迹，像素与动力学误差会随步数滚雪球般累积，导致回放样本失真。",
+        "method": [
+          "分层阶段锚点生成（Hierarchical Anchor Synthesis）：利用任务文本描述与阶段划分，直接合成特定中间阶段的“多视角图像 + 本体感受”锚点状态，跳过长程前置误差累积。",
+          "短程局部教师回放：由冻结的旧任务 WAM 教师模型从生成的阶段锚点出发，仅执行局部短窗口动作与状态推演，显著提升合成回放轨迹的物理保真度。",
+          "分歧引导重采样（Disagreement-Guided Resampling）：监测当前学生模型与冻结教师在各任务阶段上的预测分歧，将有限回放预算精准倾斜给遗忘最严重的任务-阶段组合。"
+        ],
+        "experiments": [
+          "在 LIBERO 全四套基准上系统评测持续学习性能：同等训练预算下，LIBERO-Long 旧任务成功率从全轨迹回放基线的 8.9% 飙升至 70.4%（+61.5 pp）。",
+          "在 LIBERO-Object 上旧任务成功率从 71.8% 提升至 93.6%，同时新任务学习能力与常规独立训练持平。",
+          "真机 Franka 机械臂验证：在叠碗等序贯引入新桌面任务的真机持续学习测试中，成功验证了仿真发现向物理硬件的有效迁移与抗遗忘优势。"
+        ],
+        "reproducibility": "已上线项目主页（youssef-ghallab.github.io/STAGE-WAM），基于现有 WAM 即可通过短窗口锚点回放与教师分歧采样实现，无需保存海量历史真机视频。",
+        "limitations_and_takeaways": [
+          "启发 1：世界动作模型天然具备“合成自身回放数据”的独特红利——只要用“阶段锚点 + 短程局部 rollout”切碎长程误差链，就能大幅破解具身持续学习难题。",
+          "局限性：阶段锚点的合成质量受限于文本阶段标注精度及世界模型对未见视角组合的成像保真度。"
+        ]
+      }
+    },
+    {
+      "id": "2612.26417",
+      "slug": "xr-harness-unified-embodiment-primitives",
+      "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
+      "short_title": "XR-Harness：面向物理基座模型的统一具身原语与协议",
+      "published": "2026-12-16",
+      "authors": "X Square Robot Team (Heiro Lin, Vincent Chen, Haolin Zhuang, Alan Song, Niko Huang, Pushi Zhang et al.)",
+      "institutions": ["X Square Robot (自变量机器人)"],
+      "tags": ["Agent/Harness", "具身智能", "机械臂操作"],
+      "endorsement": "自变量机器人开源 Agent Harness + RAP 协议，覆盖桌面双臂与 Unitree G1",
+      "experiment_badge": "RoboDojo 75.5 分 / 69.3% (GPT-6-Astra) | 跨 RoboTwin & Unitree G1 统一接入",
+      "tldr": "面向物理基座模型开源的标准化 Agent Harness 与机器人智能体协议（RAP），将异构硬件本体抽象为运行时可发现上下文，通过异步多速率执行运行时统一协调 VLM 慢思考、VLA 连续控制、状态验证与可逆人类接管，一套上层代码无缝跨双臂与 Unitree G1。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.26417",
+        "project": "https://github.com/X-Square-Robot/xr-harness",
+        "code": "https://github.com/X-Square-Robot/xr-harness"
+      },
+      "deep_read": {
+        "motivation": "当前具身 VLM 与 VLA 模型和具体机器人硬件强耦合，不同实验室的传感器命名、控制频率、安全围栏与人工接管逻辑各不相同，导致同一个 Agent 逻辑无法在双臂平台、人形机器人与仿真器间复用。",
+        "method": [
+          "Robot Agent Protocol（RAP v3）：不再硬编码本体假设，而是将机器人关节、相机、技能原语与安全边界抽象为运行时可自发现的物理契约上下文。",
+          "异步多速率执行运行时：在同一物理时间轴上解耦调度高频连续运动控制、低频 VLM 规划推理、基于证据的动作结果验证（Grounded Verification）与原子级安全围栏。",
+          "可逆人类接管（Reversible Human Takeover）：当物理执行陷入歧义或异常时，人类操作员可通过遥操或 Web 界面随时介入排障并无缝交还控制权，保持会话上下文不断裂。"
+        ],
+        "experiments": [
+          "在 RoboDojo 端到端闭环基准上评估多维物理任务表现：搭配 GPT-6-Astra 取得四维平均分 75.5（成功率 69.3%），搭配 DeepSeek-V4.1-Flash-1214 取得 45.9（成功率 37.7%）。",
+          "跨本体与仿真器零改动复用：验证了同一套上层 Harness 代码可通过 RAP 适配器无缝部署至 RoboTwin 仿真、真实桌面双臂机器人以及 Unitree G1 人形平台，显著降低冷启动发现开销与 token 消耗。"
+        ],
+        "reproducibility": "完整开源于 github.com/X-Square-Robot/xr-harness，提供 RAP 适配器规范与 Unitree/双臂/RoboDojo 接入示例，非常适合具身团队作为统一工程底座。",
+        "limitations_and_takeaways": [
+          "启发 1：正如 MCP/ACP 统一了软件 Agent 的工具生态，RAP 这类“运行时可发现具身协议”是物理 Agent 从单机 Demo 走向跨本体规模化部署的关键基础设施。",
+          "启发 2：将“可逆人类接管”直接写进运行时原语，为真机长程任务收集高价值纠偏数据提供了天然闭环。"
+        ]
+      }
+    },
+    {
+      "id": "2612.24998",
+      "slug": "sage-dexman-physical-dexterous-wam",
+      "title": "Grounding Dexterous World Action Models in Physical Representations",
+      "short_title": "Sage-DexMan：锚定物理表征的灵巧手世界动作模型",
+      "published": "2026-12-15",
+      "authors": "Chaojian Shi*, Xulan Qiu*, Hangxu Liu, Kaipeng Fang, Xuekun Jiang, Jinghao Yan, Jiafei Cao, Zhaoyang Lyu, Jiarong Xu†, Yunsong Zhou†",
+      "institutions": ["上海人工智能实验室 (InternRobotics)", "UC San Diego", "上海交通大学"],
+      "tags": ["灵巧手", "VLA/WAM/JEPA"],
+      "endorsement": "上海 AI Lab + UCSD + 上交联合提出，22 项灵巧手仿真 + 6 项真机任务 +16.7pp",
+      "experiment_badge": "Bench2Dex 22 任务 53.2% (+5.6pp) | 真机 6 项灵巧任务 62.5% (+16.7pp)",
+      "tldr": "针对现有视频 WAM 在高自由度灵巧手中因手指严重自遮挡导致“画面看清了、动作猜不准”的困境，Sage-DexMan 在预训练视频生成器之上构建“未来视频 → 3D 点流 → 运动学手部拓扑 → 关节动作”四级物理链式因子分解，真机 6 项复杂灵巧操作达成 62.5% 成功率（领先最强基线 16.7 个百分点）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.24998",
+        "code": "https://github.com/Sage-PhysicalAI/Sage-DexMan"
+      },
+      "deep_read": {
+        "motivation": "基于未来视频预测的世界动作模型在简单夹爪上表现优异，但在多指灵巧手操作中，手-物交互频繁造成手指关节被自身或物体遮挡，仅从 2D 像素空间反推高维关节角度存在严重病态歧义。",
+        "method": [
+          "物理表征链式因子分解：将像素到动作的映射拆解为 4 个逐级强约束的物理环节——未来视频 → 3D 点流（捕捉接触交互动态）→ 运动学定义的手部拓扑 → 机器人关节动作。",
+          "三层物理定律校验：相邻表征之间分别通过相机投影（视频↔3D 点流）、局部 3D 运动一致（点流↔手部拓扑）以及正运动学 FK（手部拓扑↔关节动作）进行显式几何绑定。",
+          "高效视频底座后训练：无需从头训练独立动力学模型，直接基于预训练视频生成主干进行物理表征后训练微调。"
+        ],
+        "experiments": [
+          "Bench2Dex 仿真评测（涵盖 22 项五指灵巧手任务）：Sage-DexMan 取得 53.2% 平均成功率，较最强 VLA 与常规 WAM 基线提升 +5.6 个百分点。",
+          "真机硬件评测（6 项复杂五指灵巧操作任务）：实现 62.5% 平均成功率，大幅超越最强对比基线 +16.7 个百分点。"
+        ],
+        "reproducibility": "已建立 GitHub 仓库占位（github.com/Sage-PhysicalAI/Sage-DexMan），作者预告公开代码与权重将于近期分批释放。",
+        "limitations_and_takeaways": [
+          "启发 1：对于高遮挡灵巧手 WAM，将 3D 点流与 FK 手部骨架拓扑作为视频与动作之间的“中间物理桥梁”，远比直接端到端像素回归动作更抗遮挡。",
+          "局限性：多模态中间表征预测增加了训练监督管线复杂度（需相机内参标定与 FK 模型对齐），真机高精度标定是前提。"
+        ]
+      }
+    },
     {
       "id": "2612.25287",
       "slug": "ruabench-robot-use-agent-benchmark",

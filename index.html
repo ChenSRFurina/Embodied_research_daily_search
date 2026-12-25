@@ -417,7 +417,7 @@ a:hover { text-decoration: underline; }
     <header class="topbar">
       <div class="brand">
         <h1>🤖 具身智能每日精选 · Embodied AI Daily</h1>
-        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 1 天 · 7 篇）</p>
+        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 1 天 · 15 篇）</p>
       </div>
       <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
     </header>
@@ -425,7 +425,7 @@ a:hover { text-decoration: underline; }
     <section class="controls">
       <div class="control-row" id="date-bar">
         <span class="control-label">日期：</span>
-        <button class="pill active" data-date="2026-12-25">2026-12-25 (7)</button><button class="pill" data-date="ALL">全部日期</button>
+        <button class="pill active" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
       </div>
       <div class="control-row" id="tag-bar">
         <span class="control-label">方向：</span>
@@ -441,10 +441,138 @@ a:hover { text-decoration: underline; }
     <section class="day-section" data-section-date="2026-12-25">
       <div class="day-header">
         <h2 class="day-title">📅 2026-12-25 精选论文与项目</h2>
-        <span class="day-count">共 7 篇</span>
+        <span class="day-count">共 15 篇</span>
       </div>
-      <div class="day-summary"><strong>今日导读：</strong>本期精选 7 篇具备强机构背书与扎实真机/基准实验验证的具身智能前沿工作，重点聚焦：实时延迟约束下的具身评测基准（RUABench）、零权重更新的递归自进化 Harness（Embodied-Harness）、跨异构数据源的人形灵巧全身操作（Σ-0）、极简冻结特征世界动作模型（FAR）与紧凑潜空间 JEPA 策略（La-JEPA），以及面向真机部署鲁棒性的物理状态转移（VLA-Δ）与测试时自适应 VLA（Self-Adaptive VLA）。</div>
+      <div class="day-summary"><strong>今日导读：</strong>本日在已有 7 篇基础上新增精选 8 篇（合计 15 篇）近期极具实验支撑与机构背书的具身智能前沿成果：新增涵盖无需文本推理的高效 Robot-Use Agent（JevBot）、跨本体统一执行协议（XR-Harness）、动作序保持的旋转位置编码（AT-RoPE / Ordered Action Transport）、跨视角 JEPA 物理世界模型（JEPA Dots 2）、3.2 万小时第一视角预训练灵巧手基座模型（DexWLA）、物理表征解耦灵巧世界动作模型（Sage-DexMan）、长程记忆耦合（CrossMemVLA）与分层生成式持续学习（STAGE-WAM）。</div>
       <div class="grid">
+      <article class="card" data-tags="Agent/Harness|机械臂操作|具身智能" data-search="jevbot: embodied decision models as efficient robot-use agents jevbot：摒弃长文本推理的高效具身决策 robot-use agent tianshan zhang, arsh chawla, akira zhao, yue yang, hao tang, zeyu zhang maincode (aigeeksgroup) 针对现有 robot-use agent 每步生成上千文本推理 token 导致数秒级延迟的痛点，提出纯视觉-选择题式单次前向决策模型与 robot-use rl（rurl）训练范式，单卡 a800 推理仅 0.331 秒/轮（提速 ~165×），经数字孪生零样本迁移真机 rm75 机械臂达成 100/120（83.3%）成功率。 开源项目 aigeeksgroup/jevbot，rlbench 提速约 165× 且真机零样本 83.3% rlbench-18 59.1% (0.331s/轮，提速 165×) | 真机 rm75 零样本 83.3% (100/120) agent/harness 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/jevbot-efficient-robot-use-agent.html">JevBot：摒弃长文本推理的高效具身决策 Robot-Use Agent</a></h3>
+          <p class="card-title-en">JevBot: Embodied Decision Models as Efficient Robot-Use Agents</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 开源项目 AIGeeksGroup/JevBot，RLBench 提速约 165× 且真机零样本 83.3%</div>
+            <div class="badge-exp">🧪 RLBench-18 59.1% (0.331s/轮，提速 165×) | 真机 RM75 零样本 83.3% (100/120)</div>
+          </div>
+          <p class="card-tldr">针对现有 Robot-Use Agent 每步生成上千文本推理 token 导致数秒级延迟的痛点，提出纯视觉-选择题式单次前向决策模型与 Robot-Use RL（RURL）训练范式，单卡 A800 推理仅 0.331 秒/轮（提速 ~165×），经数字孪生零样本迁移真机 RM75 机械臂达成 100/120（83.3%）成功率。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.38446" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/AIGeeksGroup/JevBot" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/jevbot-efficient-robot-use-agent.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="ordered action transport for generative robot policies at-rope：保持动作执行序的生成式机器人策略位置编码 guanting ye, wenhao yu, fangchuan wang, jiahao li, haohan geng, sai li, qiyan zhao, xiaofeng zhang, mingkai li, sin-chi kuok, jianmin ji, ka-veng yuen 中国科学技术大学 澳门大学 中科院自动化所 苏州大学 香港理工大学 指出生成式策略中标准 rope 仅编码固定时间步距而忽视动作物理执行顺序的问题，提出动作条件正交输运位置编码 at-rope，作为即插即用模块提升 π0.5、fast-wam 等 4 类骨干的长程与零样本鲁棒性，真机圆柱插装成功率由 20% 跃升至 90%。 中科大 + 澳门大学 + 中科院自动化所等联合出品，4 大 vla/wam 骨干与双真机验证 libero-plus fast-wam 51.5%→72.2% | 真机插轴 20%→90% | 高频抖动 -44.0% vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/ordered-action-transport-at-rope.html">AT-RoPE：保持动作执行序的生成式机器人策略位置编码</a></h3>
+          <p class="card-title-en">Ordered Action Transport for Generative Robot Policies</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 中科大 + 澳门大学 + 中科院自动化所等联合出品，4 大 VLA/WAM 骨干与双真机验证</div>
+            <div class="badge-exp">🧪 LIBERO-Plus Fast-WAM 51.5%→72.2% | 真机插轴 20%→90% | 高频抖动 -44.0%</div>
+          </div>
+          <p class="card-tldr">指出生成式策略中标准 RoPE 仅编码固定时间步距而忽视动作物理执行顺序的问题，提出动作条件正交输运位置编码 AT-RoPE，作为即插即用模块提升 π0.5、Fast-WAM 等 4 类骨干的长程与零样本鲁棒性，真机圆柱插装成功率由 20% 跃升至 90%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.37738" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-25/ordered-action-transport-at-rope.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|具身智能" data-search="jepa dots 2: toward general physical intelligence: grounding robot actions with cross-view object and goal queries jepa dots 2：基于跨视角目标与物体查询的物理世界模型 xianhao pan, hanchao li, yunxin liu, jiankai sun, luhui hu z robotics 清华大学 斯坦福大学 针对 jepa 潜空间世界模型在语言条件控制下易丢弃支撑/抓持物理状态及发生表征坍塌的缺陷，提出跨视角物体与目标查询、内容-结构解耦及子空间正则（subspace sigreg），在 4,000 次 libero 评测中达到 92.25% 成功率并在 tr2 双臂真机实现动态目标追踪与掉物重抓。 z robotics + 清华 + 斯坦福联合研究，4000 次 libero 闭环评测 + tr2 双臂真机验证 libero 40 任务 92.25% (libero-10 64.8%→86.3%) | tr2 双臂动态纠偏与掉物重抓 vla/wam/jepa 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/jepa-dots-2-cross-view-goal-queries.html">JEPA Dots 2：基于跨视角目标与物体查询的物理世界模型</a></h3>
+          <p class="card-title-en">JEPA Dots 2: Toward General Physical Intelligence: Grounding Robot Actions with Cross-View Object and Goal Queries</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Z Robotics + 清华 + 斯坦福联合研究，4000 次 LIBERO 闭环评测 + TR2 双臂真机验证</div>
+            <div class="badge-exp">🧪 LIBERO 40 任务 92.25% (LIBERO-10 64.8%→86.3%) | TR2 双臂动态纠偏与掉物重抓</div>
+          </div>
+          <p class="card-tldr">针对 JEPA 潜空间世界模型在语言条件控制下易丢弃支撑/抓持物理状态及发生表征坍塌的缺陷，提出跨视角物体与目标查询、内容-结构解耦及子空间正则（Subspace SIGReg），在 4,000 次 LIBERO 评测中达到 92.25% 成功率并在 TR2 双臂真机实现动态目标追踪与掉物重抓。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.36972" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-25/jepa-dots-2-cross-view-goal-queries.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|具身智能|Agent/Harness|VLA/WAM/JEPA" data-search="dexwla: scaling embodied foundation models for agentic dexterous manipulation dexwla：面向 agentic 灵巧操作的具身基座大模型 shuai chen, yiming chen, yiyang chen, zhongxi chen, zhijie deng, xiaoyang du, haotian he, xiao huang, jiachun jin, jiacheng li, yaping li, zhanhui lin, xiangcheng liu, zhihong liu, haonan wang, yiqing wang, xiaoqian wu, ziheng xi, xiao xia, wei xiao, congsheng xu, yi yang, mingzhe ye, wenchao yue, qi zhang, zhisheng zheng, jianbo zhou, zetong zhou sharpa robotics 上海交通大学 提出融合通用 vlm 语义规划与反应式灵巧控制底座 dexwla 的双层 agentic 架构，基于超 32,000 小时人类第一视角、多构型轨迹与触觉数据开展 omni-world 预训练，在 sharpa north 灵巧手真机实现 25hz 闭环控制、146.6ms 中断响应与 92.1% 抗扰拼图成功率。 sharpa robotics + 上海交通大学联合发布，3.2 万小时预训练 + 22-dof 灵巧手真机 25hz 32,000+h 预训练 (灵巧手缩放收益 2.4×) | 真机 25hz 零样本 65% | 扰动拼图 92.1% vs 55.6% 灵巧手 具身智能 agent/harness vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">具身智能</span><span class="tag">Agent/Harness</span><span class="tag">VLA/WAM/JEPA</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/dexwla-agentic-dexterous-manipulation.html">DexWLA：面向 Agentic 灵巧操作的具身基座大模型</a></h3>
+          <p class="card-title-en">DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Sharpa Robotics + 上海交通大学联合发布，3.2 万小时预训练 + 22-DoF 灵巧手真机 25Hz</div>
+            <div class="badge-exp">🧪 32,000+h 预训练 (灵巧手缩放收益 2.4×) | 真机 25Hz 零样本 65% | 扰动拼图 92.1% vs 55.6%</div>
+          </div>
+          <p class="card-tldr">提出融合通用 VLM 语义规划与反应式灵巧控制底座 DexWLA 的双层 Agentic 架构，基于超 32,000 小时人类第一视角、多构型轨迹与触觉数据开展 Omni-World 预训练，在 Sharpa North 灵巧手真机实现 25Hz 闭环控制、146.6ms 中断响应与 92.1% 抗扰拼图成功率。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.35449" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-25/dexwla-agentic-dexterous-manipulation.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="crossmemvla: anchor-event memory coupling for vision-language-action models crossmemvla：面向长程操作 vla 的锚点-事件双向记忆耦合 wei chai*, jiahao zhu*, hongqing liu*, di wu, xuetao xing†, huaxia xia linkerbot evolabs 北京航空航天大学 东南大学 针对长程操作中关键视觉线索被遮挡或跨阶段观测高度相似导致 vla 迷失进度的问题，提出稀疏预测记忆框架 crossmemvla，双向耦合视觉关键帧“锚点记忆”与阶段语义“事件记忆”，双臂真机三项长程任务平均成功率达 70.7%（同期 π0.5 仅 1.3%）。 linkerbot + 北航 + 东南大学联合出品，双臂真机 70.7% 完胜 eventvla (44.0%) 与 π0.5 (1.3%) rmbench 83.2% | robotwin-mem 84.0% | 双臂真机 70.7% vs eventvla 44.0% / π0.5 1.3% vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/crossmemvla-anchor-event-memory-coupling.html">CrossMemVLA：面向长程操作 VLA 的锚点-事件双向记忆耦合</a></h3>
+          <p class="card-title-en">CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Linkerbot + 北航 + 东南大学联合出品，双臂真机 70.7% 完胜 EventVLA (44.0%) 与 π0.5 (1.3%)</div>
+            <div class="badge-exp">🧪 RMBench 83.2% | RoboTwin-MeM 84.0% | 双臂真机 70.7% vs EventVLA 44.0% / π0.5 1.3%</div>
+          </div>
+          <p class="card-tldr">针对长程操作中关键视觉线索被遮挡或跨阶段观测高度相似导致 VLA 迷失进度的问题，提出稀疏预测记忆框架 CrossMemVLA，双向耦合视觉关键帧“锚点记忆”与阶段语义“事件记忆”，双臂真机三项长程任务平均成功率达 70.7%（同期 π0.5 仅 1.3%）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.30283" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-25/crossmemvla-anchor-event-memory-coupling.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="stage-wam: hierarchical generative replay for continual robot learning with world action models stage-wam：面向世界动作模型持续学习的分层生成式回放 youssef ghallab, asif hanif, shreya shukla, liang ma, xiaodan liang, fakhri karray, ivan laptev mbzuai 解决 vla/wam 在序贯学习新任务时的灾难性遗忘难题：摒弃误差累积严重的全轨迹生成回放，改为基于任务阶段定义合成多视角图像与本体感受“锚点状态”，由冻结教师模型展开短程局部回放并辅以分歧引导重采样，在 libero-long 上将旧任务保留率从 8.9% 暴拉至 70.4%。 mbzuai ivan laptev &amp; xiaodan liang 团队，libero-long 旧任务保持率 8.9%→70.4% libero-long 8.9%→70.4% | libero-object 71.8%→93.6% | franka 真机持续学习验证 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/stage-wam-hierarchical-generative-replay.html">STAGE-WAM：面向世界动作模型持续学习的分层生成式回放</a></h3>
+          <p class="card-title-en">STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 MBZUAI Ivan Laptev &amp; Xiaodan Liang 团队，LIBERO-Long 旧任务保持率 8.9%→70.4%</div>
+            <div class="badge-exp">🧪 LIBERO-Long 8.9%→70.4% | LIBERO-Object 71.8%→93.6% | Franka 真机持续学习验证</div>
+          </div>
+          <p class="card-tldr">解决 VLA/WAM 在序贯学习新任务时的灾难性遗忘难题：摒弃误差累积严重的全轨迹生成回放，改为基于任务阶段定义合成多视角图像与本体感受“锚点状态”，由冻结教师模型展开短程局部回放并辅以分歧引导重采样，在 LIBERO-Long 上将旧任务保留率从 8.9% 暴拉至 70.4%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.29539" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-25/stage-wam-hierarchical-generative-replay.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|具身智能|机械臂操作" data-search="xr-harness: unified embodiment primitives for physical foundation models xr-harness：面向物理基座模型的统一具身原语与协议 x square robot team (heiro lin, vincent chen, haolin zhuang, alan song, niko huang, pushi zhang et al.) x square robot (自变量机器人) 面向物理基座模型开源的标准化 agent harness 与机器人智能体协议（rap），将异构硬件本体抽象为运行时可发现上下文，通过异步多速率执行运行时统一协调 vlm 慢思考、vla 连续控制、状态验证与可逆人类接管，一套上层代码无缝跨双臂与 unitree g1。 自变量机器人开源 agent harness + rap 协议，覆盖桌面双臂与 unitree g1 robodojo 75.5 分 / 69.3% (gpt-6-astra) | 跨 robotwin &amp; unitree g1 统一接入 agent/harness 具身智能 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/xr-harness-unified-embodiment-primitives.html">XR-Harness：面向物理基座模型的统一具身原语与协议</a></h3>
+          <p class="card-title-en">XR-Harness: Unified Embodiment Primitives for Physical Foundation Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 自变量机器人开源 Agent Harness + RAP 协议，覆盖桌面双臂与 Unitree G1</div>
+            <div class="badge-exp">🧪 RoboDojo 75.5 分 / 69.3% (GPT-6-Astra) | 跨 RoboTwin &amp; Unitree G1 统一接入</div>
+          </div>
+          <p class="card-tldr">面向物理基座模型开源的标准化 Agent Harness 与机器人智能体协议（RAP），将异构硬件本体抽象为运行时可发现上下文，通过异步多速率执行运行时统一协调 VLM 慢思考、VLA 连续控制、状态验证与可逆人类接管，一套上层代码无缝跨双臂与 Unitree G1。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.26417" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/X-Square-Robot/xr-harness" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/xr-harness-unified-embodiment-primitives.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|VLA/WAM/JEPA" data-search="grounding dexterous world action models in physical representations sage-dexman：锚定物理表征的灵巧手世界动作模型 chaojian shi*, xulan qiu*, hangxu liu, kaipeng fang, xuekun jiang, jinghao yan, jiafei cao, zhaoyang lyu, jiarong xu†, yunsong zhou† 上海人工智能实验室 (internrobotics) uc san diego 上海交通大学 针对现有视频 wam 在高自由度灵巧手中因手指严重自遮挡导致“画面看清了、动作猜不准”的困境，sage-dexman 在预训练视频生成器之上构建“未来视频 → 3d 点流 → 运动学手部拓扑 → 关节动作”四级物理链式因子分解，真机 6 项复杂灵巧操作达成 62.5% 成功率（领先最强基线 16.7 个百分点）。 上海 ai lab + ucsd + 上交联合提出，22 项灵巧手仿真 + 6 项真机任务 +16.7pp bench2dex 22 任务 53.2% (+5.6pp) | 真机 6 项灵巧任务 62.5% (+16.7pp) 灵巧手 vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">VLA/WAM/JEPA</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-25/sage-dexman-physical-dexterous-wam.html">Sage-DexMan：锚定物理表征的灵巧手世界动作模型</a></h3>
+          <p class="card-title-en">Grounding Dexterous World Action Models in Physical Representations</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 上海 AI Lab + UCSD + 上交联合提出，22 项灵巧手仿真 + 6 项真机任务 +16.7pp</div>
+            <div class="badge-exp">🧪 Bench2Dex 22 任务 53.2% (+5.6pp) | 真机 6 项灵巧任务 62.5% (+16.7pp)</div>
+          </div>
+          <p class="card-tldr">针对现有视频 WAM 在高自由度灵巧手中因手指严重自遮挡导致“画面看清了、动作猜不准”的困境，Sage-DexMan 在预训练视频生成器之上构建“未来视频 → 3D 点流 → 运动学手部拓扑 → 关节动作”四级物理链式因子分解，真机 6 项复杂灵巧操作达成 62.5% 成功率（领先最强基线 16.7 个百分点）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.24998" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/Sage-PhysicalAI/Sage-DexMan" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-25/sage-dexman-physical-dexterous-wam.html">进入精读 →</a>
+        </div>
+      </article>
       <article class="card" data-tags="Agent/Harness|具身智能|机械臂操作|灵巧手" data-search="ruabench: benchmarking robot-use agents under real-time dynamic manipulation constraints ruabench：实时动态约束下的具身 agent 基准 ruabench team (tsinghua university, tencent robotics x, sharpa, infinigence ai, striding ai, xspark ai et al.) 清华大学 tencent robotics x sharpa infinigence ai 首次将物理仿真时间与大模型推理墙钟延迟强绑定，提出 73 个动态操作场景（覆盖单/双臂夹爪与灵巧手），系统揭示现有 robot-use agent 在真机实时节拍下“推理越深、响应越慢、成功率断崖式下跌”的核心瓶颈。 20+ 顶尖高校与产业机器人实验室联合开源（清华 + 腾讯 robotics x 等） 73 动态任务 × 4 构型 × 4 实时延迟档位 agent/harness 具身智能 机械臂操作 灵巧手">
         <div>
           <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span><span class="tag">灵巧手</span></div>

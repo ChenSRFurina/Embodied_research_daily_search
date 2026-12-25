@@ -4,6 +4,54 @@
   ],
   "papers": [
     {
+      "id": "2612.38446",
+      "slug": "jevbot-efficient-robot-use-agent",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.37738",
+      "slug": "ordered-action-transport-at-rope",
+      "title": "Ordered Action Transport for Generative Robot Policies",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.36972",
+      "slug": "jepa-dots-2-cross-view-goal-queries",
+      "title": "JEPA Dots 2: Toward General Physical Intelligence: Grounding Robot Actions with Cross-View Object and Goal Queries",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.35449",
+      "slug": "dexwla-agentic-dexterous-manipulation",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.30283",
+      "slug": "crossmemvla-anchor-event-memory-coupling",
+      "title": "CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.29539",
+      "slug": "stage-wam-hierarchical-generative-replay",
+      "title": "STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.26417",
+      "slug": "xr-harness-unified-embodiment-primitives",
+      "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2612.24998",
+      "slug": "sage-dexman-physical-dexterous-wam",
+      "title": "Grounding Dexterous World Action Models in Physical Representations",
+      "date": "2026-12-25"
+    },
+    {
       "id": "2612.25287",
       "slug": "ruabench-robot-use-agent-benchmark",
       "title": "RUABench: Benchmarking Robot-Use Agents under Real-Time Dynamic Manipulation Constraints",
