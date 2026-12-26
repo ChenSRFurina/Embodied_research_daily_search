@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-26",
+  "daily_summary": "本日精选 8 篇 2026 年 12 月 23–24 日最新发布的具身智能前沿工作，全面覆盖五大方向：跨 7 仿真器 1.38 万场景纯在线 RL 缩放的通用 Robot-Use Agent（RUA-R1）、揭露系统级共执行干扰并提出 Policy Backbone 的边缘效率基准（EmbodiedPerf）、物理对齐世界模型后训练框架（WorldPACE）、基于触觉接触门控抗噪单目视频灵巧手学习（DexTrust）、消除视觉目标捷径的几何关系动作模型（GRAM）、共享人-机手部潜空间的 2,000 小时第一视角灵巧手预训练（Ego2Dex）、以 48.8% 更少 token 持平重型代理的极简机械臂 Harness（Robo-Pi）以及内置凝视 3D 世界模型的零样本安全推演代理（WorldRUA）。",
+  "papers": [
+    {
+      "id": "2612.41437",
+      "slug": "rua-r1-heterogeneous-simulators-rl",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "short_title": "RUA-R1：跨异构仿真器大规模在线 RL 训练的通用 Robot-Use Agent",
+      "published": "2026-12-24",
+      "authors": "Zhexuan Xu, Yuchen Yan, Zuojun Li, Ke Cheng, Changwei Peng, Hao Lin, Chunyang Zhu, Zhen Guo, Zhanpeng Huang, Ranwen Jia, Caizimu Shen, Jialin Zhang, Xu Fu, Lei Ke, Zhijun Chen, Yanghao Li, Wenhao Tang, Wenbo Li, Yinuo Chen, Qi Yao, Ke Yang, Weiyang Wang, Shengbang Liu, Yufan Chen, Haoyang Yu, Tianlin Li, Quanlu Zhang, Boxun Li, Feng Gao, Chao Yu, Yu Wang",
+      "institutions": ["清华大学", "北京大学", "Striding AI", "Infinigence-AI", "南京大学", "华中科技大学", "西安交通大学"],
+      "tags": ["Agent/Harness", "机械臂操作", "具身智能"],
+      "endorsement": "清华 + 北大 + 无问芯穹等 9 机构联合提出，7 仿真器 13,890 场景在线 RL + 四真机零样本迁移",
+      "experiment_badge": "4 大基准均值 80.0% (+60.1pp) | LIBERO 89.0% / LIBERO-PRO 88.3% | 四真机零样本提速 3.1×",
+      "tldr": "无需人类示教，基于 Qwen3.8-27B 在 7 个仿真器、5 个物理引擎、10 种本体共 13,890 个场景上通过纯在线强化学习（DAGPO + RUA-Harness + RUA-Infra）训练通用 Robot-Use Agent，四大基准平均成功率达 80.0%（+60.1 pp），并零样本迁移至四类单/双臂真机，速度最高达 GPT-6 Astra 的 3.1 倍。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.41437"
+      },
+      "deep_read": {
+        "motivation": "当前 Robot-Use Agent（RUA）在线强化学习往往局限在单一仿真器中，共享同一套物理模型与渲染管线，难以泛化至多变的真实物理世界；而跨异构仿真器联合训练又面临外观/动力学/本体差异大、回合时长悬殊（高达 20 倍偏斜）等探索与系统调度难题。",
+        "method": [
+          "RUA-Harness 跨本体探索协议：通过统一 3D 几何感知、动作分块（Action Chunking）与共享坐标系接口，屏蔽不同仿真器与机器人本体的底层控制差异。",
+          "RUA-Infra 异构异步 rollout 引擎：针对不同仿真任务高达 20× 的回合耗时偏斜，采用解耦异步采样调度维持高 GPU/CPU 利用率。",
+          "DAGPO（Decoupled Asynchronous Group Policy Optimization）：将异步策略优化与渐进式前沿课程（Progressive Frontier Curriculum）结合，按任务前沿难度动态分配探索预算。"
+        ],
+        "experiments": [
+          "在 LIBERO、LIBERO-PRO、RoboLab-120 与 RoboTwin 2.0 四大基准上取得 80.0% 平均成功率，较基座模型 Qwen3.8-27B 暴涨 +60.1 个百分点；其中 LIBERO 达 89.0%，零样本扰动基准 LIBERO-PRO 达 88.3%，同时完整保留通用多模态、数学与代码能力。",
+          "消融实验证实仿真器多样性改变了物理泛化的缩放曲线：固定更新预算下，覆盖更多仿真器显著提升样本效率与跨分布迁移，避免单一域训练的平台期效应。",
+          "真机零样本迁移：直接部署到单/双臂 Franka FR3、ARX X5 与 YAM 四套真实机器人平台，在配对真机测试中成功率持平闭源旗舰 GPT-6 Astra，同时端到端执行提速最高达 3.1×。"
+        ],
+        "reproducibility": "论文详尽披露了 13,890 场景分布、RUA-Harness 3D 坐标系接口与 DAGPO 异步训练超参；随首发预印本暂未公开完整代码仓库链接，建议持续追踪清华与无问芯穹团队后续开源更新。",
+        "limitations_and_takeaways": [
+          "启发 1：多物理引擎/多仿真器联合在线 RL 正在成为具身通用能力的新 Scaling 轴线——仿真器多样性本身就是抑制过拟合与实现零样本 Sim-to-Real 的关键正则。",
+          "启发 2：27B 开源权重经大规模异构 RL 后即可在真机上以 3.1× 速度追平闭源超大模型，说明专用端侧/中尺寸 RUA 具备极强实用性价比。"
+        ]
+      }
+    },
+    {
+      "id": "2612.40954",
+      "slug": "embodiedperf-policy-backbone-systems",
+      "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+      "short_title": "EmbodiedPerf：面向边缘与云端具身系统的执行效率剖析与 Policy Backbone 运行时",
+      "published": "2026-12-24",
+      "authors": "Yichong Zhang*, Jiayi Qian*, Yanxiang Zhu, Zizhuo Wang, Jason Jabbour, Zishen Wan",
+      "institutions": ["哥伦比亚大学", "佐治亚理工学院", "哈佛大学"],
+      "tags": ["具身智能", "Agent/Harness", "VLA/WAM/JEPA"],
+      "endorsement": "哥大 Zishen Wan 组 + Georgia Tech + 哈佛联合出品（AAAI 2027 Oral & ICLR 2027 录用）",
+      "experiment_badge": "Jetson Thor P99 延迟降 5.8× (21.9ms→<4ms) | 人形单脚落地 28/50→47/50 | 误差 <11.2%",
+      "tldr": "针对具身模型“单步推理快≠任务完成快”及共享 GPU 共执行干扰的盲区，提出全链路效率基准 EmbodiedPerf、高精度性能解析模型及共享 GPU 协调运行时 Policy Backbone，在 Jetson Thor 上将低层控制 P99 延迟压低 5.8×，并将人形机器人共执行落地成功率从 28/50 恢复至 47/50。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40954",
+        "project": "https://wan-research-group.github.io/EmbodiedPerf/"
+      },
+      "deep_read": {
+        "motivation": "学术界常以单次前向推理速度或吞吐量评估 VLA/WAM 效率，却忽视了系统级真实瓶颈：调用频次激增会抵消单次加速收益，且高层慢策略（VLA/HLM）与低层高频控制器（如人形 WBC）共享机载 GPU 时会产生严重的显存带宽与算力争用，直接导致真机摔倒或操作失败。",
+        "method": [
+          "EmbodiedPerf 标准化测量契约：横跨 NVIDIA H100、Jetson Thor 与 Jetson Orin 平台，在 RoboTwin 操作与 Unitree G1 全身控制任务中同步采集任务级与推理级延迟、能耗及任务成功率，并以独立基线隔离共执行干扰。",
+          "跨层级性能解析模型：将底层算子与推理开销映射至端到端任务时长与能耗，支持在部署前定量预测四类系统优化的真实收益。",
+          "Policy Backbone 共享 GPU 运行时：借助 NVIDIA MPS（Multi-Process Service）、CUDA 流优先级隔离与编译态控制更新，确保高频低层控制回路不被高层推理尖峰阻塞。"
+        ],
+        "experiments": [
+          "揭示“单步推理 vs 任务效率”背离：在 RoboTwin 上，TurboVLA 单次请求比 DM0.5 快 26×，但由于需要发出 191 次调用（DM0.5 仅 4.3 次），整任务完成时间仅快 2%；且 8 组 H100 配置中有 5 组动作物理执行占总时长超 90%。",
+          "定量刻画共执行干扰：在单块 Jetson Thor GPU 上并发运行高层 OpenHLM 与低层 SONIC 人形控制器时，SONIC 控制 P99 响应时间从 6.7 ms 飙升至 21.9 ms，导致单脚落地仿真成功率从 44/50 暴跌至 28/50。",
+          "系统优化收益显著：启用 Policy Backbone 后，Jetson Thor 控制 P99 延迟降低 5.8×，H100 降低 3.0×，Jetson Orin 降低 2.8×，人形单脚落地成功率不仅完全恢复，还提升至 47/50；性能模型对任务延迟与能耗的预测误差分别控制在 11.2% 与 3.1% 以内。"
+        ],
+        "reproducibility": "已上线项目主页（wan-research-group.github.io/EmbodiedPerf/），已被 AAAI 2027（Oral）与 ICLR 2027 录用，测量契约与基于 MPS 的流优先级运行时设计可直接应用于各类 Jetson 机载具身系统。",
+        "limitations_and_takeaways": [
+          "启发 1：具身模型压缩不能只盯单步 latency——减少推理调用次数（如增大有效 chunk）与避免共享 GPU 抢占对任务成功率的贡献往往更大。",
+          "启发 2：对于采用“高层 VLA + 低层全身控制”双系统的全尺寸人形机器人，GPU 流优先级与算力隔离（如 MPS）应作为标配基础设施。"
+        ]
+      }
+    },
+    {
+      "id": "2612.40834",
+      "slug": "worldpace-physically-aligned-world-modeling",
+      "title": "WorldPACE: Physically Aligned Post-Training for Reliable World Modeling",
+      "short_title": "WorldPACE：面向物理可靠世界模型的价值校准与对齐后训练",
+      "published": "2026-12-24",
+      "authors": "Yuquan Xue, Chuanrui Zhang, Zhiliang Zhu, Zhirui Fang, Jinwei Liu, Baorui Ma, Ziwei Wang",
+      "institutions": ["南洋理工大学 (NTU)", "哈尔滨工程大学", "Noetix Robotics (松延动力)"],
+      "tags": ["VLA/WAM/JEPA", "具身智能", "机械臂操作"],
+      "endorsement": "NTU Ziwei Wang 团队 + 松延动力联合研究，WorldArena 2.0 整体提升 +38% / OOD +50%",
+      "experiment_badge": "WorldArena 2.0 +38% (OOD +50%) | Cosmos 3 综合分 33.03→46.36 (难点 50.10)",
+      "tldr": "针对现有具身世界模型画面逼真却常在接触动力学与物理边界上产生幻觉的问题，提出融合价值引导经验校准（VEC）与物理对齐自强迫（PAF）的后训练框架 WorldPACE，在 WorldArena 2.0 与真机操作评测中整体得分提升 38%、OOD 泛化提升 50%，将 Cosmos 3 综合分从 33.03 拉升至 46.36。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40834",
+        "project": "https://xxreinsno.github.io/worldpace/"
+      },
+      "deep_read": {
+        "motivation": "仅在专家示教视频上训练的大规模世界模型（如 Cosmos 3）虽然视觉生成质量高，但在接触密集操作或长程滚动推演时容易出现物体穿模、瞬移或接触动力学失真等“物理幻觉”，无法可靠地作为规划与策略评估底座。",
+        "method": [
+          "价值引导经验校准（Value-Guided Experience Calibration, VEC）：利用 Q 值引导冻结策略主动探索高挑战性但物理上可行的交互状态，采集覆盖边界接触与非典型失败边缘的校准轨迹。",
+          "物理对齐自强迫（Physically Aligned Forcing, PAF）：将自回归自强迫（Self-Forcing）训练与基于真实观测的时空特征对齐损失结合，在长程递归推演中锚定物体空间几何与动力学演化，抑制误差漂移。"
+        ],
+        "experiments": [
+          "在 WorldArena 2.0 基准上开展全面评估：WorldPACE 相比基线世界模型取得 +38% 的总体性能提升，在未见分布外（OOD）物理交互场景下实现 +50% 的跃升。",
+          "集成至 Cosmos 3 全模态世界模型后，全轨迹综合保真度得分由 33.03 大幅提升至 46.36；在高难度物理交互子集上达到 50.10，相对增幅达 50.5%。",
+          "在真实机械臂操作场景中验证了经过物理对齐后训练的世界模型能够显著改善长程接触预测稳定性与规划一致性。"
+        ],
+        "reproducibility": "已上线项目主页（xxreinsno.github.io/worldpace/）展示可视化对比与方法详情，官方开源代码库预计随后续更新释出。",
+        "limitations_and_takeaways": [
+          "启发 1：世界模型的“视觉逼真度”与“物理可靠性”存在明显鸿沟，引入 Q 值校准的边缘交互数据 + Self-Forcing 时空特征锚定是低成本对齐物理规律的有效后训练范式。",
+          "局限性：经验校准阶段依赖合理定义的任务/物理可行性价值函数，在极端柔体或流体操作中的推广性仍有待进一步验证。"
+        ]
+      }
+    },
+    {
+      "id": "2612.40788",
+      "slug": "dextrust-noisy-monocular-video-dexterous-rl",
+      "title": "DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos",
+      "short_title": "DexTrust：利用触觉接触门控从含噪单目视频学习灵巧操作",
+      "published": "2026-12-24",
+      "authors": "Haoxuan Xu, Yinghao Liu, Chengfeng Zhao, Haoran Xu, Yao Sun, Liang Pan, Yuan Liu",
+      "institutions": ["香港科技大学 (HKUST)", "哈尔滨工业大学(深圳)", "ACE Robotics"],
+      "tags": ["灵巧手", "机械臂操作"],
+      "endorsement": "HKUST + 哈工大(深圳) + ACE Robotics 联合提出，三类灵巧手覆盖且单卡半小时训完",
+      "experiment_badge": "DexYCB Wuji 37/45 | XHand 36/45 (vs 基线 12/45) | 单 GPU ~31.5 分钟训完",
+      "tldr": "揭示单目视频 3D 手-物估计误差在“接触前（腕部全局偏差）”与“接触后（指形畸变破坏抓握）”呈现截然不同的破坏模式，提出基于仿真指尖力触觉接触门控的残差 RL 框架 DexTrust，配合在线偏置修正与接触前状态回放，单 GPU 半小时即可训出抗噪策略，XHand 成功序列数达基线 3 倍（36/45 vs 12/45）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40788",
+        "project": "https://haoxuanxu1024.github.io/DexTrust/"
+      },
+      "deep_read": {
+        "motivation": "从海量人类单目 RGB 演示视频学习灵巧操作极具潜力，但单目重建得到的 3D 手部与物体位姿不可避免地存在噪声与遮挡误差；若在 RL 中无差别地强制跟踪含噪参考手指姿态，反而在接触物体后会直接挤飞或破坏稳定抓握。",
+        "method": [
+          "接触依赖的参考信任切换（Tactile Contact Gate）：利用仿真指尖接触力检测物理接触瞬间——接触前信任手腕与手-物相对接近引导以加快趋近；一旦建立接触，门控立即屏蔽含噪参考指形误差，转为优先跟踪平滑物体运动轨迹。",
+          "在线参考偏置修正（Online Bias Correction）：在动作残差空间内动态估计并补偿手腕/目标定位的系统性常模偏差。",
+          "接触前状态重采样回放（Pre-Contact State Replay）：从策略已成功抵达的高价值接触前物理状态重启仿真轨迹，显著加速高维灵巧接触探索。"
+        ],
+        "experiments": [
+          "在 DexYCB、TACO 与 ACE-Data-0 三大基准上跨 Wuji、Inspire 与 XHand 三款多指灵巧手系统验证，证明方法具备强跨构型适应性与抗噪声退化鲁棒性。",
+          "在 DexYCB 单目含噪估计测试中，Wuji 灵巧手成功完成 37/45 序列（无动态门控基线仅 28/45）；XHand 成功完成 36/45 序列，是强对比基线 ConTrack（12/45）的 3 倍。",
+          "训练极度高效：在单张 GPU 上每个技能策略平均仅需约 31.5 分钟即可收敛。"
+        ],
+        "reproducibility": "已上线项目主页（haoxuanxu1024.github.io/DexTrust/），残差 RL + 触觉力门控结构简洁，单卡半小时训练周期非常便于学术团队复现与扩展到自定义单目视频源。",
+        "limitations_and_takeaways": [
+          "启发 1：“物理接触发生后，停止盲信人类视频的手指姿态估计，改信真实接触力与物体运动”是一个非常犀利的物理直觉。",
+          "局限性：当前主要在仿真物理引擎中验证不同灵巧手构型的抗噪跟踪学习，后续向真机带触觉传感器灵巧手的 Sim-to-Real 迁移值得期待。"
+        ]
+      }
+    },
+    {
+      "id": "2612.40603",
+      "slug": "gram-geometric-relational-action-model",
+      "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+      "short_title": "GRAM：克服视觉目标捷径学习的几何关系动作模型",
+      "published": "2026-12-24",
+      "authors": "Yingji Zhong, Xiaoji Zheng, Xiaoyang Guo, Xiaoyu Yue, Jiawang Bai, Jiacheng Wei, Yixiao Ge, Dan Xu",
+      "institutions": ["香港科技大学 (HKUST)", "小鹏机器人 (XPENG Robotics)"],
+      "tags": ["机械臂操作", "VLA/WAM/JEPA", "具身智能"],
+      "endorsement": "HKUST Dan Xu 组 + 小鹏机器人联合研发，提出 RoboCasa-Geom 空间泛化基准并在 IRON 人形真机验证",
+      "experiment_badge": "RoboCasa GR1 Tabletop & OOD 领先 | RoboCasa-Geom 空间外推 | 小鹏 IRON 人形真机验证",
+      "tldr": "指出依赖未来视觉目标预测的 VLA 策略极易陷入图像外观“捷径学习”而丧失空间外推能力，提出统一几何感知、实体间显式关系建模与动作提议生成的 GRAM 模型，并构建系统评测插值/外推/组合空间泛化的 RoboCasa-Geom 基准，在小鹏 IRON 人形机器人真机上验证了强空间推理鲁棒性。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40603"
+      },
+      "deep_read": {
+        "motivation": "当前许多先进 VLA 模型通过先预测未来视觉目标图像再经逆动力学解码动作，然而策略往往学会了从视觉目标背景/像素分布中走捷径；即使直接拼接 3D 几何特征，视觉捷径依然占主导地位，导致物体一旦发生横向、深度或高度偏移便迅速失效。",
+        "method": [
+          "任务相关实体几何解耦：在 3D 几何特征表征之上，显式分离执行交互的机械手/末端执行器与目标操作物体的局部几何表征。",
+          "显式几何关系建模（Relational Modeling）：在交互实体之间构建空间相对关系表征，从结构上阻断模型对无关背景像素的过拟合捷径。",
+          "关系驱动动作提议引导：将几何关系解码为显式动作提议（Action Proposals），用于直接引导动作生成专家，使策略自适应协同利用视觉世界建模与几何关系推理。"
+        ],
+        "experiments": [
+          "提出 RoboCasa-Geom 空间泛化基准：基于 RoboCasa GR1 Tabletop 构建，沿横向位置、深度与高度三个轴向严格受控变量，系统评测空间插值、外推、组合泛化与关系泛化能力。",
+          "在 RoboCasa GR1 Tabletop 标准集、域外（OOD）变体以及 RoboCasa-Geom 基准上均取得领先表现，在空间外推与物体布局重组测试中显著优于纯视觉目标条件化 VLA 基线。",
+          "真机物理部署：在小鹏 IRON 人形机器人真机上完成多组空间位置变化与实体关系推理操作实验，验证了几何关系动作建模向真实人形硬件的有效性。"
+        ],
+        "reproducibility": "论文提出了清晰的几何解耦-关系建模-动作提议架构以及可复现的 RoboCasa-Geom 空间受控评测协议，后续代码与基准脚本随作者及小鹏机器人发布渠道跟进。",
+        "limitations_and_takeaways": [
+          "启发 1：仅仅把深度/点云特征喂给 VLA 并不能自动解决空间泛化——必须通过“实体解耦 + 显式相对关系解码动作提议”打破视觉目标捷径。",
+          "启发 2：RoboCasa-Geom 将横向/深度/高度拆轴测试的做法，为后续评测机械臂与人形操作策略的真实 3D 空间泛化提供了极佳标准。"
+        ]
+      }
+    },
+    {
+      "id": "2612.39252",
+      "slug": "ego2dex-shared-human-robot-hand-latents",
+      "title": "Ego2Dex: Learning Dexterous Manipulation through Shared Human–Robot Hand Latents",
+      "short_title": "Ego2Dex：基于人-机共享手部潜空间的第一视角灵巧操作学习",
+      "published": "2026-12-23",
+      "authors": "Qingyu Fan, Yong Wang, Lei Zhou, Jinkun Hao, Tianyu Wang, Yanhong Zeng, Kecheng Zheng, Xing Zhu, Yujun Shen, Zuxuan Wu",
+      "institutions": ["复旦大学", "Robbyant 上海创新研究院"],
+      "tags": ["灵巧手", "VLA/WAM/JEPA"],
+      "endorsement": "复旦大学可信具身智能研究院 + Robbyant 开源，2,000h 第一视角预训练 + UR7e 双臂 Sharpa 灵巧手真机",
+      "experiment_badge": "DexJoCo 57.8% (+6.3pp) | Bench2Dex 32.7% (+4.6pp) | 双臂灵巧真机 18.0%→45.0%",
+      "tldr": "为打通大规模人类第一视角手部视频与异构多指灵巧手控制空间的壁垒，提出基于专用 Transformer 编解码器的共享手部潜空间（Articulation VAE）与世界-动作联合预测模型 Ego2Dex，经 2,000 小时人类视频预训练后在双臂 UR7e + Sharpa Wave W01 真机上将跨任务成功率从 18.0% 提升至 45.0%（2.5×）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.39252",
+        "project": "https://robbyant-research.github.io/Ego2Dex/",
+        "code": "https://github.com/robbyant-research/Ego2Dex"
+      },
+      "deep_read": {
+        "motivation": "灵巧手遥操数据采集极度昂贵，而海量第一视角人类手-物交互视频（Egocentric Human Demonstrations）又因人手自由度与各型号机器人灵巧手关节结构迥异，缺乏统一动作接口将人类手部运动监督直接对齐并迁移到多构型机械手。",
+        "method": [
+          "共享人-机手部潜空间（Shared Hand Latent Space）：为人类手部姿态及各型机器人原生关节构型配备专用 Transformer 编码器与解码器，通过自重构与成对跨手监督对齐至统一紧凑手部潜空间。",
+          "世界-动作联合预测骨干：基于统一接口训练世界-动作模型，联合预测未来视觉潜表征与由“相对手腕运动 + 共享手部潜向量”构成的动作块（Action Chunks）。",
+          "2,000 小时第一视角大规模预训练与后训练：先在约 2,000 小时人类第一视角数据（800h EgoDex + 1,200h 扩展语料）上以 4,096 全局批大小预训练 15k 步，再针对具体灵巧手任务微调。"
+        ],
+        "experiments": [
+          "DexJoCo 基准（11 项灵巧任务，共 4,950 回合）：引入第一视角预训练后整体成功率从 51.5% 提升至 57.8%（+6.3 pp，成功完成 2,859/4,950 回合）。",
+          "Bench2Dex 跨本体基准（8 种任务-本体组合，共 4,800 回合）：整体成功率从 28.1% 提升至 32.7%（+4.6 pp，成功完成 1,568/4,800 回合）。",
+          "真机双臂灵巧平台验证（双 UR7e 机械臂 + Sharpa Wave W01 灵巧手 + 头戴 RealSense D435，5 项任务各测 20 次）：预训练使真实世界整体操作成功率从 18.0% 跃升至 45.0%（相对提升 2.5 倍）。"
+        ],
+        "reproducibility": "已全面开源项目主页（robbyant-research.github.io/Ego2Dex/）与官方 GitHub 仓库（github.com/robbyant-research/Ego2Dex），附带预训练接口、微调配置与真实 UR7e + Sharpa W01 实验细节。",
+        "limitations_and_takeaways": [
+          "启发 1：在人手与多款灵巧手之间学习可双向解码的“共享关节潜空间”，既能避免硬编码运动学重定向的精度损失，又能让不同构型灵巧手共享人类第一视角数据红利。",
+          "局限性：构建跨手配对监督阶段仍需一定对齐样本，且在接触力/滑移精细调节方面尚依赖视觉-关节闭环。"
+        ]
+      }
+    },
+    {
+      "id": "2612.38661",
+      "slug": "robo-pi-good-harness-for-robot-use-agents",
+      "title": "What Makes a Good Harness for Robot-Use Agents?",
+      "short_title": "Robo-Pi：面向代码驱动机械臂 Agent 的极简高性能 Harness 设计原则",
+      "published": "2026-12-24",
+      "authors": "Hengyi Liu, Jiawei Gu, Linjie Li, Benlin Liu, Kangrui Wang, Yiming Liu, Xiang Fan, Manling Li, Ranjay Krishna",
+      "institutions": ["华盛顿大学 (UW)", "西北大学 (Northwestern)", "清华大学"],
+      "tags": ["Agent/Harness", "机械臂操作"],
+      "endorsement": "UW Ranjay Krishna + 西北大学 Manling Li + 清华联合研究，481 项 EFE 任务省 48.8% token",
+      "experiment_badge": "EFE-481 33.3% (持平 Codex 33.9%) | 输入 Token 减少 48.8%",
+      "tldr": "系统回答“代码控制机械臂的 Agent Harness 该怎么设计”：提出持久化 Python 工作区运行时 Robo-Pi，允许模型代码调度后台实时传感器反馈控制器并在动作执行前利用深度图做无状态碰撞预检，在 481 项 EFE 标准任务上以少 48.8% 的输入 token 持平重型 Codex 代理。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.38661",
+        "project": "https://henryliu0405.github.io/robo-pi/"
+      },
+      "deep_read": {
+        "motivation": "当基础模型通过编写代码控制机器人时，哪些决策应由外围 Harness 程序自主实时处置，哪些必须等待模型下一轮推理，一直缺乏清晰边界；直接套用通用 Coding Agent（如 Codex）往往导致提示词冗长、token 暴涨且无法拦截物理碰撞风险。",
+        "method": [
+          "持久化 Python 工作区（Robo-Pi）：精简可扩展的执行工作区，支持模型编写的脚本直接调度后台高频控制线程，在等待模型多轮推理期间持续读取传感器并微调低层指令。",
+          "无状态碰撞安全预检工具：在执行不可逆或高风险移动指令前，Harness 强制提供并调用基于缓存深度图与相机标定参数的几何路径碰撞校验。",
+          "文本技能与程序化原语封装：向模型暴露结构化控制原语与文本技能说明，避免大模型每回合从零手写底层运动学与采样代码。"
+        ],
+        "experiments": [
+          "在 Embodied First Exam (EFE) Standard 的 481 个核心仿真操作任务上以 GPT-6.1 Sol（高推理强度）开展系统对照评测。",
+          "Robo-Pi 取得 33.3% 成功率，几乎完全追平重型通用软件 Agent 框架 Codex（33.9%），同时每回合平均输入 token 消耗大幅降低 48.8%。",
+          "消融实验验证了“后台连续反馈控制”与“深度图执行前碰撞校验”是降低多轮试错开销与保护物理安全的最关键 Harness 原语。"
+        ],
+        "reproducibility": "已上线项目主页（henryliu0405.github.io/robo-pi/），Robo-Pi 工作区结构极轻量化，非常容易迁移至实验室常见机械臂 Python SDK 与深度相机环境。",
+        "limitations_and_takeaways": [
+          "启发 1：机器人 Harness 不应简单照搬软件工程 Agent——核心准则一是“跨回合间隙的实时纠偏交给程序后台”，二是“高风险移动前必须由确定性深度几何工具把关”。",
+          "启发 2：精简专用 Harness 能在几乎不损失任务成功率的前提下直接砍半 token 账单（-48.8%），工程性价比极高。"
+        ]
+      }
+    },
+    {
+      "id": "2612.38306",
+      "slug": "worldrua-zero-shot-built-in-world-model",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "short_title": "WorldRUA：内置持久化 3D 世界模型的零样本安全 Robot-Use Agent",
+      "published": "2026-12-23",
+      "authors": "Guangyang Wu, Zhibin Qin, Wenting Luan, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu",
+      "institutions": ["上海交通大学", "新加坡国立大学 (NUS)", "国防科技大学", "上海创新研究院"],
+      "tags": ["Agent/Harness", "VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "上交 + NUS Xinchao Wang 等联合开源，RoboTwin 2.0 90.6% 且双臂真机 8/12 完胜",
+      "experiment_badge": "RoboTwin 2.0 90.6% (耗时 -37%) | LIBERO-PRO 步数 -58% | 双臂真机 8/12 vs 5/12",
+      "tldr": "针对现有零样本 Robot-Use Agent 缺乏跨步持久记忆且直接将未验证动作发往物理硬件的问题，提出在执行过程中在线生长“中心凹式（Foveated）持久化 3D 世界模型”的 WorldRUA 框架，先在内部世界模型中安全预演并校验程序后再下发真机，在 RoboTwin 2.0 达到 90.6% 成功率并缩短 37% 回合耗时，双臂真机成功率达 8/12（基线 5/12）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.38306",
+        "project": "https://wuro-ai.github.io/WorldRUA/",
+        "code": "https://github.com/WURO-AI/WorldRUA"
+      },
+      "deep_read": {
+        "motivation": "基于通用大模型 API 的零样本 Robot-Use Agent 通常每次决策都要重新扫描和理解整帧场景，既缺乏持久空间记忆又无法在真机执行前预判碰撞与掉落风险，导致试错步数多、任务耗时长且在真实多阶段操作中容错率低。",
+        "method": [
+          "中心凹式持久化 3D 世界模型（Persistent Foveated World Model）：随机器人交互在线增量构建并更新 3D 场景记忆，在任务焦点区域保持高分辨率几何表征，同时持久保留已探索环境上下文。",
+          "内部沙盒预演与安全认证（Rehearse-Before-Execute）：LLM Agent 生成操作代码后，先在内置世界模型中进行前向推演与碰撞/可达性验证，仅将通过校验的安全步骤下发至真实物理硬件。",
+          "记忆复用跨任务加速：连续多阶段任务可直接查询已沉淀的场景 3D 世界模型，大幅减少重复视觉扫描与推理轮次。"
+        ],
+        "experiments": [
+          "RoboTwin 2.0 基准：在同一底层语言模型条件下，WorldRUA 取得 90.6% 成功率（超越最强 RUA 基线的 85.0%），同时单回合执行时间减少 37%。",
+          "LIBERO-PRO 基准：即便是搭配能力较弱的开源小权重 Agent 模型，WorldRUA 也能将所需环境交互步数减少 58%。",
+          "真实双臂机器人无人工干预多阶段测试：WorldRUA 成功完成 8/12 次试验，显著优于此前最优 RUA 框架的 5/12；在熟悉环境中执行后续序贯任务时，持久化场景记忆带来 1.7× 速度提升。"
+        ],
+        "reproducibility": "已完整开源项目主页（wuro-ai.github.io/WorldRUA/）与 GitHub 代码仓库（github.com/WURO-AI/WorldRUA），可即插即用接入现有基于代码的零样本 RUA 工作流。",
+        "limitations_and_takeaways": [
+          "启发 1：“先在自带 3D 世界模型中预演程序，通过安全认证后再上真机”为大模型直接控机器人的安全围栏与一次成功率提供了工程典范。",
+          "启发 2：持久化场景记忆在连续多任务家居/实验室环境中能直接兑现 1.7× 端到端提速，避免“每步失忆重看”。"
+        ]
+      }
+    }
+  ]
+}

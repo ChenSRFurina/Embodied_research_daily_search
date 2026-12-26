@@ -1,8 +1,57 @@
 {
   "days": [
+    "2026-12-26",
     "2026-12-25"
   ],
   "papers": [
+    {
+      "id": "2612.41437",
+      "slug": "rua-r1-heterogeneous-simulators-rl",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.40954",
+      "slug": "embodiedperf-policy-backbone-systems",
+      "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.40834",
+      "slug": "worldpace-physically-aligned-world-modeling",
+      "title": "WorldPACE: Physically Aligned Post-Training for Reliable World Modeling",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.40788",
+      "slug": "dextrust-noisy-monocular-video-dexterous-rl",
+      "title": "DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.40603",
+      "slug": "gram-geometric-relational-action-model",
+      "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.39252",
+      "slug": "ego2dex-shared-human-robot-hand-latents",
+      "title": "Ego2Dex: Learning Dexterous Manipulation through Shared Human–Robot Hand Latents",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.38661",
+      "slug": "robo-pi-good-harness-for-robot-use-agents",
+      "title": "What Makes a Good Harness for Robot-Use Agents?",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "2612.38306",
+      "slug": "worldrua-zero-shot-built-in-world-model",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "date": "2026-12-26"
+    },
     {
       "id": "2612.38446",
       "slug": "jevbot-efficient-robot-use-agent",
