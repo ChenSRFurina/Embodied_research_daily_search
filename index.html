@@ -417,7 +417,7 @@ a:hover { text-decoration: underline; }
     <header class="topbar">
       <div class="brand">
         <h1>🤖 具身智能每日精选 · Embodied AI Daily</h1>
-        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 2 天 · 23 篇）</p>
+        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 3 天 · 31 篇）</p>
       </div>
       <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
     </header>
@@ -425,7 +425,7 @@ a:hover { text-decoration: underline; }
     <section class="controls">
       <div class="control-row" id="date-bar">
         <span class="control-label">日期：</span>
-        <button class="pill active" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
+        <button class="pill active" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
       </div>
       <div class="control-row" id="tag-bar">
         <span class="control-label">方向：</span>
@@ -438,6 +438,142 @@ a:hover { text-decoration: underline; }
 
     <main id="content">
       
+    <section class="day-section" data-section-date="2026-12-27">
+      <div class="day-header">
+        <h2 class="day-title">📅 2026-12-27 精选论文与项目</h2>
+        <span class="day-count">共 8 篇</span>
+      </div>
+      <div class="day-summary"><strong>今日导读：</strong>本日精选 8 篇近期（12 月 16–24 日首发）兼具硬核真机/严谨基准实验支撑与强机构背书的具身智能前沿成果，全面覆盖五大方向：LLM + 人类简短反馈免重训修正 16-DoF 灵巧手真机长程轨迹（COLD）、ICLR 2027 录用的 SE(3) 等变关键位姿单样本 VLA 迁移（EquiKey）、Code→Policy→LM 分层统一具身执行框架（The Harness）、揭示 JEPA 反坍塌正则与动作学习耦合机制的理论与 Piper 真机实证（Beyond Representation Collapse）、无 EMA/显式正则的 20M 轻量高效压缩 JEPA 策略（Roll-JEPA）、基于第一视角 RGB 联合预测手部几何与触觉响应的 FeelFormer 框架（Touch-AoE）、8.6 万仿真本体 140 万演示零样本迁移真机的跨本体规模化法则（CORES）以及零推理开销潜空间动作效应监督 VLA（EffectVLA）。</div>
+      <div class="grid">
+      <article class="card" data-tags="灵巧手|Agent/Harness|机械臂操作" data-search="cold: correcting open-loop dexterous trajectories from reinforcement learning with llms and human feedback cold：结合大模型与人类反馈免重训修正灵巧手 rl 开环轨迹 xing liu, jun wan, haochen liu, zhenyu zou, yunlong dong 华中科技大学 (hust) principia ai 针对仿真 rl 灵巧手策略上真机时因微小接触与标定误差失效的痛点，cold 将开环关节轨迹视为可编辑程序，结合多模态日志（rgb-d、点云与关节遥测）、llm 诊断脚本与人类 1–2 句自然语言反馈，免重训策略即在 7 轮编辑（累计 40 次真机试验、约 2 小时 24 分钟）内打通 7-dof 机械臂 + 16-dof 灵巧手的 52 秒桌腿抓取-对准-插入-重抓-拧紧全流程。 华中科技大学 + principia ai 联合提出，7-dof 机械臂 + 16-dof 灵巧手真机长程装配验证 7 轮编辑/40 次真机运行完成 52 秒端到端装配 | 插入 0/5→3/3 | 2h24m 收敛 灵巧手 agent/harness 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/cold-correcting-open-loop-dexterous-trajectories.html">COLD：结合大模型与人类反馈免重训修正灵巧手 RL 开环轨迹</a></h3>
+          <p class="card-title-en">COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 华中科技大学 + Principia AI 联合提出，7-DoF 机械臂 + 16-DoF 灵巧手真机长程装配验证</div>
+            <div class="badge-exp">🧪 7 轮编辑/40 次真机运行完成 52 秒端到端装配 | 插入 0/5→3/3 | 2h24m 收敛</div>
+          </div>
+          <p class="card-tldr">针对仿真 RL 灵巧手策略上真机时因微小接触与标定误差失效的痛点，COLD 将开环关节轨迹视为可编辑程序，结合多模态日志（RGB-D、点云与关节遥测）、LLM 诊断脚本与人类 1–2 句自然语言反馈，免重训策略即在 7 轮编辑（累计 40 次真机试验、约 2 小时 24 分钟）内打通 7-DoF 机械臂 + 16-DoF 灵巧手的 52 秒桌腿抓取-对准-插入-重抓-拧紧全流程。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.41132" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-27/cold-correcting-open-loop-dexterous-trajectories.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="equikey: object-centric se(3)-equivariant keypose guidance for one-shot vla adaptation equikey：面向单样本 vla 迁移的物体中心 se(3) 等变关键位姿引导 zhian su*, wei yu*, yicheng ma, xidan zhang, weijie kong, huixu dong† 浙江大学 (grasp lab) 香港大学 (hku) torch kernel co., ltd. 针对通用 vla 在仅给单条示范（one-shot）时难以推断新任务精确 3d 几何位姿的瓶颈，提出分层框架 equikey：由物体中心 se(3) 等变关键位姿预测器 equikey 从单次示教中提取稀疏 3d 关键位姿序列，进而引导关键位姿条件化 vla 策略生成连续动作，在 robotwin 2.0 与 ur5 真机单样本 ood 任务上分别取得 76.9%（hard）与 73.3% 成功率。 iclr 2027 录用，浙大 grasp lab + hku 联合研发，ur5 真机单样本 ood 73.3% vs 18.3% robotwin 2.0 easy 77.1% / hard 76.9% (+44.6%) | ur5 真机单样本 ood 73.3% vs 18.3% vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/equikey-se3-equivariant-one-shot-vla.html">EquiKey：面向单样本 VLA 迁移的物体中心 SE(3) 等变关键位姿引导</a></h3>
+          <p class="card-title-en">EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 ICLR 2027 录用，浙大 Grasp Lab + HKU 联合研发，UR5 真机单样本 OOD 73.3% vs 18.3%</div>
+            <div class="badge-exp">🧪 RoboTwin 2.0 Easy 77.1% / Hard 76.9% (+44.6%) | UR5 真机单样本 OOD 73.3% vs 18.3%</div>
+          </div>
+          <p class="card-tldr">针对通用 VLA 在仅给单条示范（One-Shot）时难以推断新任务精确 3D 几何位姿的瓶颈，提出分层框架 EquiKey：由物体中心 SE(3) 等变关键位姿预测器 EQUIKEY 从单次示教中提取稀疏 3D 关键位姿序列，进而引导关键位姿条件化 VLA 策略生成连续动作，在 RoboTwin 2.0 与 UR5 真机单样本 OOD 任务上分别取得 76.9%（Hard）与 73.3% 成功率。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.40587" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-27/equikey-se3-equivariant-one-shot-vla.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|具身智能|机械臂操作" data-search="the harness: one agent harness for anything that acts the harness：面向任意具身与数字行动体的统一 agent harness 平台 sihan xu, zilin wang, hui shen, zhengjie xu, weiyang jin, yuwei niu, ye li, jiechen zhang, yinpei dai, yunhao luo, wenhao chai, xuweiyi chen, ziwei liu, stella x. yu 密歇根大学 (lmms-lab) 南洋理工大学 (ntu) epfl 普林斯顿大学 弗吉尼亚大学 提出开源跨载体统一平台 the harness，通过配置即可将任意基础模型转化为面向机械臂、桌面 gui 或游戏环境的分级策略（code → learned policy → language model），并引入每个控制 tick 运行的 agent 编写反射守卫与硬编码安全护盾，在 robodojo 取得 72.12 分、osworld 提升至 59.4%（+13.0pp），反应树中位延迟低至 0.001 秒。 umich lmms-lab stella yu + ntu ziwei liu + princeton 等联合开源，横跨机械臂/gui/minecraft robodojo 72.12 分 (64.58%) | osworld 59.4% (+13.0pp) | 反应树延迟 0.001s vs 2.25s agent/harness 具身智能 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/the-harness-one-agent-harness-for-anything.html">The Harness：面向任意具身与数字行动体的统一 Agent Harness 平台</a></h3>
+          <p class="card-title-en">The Harness: One Agent Harness for Anything that Acts</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UMich LMMs-Lab Stella Yu + NTU Ziwei Liu + Princeton 等联合开源，横跨机械臂/GUI/Minecraft</div>
+            <div class="badge-exp">🧪 RoboDojo 72.12 分 (64.58%) | OSWorld 59.4% (+13.0pp) | 反应树延迟 0.001s vs 2.25s</div>
+          </div>
+          <p class="card-tldr">提出开源跨载体统一平台 The Harness，通过配置即可将任意基础模型转化为面向机械臂、桌面 GUI 或游戏环境的分级策略（Code → Learned Policy → Language Model），并引入每个控制 tick 运行的 Agent 编写反射守卫与硬编码安全护盾，在 RoboDojo 取得 72.12 分、OSWorld 提升至 59.4%（+13.0pp），反应树中位延迟低至 0.001 秒。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.39739" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/EvolvingLMMs-Lab/the-harness" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-27/the-harness-one-agent-harness-for-anything.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="beyond representation collapse: how action learning reshapes jepa features for robot manipulation beyond representation collapse：动作学习如何重塑用于机械臂操作的 jepa 表征 kunyi tang, shupei gong, haojie zhang, jing wang, shuailong mou, jun wu, qiuguo zhu 浙江大学 (robotics &amp; machine intelligence lab) 系统剖析在机器人演示上预训练的 jepa 世界模型（如 lewm）中“防表征坍塌正则与下游动作控制”的真实关系，推翻“高斯分布匹配越紧/有效秩越高控制越强”的直觉（微调期保留 sigreg 反而掉点），进而提出融合条件混合器与历史/夹爪读出头的紧凑策略架构，在 40 项 libero 任务上将 17m 基础策略从 54.77% 拉升至 86.82%（全配置达 95.25%），并在 piper 真机三项任务达成 101/120 次成功。 浙江大学控制科学与工程学院团队，揭示 sigreg 等反坍塌指标误区并在 piper 真机 101/120 验证 libero 40 任务 54.77%→86.82% (全配 95.25%) | 真机 piper 101/120 vs psg-jepa 83/120 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/beyond-representation-collapse-jepa-manipulation.html">Beyond Representation Collapse：动作学习如何重塑用于机械臂操作的 JEPA 表征</a></h3>
+          <p class="card-title-en">Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 浙江大学控制科学与工程学院团队，揭示 SIGReg 等反坍塌指标误区并在 Piper 真机 101/120 验证</div>
+            <div class="badge-exp">🧪 LIBERO 40 任务 54.77%→86.82% (全配 95.25%) | 真机 Piper 101/120 vs PSG-JEPA 83/120</div>
+          </div>
+          <p class="card-tldr">系统剖析在机器人演示上预训练的 JEPA 世界模型（如 LeWM）中“防表征坍塌正则与下游动作控制”的真实关系，推翻“高斯分布匹配越紧/有效秩越高控制越强”的直觉（微调期保留 SIGReg 反而掉点），进而提出融合条件混合器与历史/夹爪读出头的紧凑策略架构，在 40 项 LIBERO 任务上将 17M 基础策略从 54.77% 拉升至 86.82%（全配置达 95.25%），并在 Piper 真机三项任务达成 101/120 次成功。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.39328" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-27/beyond-representation-collapse-jepa-manipulation.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|灵巧手" data-search="roll-jepa: compressing the world without losing control roll-jepa：无需 ema 与显式防坍塌的极简潜空间世界压缩策略 fan yang, yuting su, yuncheng you, zesen gan, fugui fan, ningyuan zhao, xiaobo wang, peiguang jing 天津大学 香港科技大学 (hkust) 深圳理工大学 (suat) 提出极简双目标 jepa 机器人策略 roll-jepa：无需独立 ema 目标编码器、stop-gradient 或 vicreg/sigreg 显式正则，仅靠“未来潜空间滚动预测（压缩任务无关干扰）”与“窗口端点动作监督（锚定控制细节并天然抑制坍塌）”联合优化，将特征协方差有效秩压低 79% 的同时将推理期仅 20m 参数的策略推向 libero 96.7%（97.3% 增强）、dexjoco 64.3% 与真机插拔 68%（基线 58%）。 天大 + hkust + suat 联合开源，单张 rtx 5090 两小时训出 20m 参数多基准 sota 策略 libero 96.7% (增强 97.3%) | mt50 91.7% | robotwin 2.0 86.3% | dexjoco 64.3% | 真机插拔 68% vs 58% vla/wam/jepa 机械臂操作 灵巧手">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">灵巧手</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/roll-jepa-compressing-world-without-losing-control.html">Roll-JEPA：无需 EMA 与显式防坍塌的极简潜空间世界压缩策略</a></h3>
+          <p class="card-title-en">Roll-JEPA: Compressing the World Without Losing Control</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 天大 + HKUST + SUAT 联合开源，单张 RTX 5090 两小时训出 20M 参数多基准 SOTA 策略</div>
+            <div class="badge-exp">🧪 LIBERO 96.7% (增强 97.3%) | MT50 91.7% | RoboTwin 2.0 86.3% | DexJoCo 64.3% | 真机插拔 68% vs 58%</div>
+          </div>
+          <p class="card-tldr">提出极简双目标 JEPA 机器人策略 Roll-JEPA：无需独立 EMA 目标编码器、stop-gradient 或 VICReg/SIGReg 显式正则，仅靠“未来潜空间滚动预测（压缩任务无关干扰）”与“窗口端点动作监督（锚定控制细节并天然抑制坍塌）”联合优化，将特征协方差有效秩压低 79% 的同时将推理期仅 20M 参数的策略推向 LIBERO 96.7%（97.3% 增强）、DexJoCo 64.3% 与真机插拔 68%（基线 58%）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.37438" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/teee000/Roll-JEPA" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-27/roll-jepa-compressing-world-without-losing-control.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|具身智能" data-search="touch-aoe: joint tactile and geometric modeling of egocentric hand manipulation touch-aoe：面向灵巧操作的第一视角手部几何与触觉联合建模 yifan yang, yanlin jin, bowen yang, yunliang wang, zishuo li, zhaowen zhou, changtao miao, zhao zhang, qun zhang, yingtian xu, bo zhang, zhe li, kai zhu 蚂蚁集团 (ant research) 中科院自动化所 (casia) 青瞳视觉 (chingmu) tachin technology 针对第一视角人类视频缺乏接触力与触觉感知的瓶颈，提出统一共享手部网格监督接口 ego hand interface（ehi）与多帧因果模型 feelformer，仅从连续 4 帧 rgb 与相机内参即可联合预测 3d 手姿、表面交互场（sif）、接触状态与相对触觉响应；跨 14 个公开数据集与自建 24 小时高精度真值基准验证将关节误差降低 2.0mm、接触 ciou 提升 9.0pp，并成功迁移至物理灵巧手触觉预测。 蚂蚁集团 + 中科院自动化所等开源代码、权重与 24h 双目触觉真值基准 touch-aoe gt 14 公开数据集 + 645 场 24h 真值基准 | 关节误差 -2.0mm | ciou +9.0pp | 迁移物理灵巧手 灵巧手 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/touch-aoe-tactile-geometric-egocentric-hand.html">Touch-AoE：面向灵巧操作的第一视角手部几何与触觉联合建模</a></h3>
+          <p class="card-title-en">Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 蚂蚁集团 + 中科院自动化所等开源代码、权重与 24h 双目触觉真值基准 Touch-AoE GT</div>
+            <div class="badge-exp">🧪 14 公开数据集 + 645 场 24h 真值基准 | 关节误差 -2.0mm | cIoU +9.0pp | 迁移物理灵巧手</div>
+          </div>
+          <p class="card-tldr">针对第一视角人类视频缺乏接触力与触觉感知的瓶颈，提出统一共享手部网格监督接口 Ego Hand Interface（EHI）与多帧因果模型 FeelFormer，仅从连续 4 帧 RGB 与相机内参即可联合预测 3D 手姿、表面交互场（SIF）、接触状态与相对触觉响应；跨 14 个公开数据集与自建 24 小时高精度真值基准验证将关节误差降低 2.0mm、接触 cIoU 提升 9.0pp，并成功迁移至物理灵巧手触觉预测。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.37032" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/ant-research/Touch-AoE" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-27/touch-aoe-tactile-geometric-egocentric-hand.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="具身智能|机械臂操作|VLA/WAM/JEPA" data-search="scaling embodiments for robot manipulation cores：通过 8.6 万仿真本体规模化训练实现跨构型真机零样本迁移 bo ai*, shresth grover*, darin djapri, etienne casanova, marcel torne, yixuan huang, jiankai sun, tom silver, anirudha majumdar, dhruv shah, chelsea finn 斯坦福大学 (stanford) 普林斯顿大学 (princeton) 为打破跨本体策略受限于少量真机平台而无法零样本泛化至全新构型的难题，cores 基于 50 款真机机械臂统计分布物理推导出 86,000 种仿真机器人本体并采集 140 万条演示，将关节物理/控制参数编码为显式本体 token 注入 π0.5 vla 骨干联合训练，首次实现在训练集中从未见过的 kinova gen3（68%）、xarm7（74%）与静态 yam（72%）三款真机上的强零样本操作迁移（对比 π0.5 均为 0%）。 stanford chelsea finn / dhruv shah + princeton anirudha majumdar 团队，三款未见真机零样本 68%–74% 86,000 仿真本体 + 140 万演示 | 真机零样本：kinova 68% / xarm7 74% / yam 72% (π0.5 均 0%) 具身智能 机械臂操作 vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">具身智能</span><span class="tag">机械臂操作</span><span class="tag">VLA/WAM/JEPA</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/cores-scaling-embodiments-robot-manipulation.html">CORES：通过 8.6 万仿真本体规模化训练实现跨构型真机零样本迁移</a></h3>
+          <p class="card-title-en">Scaling Embodiments for Robot Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Stanford Chelsea Finn / Dhruv Shah + Princeton Anirudha Majumdar 团队，三款未见真机零样本 68%–74%</div>
+            <div class="badge-exp">🧪 86,000 仿真本体 + 140 万演示 | 真机零样本：Kinova 68% / xArm7 74% / YAM 72% (π0.5 均 0%)</div>
+          </div>
+          <p class="card-tldr">为打破跨本体策略受限于少量真机平台而无法零样本泛化至全新构型的难题，CORES 基于 50 款真机机械臂统计分布物理推导出 86,000 种仿真机器人本体并采集 140 万条演示，将关节物理/控制参数编码为显式本体 Token 注入 π0.5 VLA 骨干联合训练，首次实现在训练集中从未见过的 Kinova Gen3（68%）、xArm7（74%）与静态 YAM（72%）三款真机上的强零样本操作迁移（对比 π0.5 均为 0%）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.31577" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-27/cores-scaling-embodiments-robot-manipulation.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|灵巧手" data-search="effectvla: grounding action representations through effect prediction effectvla：通过潜空间效应预测锚定动作表征的高效 vla menglin zou, zhirui sun, qin wan, xuetao xing, huaxia xia linkerbot 清华大学 针对现有 vla 隐式学习“动作-环境变化”映射、或因在推理期生成未来图像而引入高昂延迟的问题，effectvla 在训练期令流匹配动作专家的内部隐藏表征直接预测冻结 dinov2 潜空间中的动作诱导环境变化，部署时完全剥离辅助预测头以实现 0% 推理开销，同时引入结构化双臂表征与成对动作精修（par），在 libero 取得 97.8%、libero-plus 取得 88.2%，并在 dexjoco 灵巧手基准全面领先。 linkerbot + 清华联合提出，0% 推理额外开销超越 vla-jepa 与 π0.5 libero 97.8% (vs vla-jepa 97.2%) | libero-plus 88.2% | 0% 推理额外开销 vla/wam/jepa 机械臂操作 灵巧手">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">灵巧手</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-27/effectvla-grounding-action-effect-prediction.html">EffectVLA：通过潜空间效应预测锚定动作表征的高效 VLA</a></h3>
+          <p class="card-title-en">EffectVLA: Grounding Action Representations through Effect Prediction</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Linkerbot + 清华联合提出，0% 推理额外开销超越 VLA-JEPA 与 π0.5</div>
+            <div class="badge-exp">🧪 LIBERO 97.8% (vs VLA-JEPA 97.2%) | LIBERO-Plus 88.2% | 0% 推理额外开销</div>
+          </div>
+          <p class="card-tldr">针对现有 VLA 隐式学习“动作-环境变化”映射、或因在推理期生成未来图像而引入高昂延迟的问题，EffectVLA 在训练期令流匹配动作专家的内部隐藏表征直接预测冻结 DINOv2 潜空间中的动作诱导环境变化，部署时完全剥离辅助预测头以实现 0% 推理开销，同时引入结构化双臂表征与成对动作精修（PAR），在 LIBERO 取得 97.8%、LIBERO-Plus 取得 88.2%，并在 DexJoCo 灵巧手基准全面领先。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.25986" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-27/effectvla-grounding-action-effect-prediction.html">进入精读 →</a>
+        </div>
+      </article></div>
+    </section>
     <section class="day-section" data-section-date="2026-12-26">
       <div class="day-header">
         <h2 class="day-title">📅 2026-12-26 精选论文与项目</h2>
@@ -829,7 +965,7 @@ a:hover { text-decoration: underline; }
   <script>
     (function() {
       const params = new URLSearchParams(window.location.search);
-      let activeDate = params.get('date') || '2026-12-26';
+      let activeDate = params.get('date') || '2026-12-27';
       let activeTag = 'ALL';
       let query = '';
 
@@ -840,7 +976,7 @@ a:hover { text-decoration: underline; }
       const emptyEl = document.getElementById('empty-state');
 
       if (!dateBtns.some(b => b.dataset.date === activeDate)) {
-        activeDate = '2026-12-26';
+        activeDate = '2026-12-27';
       }
 
       function applyFilters() {

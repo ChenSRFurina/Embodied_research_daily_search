@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-27",
+  "daily_summary": "本日精选 8 篇近期（12 月 16–24 日首发）兼具硬核真机/严谨基准实验支撑与强机构背书的具身智能前沿成果，全面覆盖五大方向：LLM + 人类简短反馈免重训修正 16-DoF 灵巧手真机长程轨迹（COLD）、ICLR 2027 录用的 SE(3) 等变关键位姿单样本 VLA 迁移（EquiKey）、Code→Policy→LM 分层统一具身执行框架（The Harness）、揭示 JEPA 反坍塌正则与动作学习耦合机制的理论与 Piper 真机实证（Beyond Representation Collapse）、无 EMA/显式正则的 20M 轻量高效压缩 JEPA 策略（Roll-JEPA）、基于第一视角 RGB 联合预测手部几何与触觉响应的 FeelFormer 框架（Touch-AoE）、8.6 万仿真本体 140 万演示零样本迁移真机的跨本体规模化法则（CORES）以及零推理开销潜空间动作效应监督 VLA（EffectVLA）。",
+  "papers": [
+    {
+      "id": "2612.41132",
+      "slug": "cold-correcting-open-loop-dexterous-trajectories",
+      "title": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+      "short_title": "COLD：结合大模型与人类反馈免重训修正灵巧手 RL 开环轨迹",
+      "published": "2026-12-24",
+      "authors": "Xing Liu, Jun Wan, Haochen Liu, Zhenyu Zou, Yunlong Dong",
+      "institutions": ["华中科技大学 (HUST)", "Principia AI"],
+      "tags": ["灵巧手", "Agent/Harness", "机械臂操作"],
+      "endorsement": "华中科技大学 + Principia AI 联合提出，7-DoF 机械臂 + 16-DoF 灵巧手真机长程装配验证",
+      "experiment_badge": "7 轮编辑/40 次真机运行完成 52 秒端到端装配 | 插入 0/5→3/3 | 2h24m 收敛",
+      "tldr": "针对仿真 RL 灵巧手策略上真机时因微小接触与标定误差失效的痛点，COLD 将开环关节轨迹视为可编辑程序，结合多模态日志（RGB-D、点云与关节遥测）、LLM 诊断脚本与人类 1–2 句自然语言反馈，免重训策略即在 7 轮编辑（累计 40 次真机试验、约 2 小时 24 分钟）内打通 7-DoF 机械臂 + 16-DoF 灵巧手的 52 秒桌腿抓取-对准-插入-重抓-拧紧全流程。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.41132",
+        "project": "https://prevalenter.github.io/COLD"
+      },
+      "deep_read": {
+        "motivation": "在仿真中通过强化学习训练的多指灵巧手长程接触策略，迁移到真实硬件时往往因毫厘级接触偏移、标定误差或对齐偏差而失败；这些误差对人类观察者一目了然，但在高维关节空间中既难以手动调参，也不宜每次都高成本重训 RL 策略。",
+        "method": [
+          "轨迹程序化与开环执行接口：将 RL 学得的高维关节轨迹封装为可编辑程序，在真机上执行开环回放并同步记录多视角 RGB-D 视频、点云及高维关节遥测日志。",
+          "人类在环简短语言反馈（Human-in-the-Loop Feedback）：每轮真机试验后，操作员仅需提供 1–2 句简短自然语言指出失败阶段与物理原因，极大降低人工调参门槛。",
+          "多模态 LLM 诊断与受限词汇修正：大模型读取多模态记录并编写诊断脚本定位根因，通过受限安全词汇表输出经过校验的局部轨迹目标修改。"
+        ],
+        "experiments": [
+          "长程高接触真机装配评测（7-DoF 机械臂 + 16-DoF 灵巧手）：完整执行桌腿抓取、对准插孔、松手调整抓握姿态并旋紧拧入的长程任务（单步微误即导致后续全盘失败）。",
+          "快速真机收敛：仅历经 7 轮迭代编辑与累计 40 次真机运行，即从基础抓握/搬运扩展并打通长达 52 秒的端到端装配；其中插入子任务在 2 轮修正内成功率即从 0/5 跃升至 3/3。",
+          "工程效率与精度：自首次真机尝试起仅用时 2 小时 24 分钟即达成全流程成功，最终实现约 460° 桌腿旋转拧入且垂直度误差收敛至 3.6° 以内。"
+        ],
+        "reproducibility": "已上线项目主页（prevalenter.github.io/COLD）展示真机迭代过程与多模态修正管线，无需 RL 重训集群即可迁移至各类现成开环轨迹与多指灵巧手硬件。",
+        "limitations_and_takeaways": [
+          "启发 1：在真实高自由度灵巧手 Sim-to-Real 部署中，“将底层 RL 轨迹视为可调试程序 + 多模态 LLM 与人类简短语言反馈闭环微调”是一条极高性价比的工程捷径。",
+          "局限性：依赖开环轨迹可重复性与人类在环提供定性纠偏意见，对完全随机大幅变化的初始环境仍需与闭环视觉重规划结合。"
+        ]
+      }
+    },
+    {
+      "id": "2612.40587",
+      "slug": "equikey-se3-equivariant-one-shot-vla",
+      "title": "EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation",
+      "short_title": "EquiKey：面向单样本 VLA 迁移的物体中心 SE(3) 等变关键位姿引导",
+      "published": "2026-12-24",
+      "authors": "Zhian Su*, Wei Yu*, Yicheng Ma, Xidan Zhang, Weijie Kong, Huixu Dong†",
+      "institutions": ["浙江大学 (Grasp Lab)", "香港大学 (HKU)", "Torch Kernel Co., Ltd."],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "ICLR 2027 录用，浙大 Grasp Lab + HKU 联合研发，UR5 真机单样本 OOD 73.3% vs 18.3%",
+      "experiment_badge": "RoboTwin 2.0 Easy 77.1% / Hard 76.9% (+44.6%) | UR5 真机单样本 OOD 73.3% vs 18.3%",
+      "tldr": "针对通用 VLA 在仅给单条示范（One-Shot）时难以推断新任务精确 3D 几何位姿的瓶颈，提出分层框架 EquiKey：由物体中心 SE(3) 等变关键位姿预测器 EQUIKEY 从单次示教中提取稀疏 3D 关键位姿序列，进而引导关键位姿条件化 VLA 策略生成连续动作，在 RoboTwin 2.0 与 UR5 真机单样本 OOD 任务上分别取得 76.9%（Hard）与 73.3% 成功率。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40587"
+      },
+      "deep_read": {
+        "motivation": "通用 VLA 模型具备丰富的语义与运动先验，但在面对仅提供一条演示的新任务（One-Shot Adaptation）时，尽管能识别目标物体，却往往无法准确推理执行所需的 3D 空间构型与位姿变换，导致空间/视角变化后泛化急剧退化。",
+        "method": [
+          "EQUIKEY 物体中心 SE(3) 等变关键位姿预测器：基于物体中心 3D 表征学习 SE(3) 等变几何特征，仅从单条任务示范中即可预测稀疏且与任务语义对齐的 3D 关键位姿序列。",
+          "EQUIKEY-VLA 分层条件化策略：以预测得到的几何关键位姿作为中间条件信号，引导预训练 VLA 策略输出高频连续机械臂控制动作，兼顾几何精确性与语义泛化。",
+          "跨空间/视角不变性：利用 SE(3) 群等变结构天然保证物体位姿旋转平移及相机视角变化下的稳定预测，大幅压缩单样本微调所需数据规模。"
+        ],
+        "experiments": [
+          "RoboTwin 2.0 基准（10 项单样本 OOD 操作任务）：Easy 设定平均成功率达 77.1%（超越最强 VLA 基线 +42.5%，超越最强单样本适配基线 +26.5%）；Hard 设定达 76.9%（分别超越 +44.6% 与 +33.6%）。",
+          "UR5 真机硬件平台评估（搭配平行夹爪与双 Intel RealSense L515 深度相机）：在 Hanging Cup、Open Box、PnP Banana 分布内任务之外，重点评测 PnP Doll、PnP Drawer、Pour Water 三项严格单样本未见任务（Task-OOD）。",
+          "真机单样本 Task-OOD 测试取得 73.3% 平均成功率，以压倒性优势大幅领先最强对比基线的 18.3%。"
+        ],
+        "reproducibility": "论文已被 ICLR 2027 录用，清晰给出了 EQUIKEY 等变预测模块与关键位姿条件化 VLA 的两阶段接口；官方代码仓库在 arXiv 首发版本中暂未附上直接链接，可关注浙江大学 Grasp Lab 后续开源发布。",
+        "limitations_and_takeaways": [
+          "启发 1：让 SE(3) 等变几何模块负责“去哪儿（Keypose）”，让预训练 VLA 负责“怎么动（Continuous Action）”，是破解 VLA 单样本新任务迁移的优雅分层解耦范式。",
+          "局限性：关键位姿假设在纯准静态抓取放置与刚体对齐上收益最大，对于强依赖连续力觉反馈的非刚体操作仍需扩展接触表征。"
+        ]
+      }
+    },
+    {
+      "id": "2612.39739",
+      "slug": "the-harness-one-agent-harness-for-anything",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "short_title": "The Harness：面向任意具身与数字行动体的统一 Agent Harness 平台",
+      "published": "2026-12-23",
+      "authors": "Sihan Xu, Zilin Wang, Hui Shen, Zhengjie Xu, Weiyang Jin, Yuwei Niu, Ye Li, Jiechen Zhang, Yinpei Dai, Yunhao Luo, Wenhao Chai, Xuweiyi Chen, Ziwei Liu, Stella X. Yu",
+      "institutions": ["密歇根大学 (LMMs-Lab)", "南洋理工大学 (NTU)", "EPFL", "普林斯顿大学", "弗吉尼亚大学"],
+      "tags": ["Agent/Harness", "具身智能", "机械臂操作"],
+      "endorsement": "UMich LMMs-Lab Stella Yu + NTU Ziwei Liu + Princeton 等联合开源，横跨机械臂/GUI/Minecraft",
+      "experiment_badge": "RoboDojo 72.12 分 (64.58%) | OSWorld 59.4% (+13.0pp) | 反应树延迟 0.001s vs 2.25s",
+      "tldr": "提出开源跨载体统一平台 The Harness，通过配置即可将任意基础模型转化为面向机械臂、桌面 GUI 或游戏环境的分级策略（Code → Learned Policy → Language Model），并引入每个控制 tick 运行的 Agent 编写反射守卫与硬编码安全护盾，在 RoboDojo 取得 72.12 分、OSWorld 提升至 59.4%（+13.0pp），反应树中位延迟低至 0.001 秒。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.39739",
+        "project": "https://harness.lmms-lab.com/",
+        "code": "https://github.com/EvolvingLMMs-Lab/the-harness"
+      },
+      "deep_read": {
+        "motivation": "基于像素行动的智能体长期陷入两难：专用训练策略（如 VLA/GUI 模型）速度快但死板易脆；直接调用基础大模型虽通用但延迟高（数秒级）、开销大，且若每步物理动作都等待大模型返回极易引发碰撞与安全事故。",
+        "method": [
+          "严格三层决策层级（Code → Learned Policy → Language Model）：由大模型编写结构化执行与验证程序，程序内部将下层 VLA 或 GUI 策略封装为有界技能（Bounded Skills）调用，避免大模型逐帧微操。",
+          "Agent 编写反射守卫（Agent-Written Guards）：可在每个控制周期（tick）无大模型介入地本地高速检测环境异常与状态触发条件。",
+          "固定安全护盾（Fixed Safety Shield）：在所有执行通道末端部署硬编码确定性校验层，拦截危险指令以保障物理设备与系统安全。"
+        ],
+        "experiments": [
+          "机器人操作（RoboDojo 34 项非开放任务）：在 Max 配置下结合 SAM 3 感知与关节控制编译技能程序，取得 72.12 综合分（64.58% 成功率）；搭配低成本小模型亦可显著抬升底层策略基线。",
+          "桌面操作（OSWorld）：达到 59.4% 任务成功率，相比单独使用底层 GUI 策略（46.4%）大幅提升 +13.0 个百分点。",
+          "高动态长程游戏（Minecraft）：从零背包未见随机种子出发且无任何预编程游戏指令，单次运行 46 分 02 秒零死亡击杀末影龙；其反射树中位响应延迟仅 0.001 秒，而模型推理回复中位耗时 2.25 秒。"
+        ],
+        "reproducibility": "已完整开源至 github.com/EvolvingLMMs-Lab/the-harness 并上线项目网站 harness.lmms-lab.com，配置驱动的跨本体接入架构清晰，可直接作为 VLA/VLM 混合控制底座。",
+        "limitations_and_takeaways": [
+          "启发 1：“让大模型写代码和守卫条件，让 VLA 当有界技能，让硬护盾守底线”实现了 0.001s 反射与通用规划的完美分层。",
+          "启发 2：同一套 Harness 范式在 RoboDojo 机器人、OSWorld 桌面与 Minecraft 上的统一生效，印证了“代码编排 + 专用技能 + 实时守卫”的跨生态通用性。"
+        ]
+      }
+    },
+    {
+      "id": "2612.39328",
+      "slug": "beyond-representation-collapse-jepa-manipulation",
+      "title": "Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation",
+      "short_title": "Beyond Representation Collapse：动作学习如何重塑用于机械臂操作的 JEPA 表征",
+      "published": "2026-12-23",
+      "authors": "Kunyi Tang, Shupei Gong, Haojie Zhang, Jing Wang, Shuailong Mou, Jun Wu, Qiuguo Zhu",
+      "institutions": ["浙江大学 (Robotics & Machine Intelligence Lab)"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "endorsement": "浙江大学控制科学与工程学院团队，揭示 SIGReg 等反坍塌指标误区并在 Piper 真机 101/120 验证",
+      "experiment_badge": "LIBERO 40 任务 54.77%→86.82% (全配 95.25%) | 真机 Piper 101/120 vs PSG-JEPA 83/120",
+      "tldr": "系统剖析在机器人演示上预训练的 JEPA 世界模型（如 LeWM）中“防表征坍塌正则与下游动作控制”的真实关系，推翻“高斯分布匹配越紧/有效秩越高控制越强”的直觉（微调期保留 SIGReg 反而掉点），进而提出融合条件混合器与历史/夹爪读出头的紧凑策略架构，在 40 项 LIBERO 任务上将 17M 基础策略从 54.77% 拉升至 86.82%（全配置达 95.25%），并在 Piper 真机三项任务达成 101/120 次成功。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.39328",
+        "project": "https://oionus.github.io/brc"
+      },
+      "deep_read": {
+        "motivation": "当前面向机器人操作的 JEPA 潜空间世界模型（如 LeWorldModel）普遍引入 SIGReg 等反坍塌正则器并追求更高的特征有效秩，但社区尚不清楚：更好的高斯分布拟合或更高特征秩是否真的转化为更高的真实操作成功率？动作监督微调又如何重塑 JEPA 特征？",
+        "method": [
+          "四类适配协议系统对照：以 LeWM 紧凑 JEPA 变体为对象，定量检验冻结表征 vs 端到端动作微调、以及微调期是否保留 SIGReg 正则对表征几何与控制性能的因果影响。",
+          "紧凑条件混合器动作头（Conditional Mixer Action Head）：结合连续两帧观测与独立任务 token，通过条件混合器高效解码动作块（Action Chunks）。",
+          "历史状态与夹爪读出模块（History & Gripper Readers）：在极小参数增量下补充细粒度局部执行状态与末端开合感知。"
+        ],
+        "experiments": [
+          "揭示关键反直觉结论：更紧密的高斯分布匹配与更高的有效秩并不一致对应更好的控制效果；在下游微调阶段继续开启 SIGReg 虽能提升高斯匹配指标，却会直接损害操作成功率。",
+          "LIBERO 40 任务评测：17M 参数基础策略经端到端动作学习后，平均成功率从冻结特征的 54.77% 跃升至 86.82%（超越 OFT 风格回归的 83.08% 与 Flow Matching 的 83.13%）；加入历史与夹爪读出器后主协议达 91.54%，全数据实验达 95.25%。",
+          "真实 Piper 机械臂三项任务评测：完成 101/120 次成功试验，显著超越 PSG-JEPA 基线的 83/120。"
+        ],
+        "reproducibility": "已上线项目主页（oionus.github.io/brc），模型体量极轻（基础策略仅 17M 参数），关联实现亦依托 zju3dv/LeWM 生态追踪，极易在单卡消费级 GPU 上复现。",
+        "limitations_and_takeaways": [
+          "启发 1：预训练阶段防坍塌正则（如 SIGReg）是必要的脚手架，但到了动作微调阶段应及时“卸磨杀驴”，让动作损失自由压缩无关背景维度。",
+          "启发 2：仅 17M 参数的端到端 JEPA 策略即可在 LIBERO 与真机 Piper 上打败重型基线，说明小模型 JEPA + 精准读出头仍有巨大挖潜空间。"
+        ]
+      }
+    },
+    {
+      "id": "2612.37438",
+      "slug": "roll-jepa-compressing-world-without-losing-control",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "short_title": "Roll-JEPA：无需 EMA 与显式防坍塌的极简潜空间世界压缩策略",
+      "published": "2026-12-22",
+      "authors": "Fan Yang, Yuting Su, Yuncheng You, Zesen Gan, Fugui Fan, Ningyuan Zhao, Xiaobo Wang, Peiguang Jing",
+      "institutions": ["天津大学", "香港科技大学 (HKUST)", "深圳理工大学 (SUAT)"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作", "灵巧手"],
+      "endorsement": "天大 + HKUST + SUAT 联合开源，单张 RTX 5090 两小时训出 20M 参数多基准 SOTA 策略",
+      "experiment_badge": "LIBERO 96.7% (增强 97.3%) | MT50 91.7% | RoboTwin 2.0 86.3% | DexJoCo 64.3% | 真机插拔 68% vs 58%",
+      "tldr": "提出极简双目标 JEPA 机器人策略 Roll-JEPA：无需独立 EMA 目标编码器、stop-gradient 或 VICReg/SIGReg 显式正则，仅靠“未来潜空间滚动预测（压缩任务无关干扰）”与“窗口端点动作监督（锚定控制细节并天然抑制坍塌）”联合优化，将特征协方差有效秩压低 79% 的同时将推理期仅 20M 参数的策略推向 LIBERO 96.7%（97.3% 增强）、DexJoCo 64.3% 与真机插拔 68%（基线 58%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.37438",
+        "project": "https://teee000.github.io/Roll-JEPA/",
+        "code": "https://github.com/teee000/Roll-JEPA"
+      },
+      "deep_read": {
+        "motivation": "传统 JEPA 为了防止表征坍塌往往依赖复杂工程技巧（如 EMA 教师网络、stop-gradient 或 VICReg/SIGReg 正则损失），但在机器人控制场景中，专家动作本身就蕴含高信息密度的状态约束，能否仅靠预测与动作的天然张力实现极简表征压缩？",
+        "method": [
+          "无技巧双目标联合优化：未来潜预测目标自动过滤不可预测的环境外观噪声以实现隐式压缩；预测窗口两端点同步施加动作监督以锁定精细控制信息，从而在无需 EMA、stop-grad 或显式正则的情况下彻底杜绝表征坍塌。",
+          "短块动作条件化时序因子分解：将长程潜状态演进分解为由短动作块条件化的连续局部更新，通过跨滚动窗口的随时间反向传播（BPTT）端到端联合训练。",
+          "极简轻量化推理架构：训练期仅约 23–28M 参数，部署推理期精简至约 20M 参数，无需任何生成式视频解码开销。"
+        ],
+        "experiments": [
+          "LIBERO（40 任务联合训练）：仅在单张 NVIDIA RTX 5090 上训练 2 小时即取得 96.7% 成功率（数据增强下达 97.3%）；未来预测在降低 79% 特征协方差有效秩的同时带来 +4.17 pp 成功率增益，仅取前 32/384 主成分仍可完成 113/120 次闭环任务。",
+          "多基准全面领先：Meta-World MT50 达到 91.7%（50 任务），RoboTwin 2.0 双臂 50 任务达到 86.3%（干净）/ 83.7%（随机化），DexJoCo 6 项灵巧手任务达到 64.3%。",
+          "真机精密操作验证：在真实机械臂精密插拔任务（如抓取、对准并插入 Lightning 插头）中，Roll-JEPA 取得 68%（34/50）成功率，显著超越无未来预测纯动作监督基线的 58%（29/50）。"
+        ],
+        "reproducibility": "已全面开源 GitHub 代码（github.com/teee000/Roll-JEPA）与项目主页（teee000.github.io/Roll-JEPA/），单张 RTX 5090 两小时即可复现全套 LIBERO 40 任务联合训练，复现门槛极低。",
+        "limitations_and_takeaways": [
+          "启发 1：与《Beyond Representation Collapse》从正反两面共同指向同一核心洞见——动作监督天然是比通用自监督正则更契合机器人控制的“防坍塌锚点”，压缩掉 79% 秩反而让策略更稳更强。",
+          "局限性：当前参数规模聚焦中小型专用/多任务表征策略（20M），后续在百亿级跨本体 VLA 预训练上的扩展效应值得验证。"
+        ]
+      }
+    },
+    {
+      "id": "2612.37032",
+      "slug": "touch-aoe-tactile-geometric-egocentric-hand",
+      "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "short_title": "Touch-AoE：面向灵巧操作的第一视角手部几何与触觉联合建模",
+      "published": "2026-12-22",
+      "authors": "Yifan Yang, Yanlin Jin, Bowen Yang, Yunliang Wang, Zishuo Li, Zhaowen Zhou, Changtao Miao, Zhao Zhang, Qun Zhang, Yingtian Xu, Bo Zhang, Zhe Li, Kai Zhu",
+      "institutions": ["蚂蚁集团 (Ant Research)", "中科院自动化所 (CASIA)", "青瞳视觉 (CHINGMU)", "Tachin Technology"],
+      "tags": ["灵巧手", "具身智能"],
+      "endorsement": "蚂蚁集团 + 中科院自动化所等开源代码、权重与 24h 双目触觉真值基准 Touch-AoE GT",
+      "experiment_badge": "14 公开数据集 + 645 场 24h 真值基准 | 关节误差 -2.0mm | cIoU +9.0pp | 迁移物理灵巧手",
+      "tldr": "针对第一视角人类视频缺乏接触力与触觉感知的瓶颈，提出统一共享手部网格监督接口 Ego Hand Interface（EHI）与多帧因果模型 FeelFormer，仅从连续 4 帧 RGB 与相机内参即可联合预测 3D 手姿、表面交互场（SIF）、接触状态与相对触觉响应；跨 14 个公开数据集与自建 24 小时高精度真值基准验证将关节误差降低 2.0mm、接触 cIoU 提升 9.0pp，并成功迁移至物理灵巧手触觉预测。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.37032",
+        "code": "https://github.com/ant-research/Touch-AoE",
+        "dataset": "https://huggingface.co/inclusionAI/Touch-AoE"
+      },
+      "deep_read": {
+        "motivation": "大规模第一视角人类手-物交互视频虽已广泛用于灵巧手策略预训练，但普通 RGB 视频仅能提供运动学外观，无法直接监督接触建立瞬间与指腹触觉变化，导致下游多指灵巧手在接触密集操作中缺乏触觉先验。",
+        "method": [
+          "Ego Hand Interface（EHI）统一表征：在共享三维手部网格上统一编码手部姿态、表面交互场（Surface Interaction Field, SIF）、离散接触状态以及相对触觉响应图。",
+          "FeelFormer 联合预测网络：以连续 4 帧因果 RGB 图像及相机内参为输入，同步回归双手 3D 几何姿态、SIF 与连续触觉响应分布。",
+          "双向外观配对与区域对比学习：针对佩戴触觉手套采集数据与真实裸手视频间的外观域差，引入双向外观配对与手部局部区域对比学习实现无手套迁移。"
+        ],
+        "experiments": [
+          "多源规模化评测：在 14 个涵盖同步动捕与触觉手套的公开数据集上系统训练与验证，并构建独立高精度基准 Touch-AoE GT（645 个采集场次、约 24 小时双目第一视角视频，几何与触觉测试对半划分）。",
+          "精度与接触收益：在真实手套视频上将对齐关节误差降低 2.0 mm；在编辑裸手视频上将响应接触 IoU（cIoU）提升 9.0 个百分点，并在连续触觉响应体积 IoU（vIoU）上全面超越专用纯触觉专家模型。",
+          "真实灵巧手跨域迁移：FeelFormer 在未知野外场景与新物体上展现出强泛化性，其自动标注生成的 FeelFormer Annotations 已验证可有效迁移用于物理多指灵巧机器人手的触觉预测与策略预训练。"
+        ],
+        "reproducibility": "官方已在 GitHub（ant-research/Touch-AoE）及 Hugging Face（inclusionAI/Touch-AoE）全面开源 FeelFormer 推理代码、预训练权重、Touch-AoE GT 高精度评测集及面向 EgoDex/Open-AoE 等海量语料的伪标签。",
+        "limitations_and_takeaways": [
+          "启发 1：利用“动捕 + 触觉手套”真值通过双向外观配对蒸馏到纯 RGB 视频模型，从而给存量海量第一视角人类视频批量补齐“伪触觉标签”，为缺传感器的灵巧手策略补上了关键触觉拼图。",
+          "局限性：相对触觉响应主要刻画接触分布与相对压感变化，绝对物理法向/切向牛顿级力值标定仍需硬件端标定闭环。"
+        ]
+      }
+    },
+    {
+      "id": "2612.31577",
+      "slug": "cores-scaling-embodiments-robot-manipulation",
+      "title": "Scaling Embodiments for Robot Manipulation",
+      "short_title": "CORES：通过 8.6 万仿真本体规模化训练实现跨构型真机零样本迁移",
+      "published": "2026-12-18",
+      "authors": "Bo Ai*, Shresth Grover*, Darin Djapri, Etienne Casanova, Marcel Torne, Yixuan Huang, Jiankai Sun, Tom Silver, Anirudha Majumdar, Dhruv Shah, Chelsea Finn",
+      "institutions": ["斯坦福大学 (Stanford)", "普林斯顿大学 (Princeton)"],
+      "tags": ["具身智能", "机械臂操作", "VLA/WAM/JEPA"],
+      "endorsement": "Stanford Chelsea Finn / Dhruv Shah + Princeton Anirudha Majumdar 团队，三款未见真机零样本 68%–74%",
+      "experiment_badge": "86,000 仿真本体 + 140 万演示 | 真机零样本：Kinova 68% / xArm7 74% / YAM 72% (π0.5 均 0%)",
+      "tldr": "为打破跨本体策略受限于少量真机平台而无法零样本泛化至全新构型的难题，CORES 基于 50 款真机机械臂统计分布物理推导出 86,000 种仿真机器人本体并采集 140 万条演示，将关节物理/控制参数编码为显式本体 Token 注入 π0.5 VLA 骨干联合训练，首次实现在训练集中从未见过的 Kinova Gen3（68%）、xArm7（74%）与静态 YAM（72%）三款真机上的强零样本操作迁移（对比 π0.5 均为 0%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.31577",
+        "project": "https://albertboai.com/embodiment-scaling"
+      },
+      "deep_read": {
+        "motivation": "现有跨本体（Cross-Embodiment）机器人基础模型仅覆盖有限的十余种真实机器人，且多依赖视觉隐式推断或共享低维控制空间；一旦部署到运动学、连杆质量、关节极限或驱动器配置全新的未见真机，零样本迁移往往彻底失效。",
+        "method": [
+          "两阶段物理一致性本体生成管线：基于 50 款主流真实机械臂参数拟合核密度估计（KDE）与高斯 Copula 统计分布，按“几何构型 → 质量/惯量 → 驱动力矩 → 伺服控制增益”确定性物理管线衍生出约 86,000 个物理自洽的仿真机械臂本体。",
+          "显式本体 Token 条件化（Explicit Embodiment Token）：扩展 π0.5 VLA 骨干，为每个控制维度显式编码关节位置、轴向、限位、负载质量惯量、摩擦、力矩上限与伺服增益，并与整机总质量、尺寸、控制频率及夹爪行程拼接为本体 Token 注入图文前缀。",
+          "百万级仿真-真机混合流匹配训练：将 86,000 本体上生成的 140 万条仿真演示与 DROID 等真实数据混合，以 Flow Matching 目标联合训练。"
+        ],
+        "experiments": [
+          "未见真机零样本迁移评测（平均零样本成功率约 71%）：在 TidyBot++ (Kinova Gen3) 抓取放置任务达到 68%（对比 RAX 20%、LAP 12%、OmniAct 0%、π0.5 0%）。",
+          "在 TidyBot++ (UFactory xArm7) 整臂推拉抽屉任务达到 74%（对比 RAX、LAP、OmniAct、π0.5 全部为 0%）。",
+          "在静态 YAM 机械臂抓取放置任务达到 72%（对比 RAX 64%、LAP 16%、OmniAct 10%、π0.5 0%）。",
+          "揭示单调本体缩放律（Embodiment Scaling Law）：随着训练涵盖本体数量持续增加，未见机器人上的任务成功率呈现无饱和迹象的单调攀升趋势。"
+        ],
+        "reproducibility": "已上线项目主页（albertboai.com/embodiment-scaling）展示跨本体仿真生成细节与三款真机零样本测试视频，其“统计拟合 + 物理推导生成本体 + 显式 URDF/控制参数 Token 化”路线具备极强可复制性。",
+        "limitations_and_takeaways": [
+          "启发 1：除了“扩数据量”与“扩模型参数量”，“扩本体数量（Scaling Embodiments）”正式确立为具身基础模型实现零样本硬件泛化的第三条核心 Scaling 曲线。",
+          "启发 2：把机器人物理动力学与伺服控制参数直接作为显式 Token 喂给 VLA，远胜于让模型仅靠腕部/第三视角画面去盲猜自己是什么机械臂。"
+        ]
+      }
+    },
+    {
+      "id": "2612.25986",
+      "slug": "effectvla-grounding-action-effect-prediction",
+      "title": "EffectVLA: Grounding Action Representations through Effect Prediction",
+      "short_title": "EffectVLA：通过潜空间效应预测锚定动作表征的高效 VLA",
+      "published": "2026-12-16",
+      "authors": "Menglin Zou, Zhirui Sun, Qin Wan, Xuetao Xing, Huaxia Xia",
+      "institutions": ["Linkerbot", "清华大学"],
+      "tags": ["VLA/WAM/JEPA", "机械臂操作", "灵巧手"],
+      "endorsement": "Linkerbot + 清华联合提出，0% 推理额外开销超越 VLA-JEPA 与 π0.5",
+      "experiment_badge": "LIBERO 97.8% (vs VLA-JEPA 97.2%) | LIBERO-Plus 88.2% | 0% 推理额外开销",
+      "tldr": "针对现有 VLA 隐式学习“动作-环境变化”映射、或因在推理期生成未来图像而引入高昂延迟的问题，EffectVLA 在训练期令流匹配动作专家的内部隐藏表征直接预测冻结 DINOv2 潜空间中的动作诱导环境变化，部署时完全剥离辅助预测头以实现 0% 推理开销，同时引入结构化双臂表征与成对动作精修（PAR），在 LIBERO 取得 97.8%、LIBERO-Plus 取得 88.2%，并在 DexJoCo 灵巧手基准全面领先。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.25986"
+      },
+      "deep_read": {
+        "motivation": "常规 VLA 仅靠行为克隆监督动作输出，模型内部对动作将引发何种物理后果缺乏显式理解；而现有 World Action Model 虽引入未来视觉预测，却往往将其绑定在推理链路上或直接重构像素，带来沉重的计算开销与延迟。",
+        "method": [
+          "动作专家潜空间效应预测（Action-Effect Prediction）：并非从 VLM 特征直接预测未来帧，而是直接从流匹配动作专家（Action Expert）的内部表征出发，在冻结 DINOv2 视觉潜空间中预测动作引起的局部物理变化。",
+          "零推理开销辅助监督（Zero Inference Overhead）：效应预测头与 DINOv2 目标编码器仅在训练期作为结构化正则约束存在，部署推理阶段彻底移除，不增加任何算力或延迟负担。",
+          "结构化双臂与灵巧手动作精修（PAR）：针对高自由度单/双臂灵巧手操作，设计结构化双臂动作表征与成对动作精修机制，提升高维协同控制稳定性。"
+        ],
+        "experiments": [
+          "LIBERO 标准基准：取得 97.8% 四套件平均成功率，优于同期竞争基线 VLA-JEPA（97.2%）与 π0.5。",
+          "LIBERO-Plus 7 维精细扰动鲁棒性基准（涵盖物体布局、相机视角、初始状态、语言改写、光照、纹理与传感器噪声）：取得 88.2% 平均成功率，验证了效应锚定表征对环境分布偏移的强抗性。",
+          "DexJoCo 单/双臂灵巧手基准（11 项 Franka Panda + Allegro Hand 灵巧操作任务，3 随机种子 × 50 回合，覆盖 rand-obj 与 rand-full 强随机化）：在单臂与双臂子集上均取得超越 π0.5、ACT、DP-T 与 DP-C 的领先表现。"
+        ],
+        "reproducibility": "论文聚焦动作专家训练期辅助监督与 PAR 结构设计，无需改动底层骨干推理图，可无痛集成至主流基于 Flow Matching 的 VLA 框架；官方独立开源仓库待作者后续发布。",
+        "limitations_and_takeaways": [
+          "启发 1：让“动作专家”而非“VLM 视觉编码器”去预测 DINOv2 潜空间的动作物理后果，既能把因果动力学注入动作头，又能保持推理期 0% 额外开销。",
+          "局限性：当前公开评测主要集中于 LIBERO、LIBERO-Plus 与 DexJoCo 仿真基准，后续在真机高动态与接触密集灵巧任务上的实测值得跟进。"
+        ]
+      }
+    }
+  ]
+}

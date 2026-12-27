@@ -1,9 +1,58 @@
 {
   "days": [
+    "2026-12-27",
     "2026-12-26",
     "2026-12-25"
   ],
   "papers": [
+    {
+      "id": "2612.41132",
+      "slug": "cold-correcting-open-loop-dexterous-trajectories",
+      "title": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.40587",
+      "slug": "equikey-se3-equivariant-one-shot-vla",
+      "title": "EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.39739",
+      "slug": "the-harness-one-agent-harness-for-anything",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.39328",
+      "slug": "beyond-representation-collapse-jepa-manipulation",
+      "title": "Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.37438",
+      "slug": "roll-jepa-compressing-world-without-losing-control",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.37032",
+      "slug": "touch-aoe-tactile-geometric-egocentric-hand",
+      "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.31577",
+      "slug": "cores-scaling-embodiments-robot-manipulation",
+      "title": "Scaling Embodiments for Robot Manipulation",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "2612.25986",
+      "slug": "effectvla-grounding-action-effect-prediction",
+      "title": "EffectVLA: Grounding Action Representations through Effect Prediction",
+      "date": "2026-12-27"
+    },
     {
       "id": "2612.41437",
       "slug": "rua-r1-heterogeneous-simulators-rl",
