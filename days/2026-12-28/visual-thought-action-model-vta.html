@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>大语言/多模态 Agent 擅长拆解长程指令但难以在连续像素与空间几何中直接精确落子；另一方面，若直接让视频生成模型逐步预测未来帧来引导控制，高昂的视频采样延时与 KV 显存占用又会拖垮物理执行效率。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>时空视觉思考生成（Visual Thought）：基于适配后的视频基座专家（MiniMax H3）针对 Agent 拆解的语义子任务生成蕴含“做什么与怎么做”的致密时空视觉推演。</li><li>IDM 记忆编译压缩（Inverse Dynamics Model）：通过逆动力学模型将视频专家的内部注意力 Keys/Values 编译为面向动作的紧凑只读记忆，随后直接丢弃庞大视频隐状态缓存，兼顾信息密度与显存效率。</li><li>快慢分层闭环执行：高频 VLA 动作专家联合读取编译后的只读视觉记忆与实时头部/腕部相机及本体状态输出连续动作块；此外，“视觉思考”还可统一作为多模态上下文学习、RL 稠密奖励与合成示范生成接口。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.19032/fig_1.jpg', 'Initial ego view of a blue basket in RoboDojo')" title="点击放大查看">
+            <img src="../../assets/figures/2612.19032/fig_1.jpg" alt="Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Initial ego view of a blue basket in RoboDojo</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.19032/fig_2.jpg', 'The ego-only video expert passes Video KV to the IDM, which compiles Plan KV once per semantic event. The VLA combines the plan with live ego and wrist observations to produce feedback actions. The figure also shows the two training stages and optional vide...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.19032/fig_2.jpg" alt="Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation (method figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The ego-only video expert passes Video KV to the IDM, which compiles Plan KV once per semantic event. The VLA combines the plan with live ego and wrist observations to produce feedback actions. The figure also shows the two training stages and optional vide...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>RoboDojo-Open 开放式指令基准：仅使用约 20 小时目标本体适配数据，视频专家即可达成 88.13% 的视觉指令遵循准确率。</li><li>RoboTwin (Clean2Random 域迁移)：VTA 取得 83.8% 的高成功率，展示出优异的抗视觉与环境随机化泛化力。</li><li>真机物理平台 5 项未见任务评测（无任务微调）：达成 81% 平均成功率，与直接运行 GPT-6 Astra 闭环控制（84%）旗鼓相当，同时将平均单任务耗时从约 15 分钟剧减至 25 秒（提速 ~36×）。</li></ul>
+      
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="pace-embodied-priors-lifelong-robot-learners.html">下一篇：PACE：用三大具身先验工具破解编码智能体持续微调 VLA 时的灾难性遗忘 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

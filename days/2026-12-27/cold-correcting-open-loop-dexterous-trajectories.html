@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>在仿真中通过强化学习训练的多指灵巧手长程接触策略，迁移到真实硬件时往往因毫厘级接触偏移、标定误差或对齐偏差而失败；这些误差对人类观察者一目了然，但在高维关节空间中既难以手动调参，也不宜每次都高成本重训 RL 策略。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>轨迹程序化与开环执行接口：将 RL 学得的高维关节轨迹封装为可编辑程序，在真机上执行开环回放并同步记录多视角 RGB-D 视频、点云及高维关节遥测日志。</li><li>人类在环简短语言反馈（Human-in-the-Loop Feedback）：每轮真机试验后，操作员仅需提供 1–2 句简短自然语言指出失败阶段与物理原因，极大降低人工调参门槛。</li><li>多模态 LLM 诊断与受限词汇修正：大模型读取多模态记录并编写诊断脚本定位根因，通过受限安全词汇表输出经过校验的局部轨迹目标修改。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41132/fig_1.jpg', 'Left: parallel RL training in simulation yields a policy and a source trajectory. Right: the current trajectory runs on the robot for 3–5 runs, recordings and a human comment (&quot;It misses the hole. Align it, then insert.&quot;) go to the LLM with analysis tools,...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41132/fig_1.jpg" alt="COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Left: parallel RL training in simulation yields a policy and a source trajectory. Right: the current trajectory runs on the robot for 3–5 runs, recordings and a human comment (&quot;It misses the hole. Align it, then insert.&quot;) go to the LLM with analysis tools,...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>长程高接触真机装配评测（7-DoF 机械臂 + 16-DoF 灵巧手）：完整执行桌腿抓取、对准插孔、松手调整抓握姿态并旋紧拧入的长程任务（单步微误即导致后续全盘失败）。</li><li>快速真机收敛：仅历经 7 轮迭代编辑与累计 40 次真机运行，即从基础抓握/搬运扩展并打通长达 52 秒的端到端装配；其中插入子任务在 2 轮修正内成功率即从 0/5 跃升至 3/3。</li><li>工程效率与精度：自首次真机尝试起仅用时 2 小时 24 分钟即达成全流程成功，最终实现约 460° 桌腿旋转拧入且垂直度误差收敛至 3.6° 以内。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41132/fig_2.jpg', 'In version 6 the curled middle finger stays close to the leg as the hand rises; in version 7 the fingers open and the hand backs away first. The right plots show finger-to-leg distance in millimeters over trajectory time (index finger blue, middle finger or...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41132/fig_2.jpg" alt="COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>In version 6 the curled middle finger stays close to the leg as the hand rises; in version 7 the fingers open and the hand backs away first. The right plots show finger-to-leg distance in millimeters over trajectory time (index finger blue, middle finger or...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="equikey-se3-equivariant-one-shot-vla.html">下一篇：EquiKey：面向单样本 VLA 迁移的物体中心 SE(3) 等变关键位姿引导 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

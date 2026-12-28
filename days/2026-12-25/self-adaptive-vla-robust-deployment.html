@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>现有 VLA 本质上是“无记忆（memoryless）”的：部署到真实产线或新工位时，哪怕出现轻微的关节编码器零点漂移、连杆磨损或执行器偏置，策略就会在同一错误上反复失败，无法像人类一样根据前一次试错即时微调手感。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>即插即用上下文编码器（Plug-in Context Encoder）：将近期真机交互轨迹（视觉、本体感觉、执行动作）压缩为紧凑的潜上下文 Token，无需改动底层 VLA 结构。</li><li>AdaLN 动态调制冻结主干：利用自适应层归一化（Adaptive Layer Normalization）将上下文 Token 注入冻结的 VLA 策略主干，实现在线隐式误差补偿。</li><li>失败轨迹集成自适应：迁移至未标定新工位时，仅需将少量失败试错产生的上下文 Token 进行集成，即可驱动策略在后续回合中快速纠偏。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2609.30092/fig_1.jpg', 'Method overview. (a) Base expert data, shift-injected rollouts, and the pairing of rollout context with shift-compensated expert data. (b) Multimodal context becomes a token that modulates DiT blocks through AdaLN. (c) Tokens from successive trials are summ...')" title="点击放大查看">
+            <img src="../../assets/figures/2609.30092/fig_1.jpg" alt="Self-Adaptive VLA: Self-Adaptive VLA for Robust Robot Deployment (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Method overview. (a) Base expert data, shift-injected rollouts, and the pairing of rollout context with shift-compensated expert data. (b) Multimodal context becomes a token that modulates DiT blocks through AdaLN. (c) Tokens from successive trials are summ...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在四项对精度要求极高的真机双臂（Bimanual）与灵巧手操作任务上进行评估，人为注入显著硬件偏移与标定误差。</li><li>Self-Adaptive VLA 成功恢复了基础策略超过 80% 的原始性能，而标准无记忆 VLA 几乎完全失效。</li><li>在跨未标定新工位迁移实验中，展示了基于自身失败历史快速零样本纠偏的能力。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2609.30092/fig_2.jpg', 'Assemble Ring with dexterous hands. Success rate (%) for Base (blue) and Self-Adaptive VLA (orange) on the Training Workstation, New Workstation #1, and New Workstation #2: 95/95, 70/90, and 10/50.')" title="点击放大查看">
+            <img src="../../assets/figures/2609.30092/fig_2.jpg" alt="Self-Adaptive VLA: Self-Adaptive VLA for Robust Robot Deployment (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Assemble Ring with dexterous hands. Success rate (%) for Base (blue) and Self-Adaptive VLA (orange) on the Training Workstation, New Workstation #1, and New Workstation #2: 95/95, 70/90, and 10/50.</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <span></span>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

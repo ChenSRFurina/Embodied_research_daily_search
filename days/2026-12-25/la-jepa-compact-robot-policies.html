@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>许多现有 VLA 与视频 WAM 直接继承了面向图文/视频生成的超大规模骨干，引入了与机器人控制无关的巨大参数与计算冗余；而将世界建模放在像素空间又极度耗时且易受无关背景纹理干扰。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>V-JEPA 2.1 潜空间对齐：利用预训练 V-JEPA 2.1 视频编码器提取稠密时空特征，在其表征空间内从零训练轻量级 World &amp; Action Diffusion Transformer（DiT）策略模块。</li><li>训练-推理非对称设计：训练阶段同时监督未来潜空间特征预测（潜世界建模）与连续动作生成，强迫策略理解物理动力学；推理阶段完全跳过未来特征生成，仅输出动作，最大化控制频率。</li><li>模块化容量缩放：提供 Small (S) 与 Base (B) 紧凑尺寸，支持世界模型与动作头的独立容量调节。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2611.08156/fig_1.jpg', 'Left: camera observations and future frames pass through V-JEPA, text through T5, and robot state plus language condition the World DiT and Action DiT; an inset shows the attention mask over context, future and action tokens. Right: context frames are encod...')" title="点击放大查看">
+            <img src="../../assets/figures/2611.08156/fig_1.jpg" alt="La-JEPA: Compact Robot Policies with Latent World Modeling (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Left: camera observations and future frames pass through V-JEPA, text through T5, and robot state plus language condition the World DiT and Action DiT; an inset shows the attention mask over context, future and action tokens. Right: context frames are encod...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在无大规模具身预训练的策略阵营中，于 RoboTwin 2.0（干净与随机化场景）及修正指令版 LIBERO-Plus 上刷新 SOTA，同时参数量远小于生成式 WAM 对手。</li><li>推理速度对比：La-JEPA (S/B) 相比 Fast-WAM 与 Faster-WAM 提速 2–5 倍，同时成功率更高。</li><li>真机评估：在接触密集型推动（contact-heavy pushing）与长程多步骤操作任务上，真机表现追平经过大规模具身预训练的 π0.5。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2611.08156/fig_2.jpg', 'Loss in success points (0–30 scale) when removing future prediction, swapping V-JEPA features, or removing robustness components (augmentation, LoRA). Green is LIBERO, orange RoboTwin; solid bars are in-distribution, hatched out-of-distribution. The largest...')" title="点击放大查看">
+            <img src="../../assets/figures/2611.08156/fig_2.jpg" alt="La-JEPA: Compact Robot Policies with Latent World Modeling (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Loss in success points (0–30 scale) when removing future prediction, swapping V-JEPA features, or removing robustness components (augmentation, LoRA). Green is LIBERO, orange RoboTwin; solid bars are in-distribution, hatched out-of-distribution. The largest...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="vla-delta-physical-state-transition.html">下一篇：VLA-Δ：面向 VLA 的显式物理状态转移学习 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

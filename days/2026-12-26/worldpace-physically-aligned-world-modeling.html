@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,25 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>仅在专家示教视频上训练的大规模世界模型（如 Cosmos 3）虽然视觉生成质量高，但在接触密集操作或长程滚动推演时容易出现物体穿模、瞬移或接触动力学失真等“物理幻觉”，无法可靠地作为规划与策略评估底座。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>价值引导经验校准（Value-Guided Experience Calibration, VEC）：利用 Q 值引导冻结策略主动探索高挑战性但物理上可行的交互状态，采集覆盖边界接触与非典型失败边缘的校准轨迹。</li><li>物理对齐自强迫（Physically Aligned Forcing, PAF）：将自回归自强迫（Self-Forcing）训练与基于真实观测的时空特征对齐损失结合，在长程递归推演中锚定物体空间几何与动力学演化，抑制误差漂移。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40834/fig_1.jpg', 'The WorldPACE pipeline. Top: a guided policy is steered by value gradients to produce challenging interactions (examples labeled grasping, slipping, missing) whose actions and observations are recorded. Bottom: a causal video model rolls forward from a real...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40834/fig_1.jpg" alt="WorldPACE: Physically Aligned Post-Training for Reliable World Modeling (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The WorldPACE pipeline. Top: a guided policy is steered by value gradients to produce challenging interactions (examples labeled grasping, slipping, missing) whose actions and observations are recorded. Bottom: a causal video model rolls forward from a real...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 WorldArena 2.0 基准上开展全面评估：WorldPACE 相比基线世界模型取得 +38% 的总体性能提升，在未见分布外（OOD）物理交互场景下实现 +50% 的跃升。</li><li>集成至 Cosmos 3 全模态世界模型后，全轨迹综合保真度得分由 33.03 大幅提升至 46.36；在高难度物理交互子集上达到 50.10，相对增幅达 50.5%。</li><li>在真实机械臂操作场景中验证了经过物理对齐后训练的世界模型能够显著改善长程接触预测稳定性与规划一致性。</li></ul>
+      
     </section>
 
     <section class="section-card">
@@ -470,5 +552,21 @@ a:hover { text-decoration: underline; }
       <a href="dextrust-noisy-monocular-video-dexterous-rl.html">下一篇：DexTrust：利用触觉接触门控从含噪单目视频学习灵巧操作 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>当基础模型通过编写代码控制机器人时，哪些决策应由外围 Harness 程序自主实时处置，哪些必须等待模型下一轮推理，一直缺乏清晰边界；直接套用通用 Coding Agent（如 Codex）往往导致提示词冗长、token 暴涨且无法拦截物理碰撞风险。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>持久化 Python 工作区（Robo-Pi）：精简可扩展的执行工作区，支持模型编写的脚本直接调度后台高频控制线程，在等待模型多轮推理期间持续读取传感器并微调低层指令。</li><li>无状态碰撞安全预检工具：在执行不可逆或高风险移动指令前，Harness 强制提供并调用基于缓存深度图与相机标定参数的几何路径碰撞校验。</li><li>文本技能与程序化原语封装：向模型暴露结构化控制原语与文本技能说明，避免大模型每回合从零手写底层运动学与采样代码。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38661/fig_1.jpg', 'Panel (a) shows the intended information flow: the model sends Python to the REPL, robot tools return action receipts, and actions and receipts can repeat many times within one cell, with an optional real-time controller path. Panel (b) shows a view saved i...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38661/fig_1.jpg" alt="What Makes a Good Harness for Robot-Use Agents? (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a) shows the intended information flow: the model sends Python to the REPL, robot tools return action receipts, and actions and receipts can repeat many times within one cell, with an optional real-time controller path. Panel (b) shows a view saved i...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 Embodied First Exam (EFE) Standard 的 481 个核心仿真操作任务上以 GPT-6.1 Sol（高推理强度）开展系统对照评测。</li><li>Robo-Pi 取得 33.3% 成功率，几乎完全追平重型通用软件 Agent 框架 Codex（33.9%），同时每回合平均输入 token 消耗大幅降低 48.8%。</li><li>消融实验验证了“后台连续反馈控制”与“深度图执行前碰撞校验”是降低多轮试错开销与保护物理安全的最关键 Harness 原语。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38661/fig_2.jpg', 'In the first and fourth 20 mm test lifts of one Robo-Pi trial, the program averaged height changes at three points on the lid. The lid-rim grasp gave −0.01 mm of displacement; the jar-body grasp gave 19.88 mm. This is an informative check in a single trial,...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38661/fig_2.jpg" alt="What Makes a Good Harness for Robot-Use Agents? (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>In the first and fourth 20 mm test lifts of one Robo-Pi trial, the program averaged height changes at three points on the lid. The lid-rim grasp gave −0.01 mm of displacement; the jar-body grasp gave 19.88 mm. This is an informative check in a single trial,...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38661/fig_3.jpg', 'Gray bars are the full harness; teal bars are without spatial helpers. Solved tasks (of 54): Sol 26 vs 22, Gemini 30 vs 18. No action submitted (50 matched starts): Sol 0 vs 0, Gemini 4 vs 22. Calls and input tokens are counted only on tasks solved in both...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38661/fig_3.jpg" alt="What Makes a Good Harness for Robot-Use Agents? (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Gray bars are the full harness; teal bars are without spatial helpers. Solved tasks (of 54): Sol 26 vs 22, Gemini 30 vs 18. No action submitted (50 matched starts): Sol 0 vs 0, Gemini 4 vs 22. Calls and input tokens are counted only on tasks solved in both...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="worldrua-zero-shot-built-in-world-model.html">下一篇：WorldRUA：内置持久化 3D 世界模型的零样本安全 Robot-Use Agent →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>基于视频扩散模型的机器人策略通常只预测未来 RGB 帧，容易在背景纹理重建上消耗大量容量，却对物体位移、遮挡与三维几何接触关系捕捉不足，影响长程精细操作。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>Motion Dreamer 多模态联合生成：基于预训练视频扩散模型（Wan2.2-TI2V-5B + LoRA 微调），联合预测未来 RGB 帧、稠密像素运动场（光流表征显式刻画场景动态）以及相对深度图（补充 3D 几何线索）。</li><li>轻量视图拼接策略（View Tiling）：无需为不同模态和相机视角堆叠昂贵的独立编码分支或交叉注意力模块，直接将多视角与 RGB/Motion/Depth 拼接成统一网格画布交由 DiT 骨干协同建模。</li><li>单步隐特征动作解码：由 Transformer 动作专家直接读取 Motion Dreamer 内部隐层表征并在单次前向中映射输出连续动作块（Action Chunk），兼顾物理推理与控制效率。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41448/fig_1.jpg', 'Method overview. Current RGB, proprioception, and language feed a VAE and a Wan DiT with LoRA, followed by the Action Expert, across the two training stages; the targets are RGB, motion, and depth across camera views. Locks mark frozen modules, and the DROI...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41448/fig_1.jpg" alt="Motion World Models for Robot Control (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Method overview. Current RGB, proprioception, and language feed a VAE and a Wan DiT with LoRA, followed by the Action Expert, across the two training stages; the targets are RGB, motion, and depth across camera views. Locks mark frozen modules, and the DROI...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>CALVIN ABC→D 零样本长程泛化基准：基础版 MWMs 取得平均连续完成任务数 4.63（4.625）/5；引入图像增强与状态编码的 MWMs-Plus 进一步达到 4.74（4.743）/5，显著领先纯 RGB 世界模型及常规基线。</li><li>xArm7 单臂真机评测（水果装箱与等距排列）：10 轮连续 5 颗水果装箱任务中，MWMs 成功装入 33/50 颗（平均每轮 3.30±1.83 颗，4 轮全部满贯），大幅优于纯 RGB 世界模型的 17/50（0 轮满贯）；在 12 cm 间距、2 cm 容差水果排列任务中达成 32/50 成功。</li><li>Galaxea A1X 双臂真机精细操作（双手端锅精准放置灶台，水平容差 4 cm、高度容差 2.5 cm）：MWMs 取得 3/10（30%）成功率，而纯 RGB 世界模型基线为 0/10（0%）。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41448/fig_2.jpg', 'CALVIN ablation. Rows give the model, prediction targets, and image-grid size; columns report average tasks completed out of five (± sample standard deviation) for &quot;Head only&quot; versus &quot;Head + LoRA,&quot; each at the minimum-validation and last checkpoints.')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41448/fig_2.jpg" alt="Motion World Models for Robot Control (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>CALVIN ablation. Rows give the model, prediction targets, and image-grid size; columns report average tasks completed out of five (± sample standard deviation) for &quot;Head only&quot; versus &quot;Head + LoRA,&quot; each at the minimum-validation and last checkpoints.</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="prodigi-generalized-dexterous-agentic-policies.html">下一篇：ProDigi：面向 57 自由度双臂灵巧手的通用 Agentic 具身策略 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

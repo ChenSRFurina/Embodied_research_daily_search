@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,19 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>基于大视觉语言模型（VLM）的具身智能体在真实操作中常因空间估计偏差、子技能调用不当或边界条件遗漏而失败；若每次部署都重新收集数据微调模型权重，成本极高且难以在线快速迭代。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>Actor-Reflector 双智能体架构：Actor 负责通过机器人控制接口与环境交互执行任务；Reflector 负责基于执行轨迹与视觉/状态证据进行归因分析，将失败经验提炼为可复用的结构化操作准则。</li><li>分层记忆体系（Hierarchical Memory Architecture）：将短期执行上下文（当前回合观察与反馈）与长期经验知识库（跨回合沉淀的任务级/技能级 Harness 规则）解耦管理。</li><li>递归 Harness 自进化（Recursive Harness Self-Improvement）：完全冻结底层 VLM 权重，在多轮试错中持续修订提示词约束、工具调用策略与检查点，实现系统级自我升级。</li></ul>
+      
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>三大仿真操作基准均取得优异成绩：RoboTwin 2.0 达到 82.4%，RoboSPA 达到 76.7%，RMBench 达到 94.4%。</li><li>真机物理评估：在三项真实机械臂操作任务上实现 96.7% 的平均成功率，验证了纯 Harness 进化在真实物理噪声下的有效性。</li></ul>
+      
     </section>
 
     <section class="section-card">
@@ -470,5 +546,21 @@ a:hover { text-decoration: underline; }
       <a href="la-jepa-compact-robot-policies.html">下一篇：La-JEPA：基于 V-JEPA 2.1 潜空间世界建模的紧凑机器人策略 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

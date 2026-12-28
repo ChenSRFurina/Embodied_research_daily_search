@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>灵巧手遥操数据采集极度昂贵，而海量第一视角人类手-物交互视频（Egocentric Human Demonstrations）又因人手自由度与各型号机器人灵巧手关节结构迥异，缺乏统一动作接口将人类手部运动监督直接对齐并迁移到多构型机械手。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>共享人-机手部潜空间（Shared Hand Latent Space）：为人类手部姿态及各型机器人原生关节构型配备专用 Transformer 编码器与解码器，通过自重构与成对跨手监督对齐至统一紧凑手部潜空间。</li><li>世界-动作联合预测骨干：基于统一接口训练世界-动作模型，联合预测未来视觉潜表征与由“相对手腕运动 + 共享手部潜向量”构成的动作块（Action Chunks）。</li><li>2,000 小时第一视角大规模预训练与后训练：先在约 2,000 小时人类第一视角数据（800h EgoDex + 1,200h 扩展语料）上以 4,096 全局批大小预训练 15k 步，再针对具体灵巧手任务微调。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39252/fig_1.jpg', 'The framework. Hand-specific encoders and decoders connect human, Sharpa, Allegro, Shadow, and Wuji hands through a shared 32D latent, trained with five self-reconstruction paths and 16 cross-hand paths. In the policy, a video stream and an action stream in...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39252/fig_1.jpg" alt="Ego2Dex: Learning Dexterous Manipulation through Shared Human–Robot Hand Latents (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The framework. Hand-specific encoders and decoders connect human, Sharpa, Allegro, Shadow, and Wuji hands through a shared 32D latent, trained with five self-reconstruction paths and 16 cross-hand paths. In the policy, a video stream and an action stream in...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>DexJoCo 基准（11 项灵巧任务，共 4,950 回合）：引入第一视角预训练后整体成功率从 51.5% 提升至 57.8%（+6.3 pp，成功完成 2,859/4,950 回合）。</li><li>Bench2Dex 跨本体基准（8 种任务-本体组合，共 4,800 回合）：整体成功率从 28.1% 提升至 32.7%（+4.6 pp，成功完成 1,568/4,800 回合）。</li><li>真机双臂灵巧平台验证（双 UR7e 机械臂 + Sharpa Wave W01 灵巧手 + 头戴 RealSense D435，5 项任务各测 20 次）：预训练使真实世界整体操作成功率从 18.0% 跃升至 45.0%（相对提升 2.5 倍）。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39252/fig_2.jpg', 'Human-branch ablation. With the branch, robot-to-robot fingertip error is 2.863 mm (versus 5.139) and joint MAE 4.000° (versus 6.756°); policy success without egocentric pretraining is 51.5 ± 1.4% on DexJoCo and 28.1 ± 1.0% on Bench2Dex (versus 50.5 ± 1.7%...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39252/fig_2.jpg" alt="Ego2Dex: Learning Dexterous Manipulation through Shared Human–Robot Hand Latents (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Human-branch ablation. With the branch, robot-to-robot fingertip error is 2.863 mm (versus 5.139) and joint MAE 4.000° (versus 6.756°); policy success without egocentric pretraining is 51.5 ± 1.4% on DexJoCo and 28.1 ± 1.0% on Bench2Dex (versus 50.5 ± 1.7%...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="robo-pi-good-harness-for-robot-use-agents.html">下一篇：Robo-Pi：面向代码驱动机械臂 Agent 的极简高性能 Harness 设计原则 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

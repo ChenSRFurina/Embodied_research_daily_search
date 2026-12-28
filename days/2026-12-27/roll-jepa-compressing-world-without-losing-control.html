@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>传统 JEPA 为了防止表征坍塌往往依赖复杂工程技巧（如 EMA 教师网络、stop-gradient 或 VICReg/SIGReg 正则损失），但在机器人控制场景中，专家动作本身就蕴含高信息密度的状态约束，能否仅靠预测与动作的天然张力实现极简表征压缩？</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>无技巧双目标联合优化：未来潜预测目标自动过滤不可预测的环境外观噪声以实现隐式压缩；预测窗口两端点同步施加动作监督以锁定精细控制信息，从而在无需 EMA、stop-grad 或显式正则的情况下彻底杜绝表征坍塌。</li><li>短块动作条件化时序因子分解：将长程潜状态演进分解为由短动作块条件化的连续局部更新，通过跨滚动窗口的随时间反向传播（BPTT）端到端联合训练。</li><li>极简轻量化推理架构：训练期仅约 23–28M 参数，部署推理期精简至约 20M 参数，无需任何生成式视频解码开销。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.37438/fig_1.jpg', 'The training mechanism: current and future observations each pass through an encoder to a 384-dimensional token ( z t z_t z t ​ and z t + h z_{t+h} z t + h ​ ), and a shared action head receives each token. Between them, a shared latent predictor P ψ P_\psi...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.37438/fig_1.jpg" alt="Roll-JEPA: Compressing the World Without Losing Control (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The training mechanism: current and future observations each pass through an encoder to a 384-dimensional token ( z t z_t z t ​ and z t + h z_{t+h} z t + h ​ ), and a shared action head receives each token. Between them, a shared latent predictor P ψ P_\psi...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>LIBERO（40 任务联合训练）：仅在单张 NVIDIA RTX 5090 上训练 2 小时即取得 96.7% 成功率（数据增强下达 97.3%）；未来预测在降低 79% 特征协方差有效秩的同时带来 +4.17 pp 成功率增益，仅取前 32/384 主成分仍可完成 113/120 次闭环任务。</li><li>多基准全面领先：Meta-World MT50 达到 91.7%（50 任务），RoboTwin 2.0 双臂 50 任务达到 86.3%（干净）/ 83.7%（随机化），DexJoCo 6 项灵巧手任务达到 64.3%。</li><li>真机精密操作验证：在真实机械臂精密插拔任务（如抓取、对准并插入 Lightning 插头）中，Roll-JEPA 取得 68%（34/50）成功率，显著超越无未来预测纯动作监督基线的 58%（29/50）。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.37438/fig_2.jpg', 'In a ResNet-18 sweep over the future-prediction loss weight (0.5, 1, 2, 4, 8, measured at epoch 40 on 20,480 observations), effective rank falls from 146.9 to 54.9 and the number of principal components needed to explain 90% of variance ( D 90 D_{90} D 90 ​...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.37438/fig_2.jpg" alt="Roll-JEPA: Compressing the World Without Losing Control (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>In a ResNet-18 sweep over the future-prediction loss weight (0.5, 1, 2, 4, 8, measured at epoch 40 on 20,480 observations), effective rank falls from 146.9 to 54.9 and the number of principal components needed to explain 90% of variance ( D 90 D_{90} D 90 ​...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.37438/fig_3.jpg', 'Table 7 (top) reports LIBERO and LIBERO-Plus results for ablation variants at epoch 44; LIBERO-Plus totals are 69.1 (no future loss), 69.9 (stop-gradient target), 79.0 (Roll-JEPA), and 86.1 (Roll-JEPA plus augmentation). The diagrams below show that the sto...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.37438/fig_3.jpg" alt="Roll-JEPA: Compressing the World Without Losing Control (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Table 7 (top) reports LIBERO and LIBERO-Plus results for ablation variants at epoch 44; LIBERO-Plus totals are 69.1 (no future loss), 69.9 (stop-gradient target), 79.0 (Roll-JEPA), and 86.1 (Roll-JEPA plus augmentation). The diagrams below show that the sto...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="touch-aoe-tactile-geometric-egocentric-hand.html">下一篇：Touch-AoE：面向灵巧操作的第一视角手部几何与触觉联合建模 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

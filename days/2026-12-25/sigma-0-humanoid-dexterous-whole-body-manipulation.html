@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>人形机器人灵巧全身操作（Whole-Body Dexterous Manipulation）的真机遥操数据采集成本极高，而不同实验室的遥操外骨骼、VR 控制器、人类动捕设备与公开数据集在硬件构型和底层控制空间上完全不兼容，导致数据孤岛严重。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>硬件无关的几何监督表征（Achieved Geometry）：摒弃对特定控制器动作空间或 UMI 类专用夹具的依赖，将所有异构演示统一映射到同一几何目标空间——头部、根节点（Root）、双腕位姿以及 10 个指尖的三维位置（通过正运动学或人体动捕直接提取）。</li><li>固定全身底层控制器解耦：策略网络只负责输出高层几何目标，所有任务与数据源共享同一个稳定的全身控制器（Whole-Body Controller），将运动学重定向和平衡控制下沉到执行层。</li><li>跨源异构数据池化：支持将人类自然演示、第二套异构遥操数据与第三方公开数据集无缝混合训练，显著扩展物体与场景覆盖面。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.18396/fig_1.jpg', 'Four sources (SONIC and ScaleBridge teleoperation, human demonstrations, public online data) are converted to shared geometry and egocentric images. The policy predicts a chunk of targets, and a fine-tuned ScaleBFM tracker plus hand inverse kinematics execu...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.18396/fig_1.jpg" alt="Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Four sources (SONIC and ScaleBridge teleoperation, human demonstrations, public online data) are converted to shared geometry and egocentric images. The policy predicts a chunk of targets, and a fine-tuned ScaleBFM tracker plus hand inverse kinematics execu...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 Unitree G1 人形机器人真机三项本地操作任务上：引入人类演示与第二套遥操源进行联合训练后，分布内任务平均成功率从 53.3% 跃升至 83.3%（+30.0%）。</li><li>在初始遥操中从未见过的泛化物体上，成功率从 8.3% 暴涨至 61.7%（+53.4%），证明了人类演示对灵巧手泛化的巨大价值。</li><li>更令人印象深刻的是，完全仅使用公开演示数据训练的策略，在 5 项评测任务（含复杂分拣序列前期阶段）上直接取得了 65%–100% 的真机成功率。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.18396/fig_2.jpg', 'Top: successful OOD rollouts on the three tasks. Middle: representative failures, such as a D₀ policy tipping an OOD bottle, SONIC-native dropping a basket, and the no-continuity variant lifting a hand without the basket. Bottom: D₂ in-distribution success...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.18396/fig_2.jpg" alt="Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Top: successful OOD rollouts on the three tasks. Middle: representative failures, such as a D₀ policy tipping an OOD bottle, SONIC-native dropping a basket, and the no-continuity variant lifting a hand without the basket. Bottom: D₂ in-distribution success...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="far-a-simple-world-action-model.html">下一篇：FAR：极简冻结特征回归的世界动作模型 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

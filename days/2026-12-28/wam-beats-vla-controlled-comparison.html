@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>近期基于视频生成的世界动作模型（WAM）在诸多基准上表现亮眼，但现有工作往往与视觉-语言-动作模型（VLA）在预训练语料、参数量、动作专家架构和训练步数上并不对齐，无法断定 WAM 的优势究竟源于物理世界建模还是工程红利。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>严格受控对照架构：构建参数量级可比的 Q-VLA（Qwen3-VL-8B 骨干）与 W-WAM（Wan2.2-TI2V-5B 骨干 + 冻结 5.7B UMT5-XXL 文本编码器），两者均采用 Mixture-of-Transformers（MoT）挂载完全一致、独立训练的 638M 流匹配（Flow-Matching）动作专家。</li><li>零推理开销辅助世界监督（Fast-WAM 范式）：W-WAM 仅在训练阶段联合预测未来视频帧作为辅助监督信号，在测试推理阶段直接由当前观测单步生成动作，确保与 Q-VLA 公平对比。</li><li>全链路开源复现体系：统一 JAX 训练管线与闭环评测接口，覆盖仿真分布偏移、数据规模缩放及真机干扰测试。</li></ul>
+      
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>大规模仿真基准（LIBERO、RoboTwin、RoboCasa 共 114 项任务）：W-WAM 胜出 62 项、打平 20 项、仅负 32 项，并在三大套件整体平均成功率上全面领先 Q-VLA。</li><li>分布外鲁棒性（无额外微调）：标准 LIBERO 上 W-WAM 小幅领先 +1.05 个百分点；在 LIBERO-Plus 上领先扩至 71.05% vs 64.62%（+6.43 pp）；在更严苛的 LIBERO-Pro 上达 43.55% vs 34.47%（+9.08 pp）。</li><li>Franka Research 3 真机验证（4 项操作任务共 1,000 条演示）：常规设定下 W-WAM 达 78%（78/100），高于 Q-VLA 的 72%（72/100）；在加入桌面视觉干扰物的测试中，W-WAM 保持 40.0% 成功率，大幅领先 Q-VLA 的 26.7%。</li><li>核心消融实证：一旦移除训练期的未来视频预测监督，W-WAM 在所有测试场景下均会退化并落后于 Q-VLA，同时论文也诚实指出在单一背景突变（1× background change）下，Q-VLA 初始表现占优（79.37% vs 39.41%），需每任务补充 12 条多背景演示后方能追平。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41454/fig_1.jpg', 'Task-by-task wins, ties, and losses of W-WAM against the VLA baselines. Panel (a) covers the standard LIBERO, RoboTwin, and RoboCasa tasks, with the &quot;All tasks (114)&quot; row against Q-VLA reading 62/20/32. Against Q-VLA, LIBERO alone is 16/12/12, so the lead t...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41454/fig_1.jpg" alt="WAM Beats VLA on Most Tasks in a Controlled Comparison (experiments figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Task-by-task wins, ties, and losses of W-WAM against the VLA baselines. Panel (a) covers the standard LIBERO, RoboTwin, and RoboCasa tasks, with the &quot;All tasks (114)&quot; row against Q-VLA reading 62/20/32. Against Q-VLA, LIBERO alone is 16/12/12, so the lead t...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41454/fig_2.jpg', 'Success rates for Q-VLA (and its F30/L30 variants), W-WAM Main, W-WAM without video co-training, and the Joint variant across the six settings. On LIBERO-Plus at 1.5×, the three W-WAM values are 87.17% (Main), 73.04% (w/o VCT), and 90.31% (Joint). On RoboCa...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41454/fig_2.jpg" alt="WAM Beats VLA on Most Tasks in a Controlled Comparison (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Success rates for Q-VLA (and its F30/L30 variants), W-WAM Main, W-WAM without video co-training, and the Joint variant across the six settings. On LIBERO-Plus at 1.5×, the three W-WAM values are 87.17% (Main), 73.04% (w/o VCT), and 90.31% (Joint). On RoboCa...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41454/fig_3.jpg', 'RoboCasa success rate against demonstration scale (1×, 2×, 4×, 5×). W-WAM climbs from 49.33% at 1× to 60.25% at 2× and 64.92% at 4×, whereas Q-VLA rises to 57.25% at 2× and then drops to 51.50% at 4×. Panel (b) compares W-WAM with L30 task by task, with epo...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41454/fig_3.jpg" alt="WAM Beats VLA on Most Tasks in a Controlled Comparison (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>RoboCasa success rate against demonstration scale (1×, 2×, 4×, 5×). W-WAM climbs from 49.33% at 1× to 60.25% at 2× and 64.92% at 4×, whereas Q-VLA rises to 57.25% at 2× and then drops to 51.50% at 4×. Panel (b) compares W-WAM with L30 task by task, with epo...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="motion-world-models-robot-control.html">下一篇：MWMs：联合预测 RGB、稠密光流运动与相对深度的运动世界模型 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

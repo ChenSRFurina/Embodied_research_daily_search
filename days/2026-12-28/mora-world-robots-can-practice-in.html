@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>真机强化学习与大规模数据采集受限于高昂硬件损耗、慢试错周转和繁琐场景复位，而传统物理引擎常因视觉写实度与接触差距导致“仿真里很强、真机上失效”。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>3D 引导混合神经世界模型：基于 MiniMax H3 视频架构在超 5,000 小时跨本体操作视频（7 种机器人平台 + 人类手部统一动作空间）上预训练，以投影夹爪轨迹至完整仿真场景作为显式 3D 几何引导，同步生成头戴与腕部双视角图像。</li><li>3D 视角记忆与 24fps 实时蒸馏：引入 3D 视角记忆机制保证视角重访时的场景时空一致性；通过因果自回归改造与 4 步去噪蒸馏，首次支持 24fps 实时 VR 遥操交互。</li><li>OMP（One → Many → Photorealistic）策略学习管线：由编程智能体将单条示范抽象为可泛化任务程序，在物理引擎中面向新布局规划与失败重规划并校验动力学可行性，再经 MoRA-World 渲染为高保真视觉训练数据。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40964/fig_1.jpg', 'Real-robot success counts out of ten trials for each task. The bottle-on-tray task and the five-task study show the payoff of training on OMP-generated data.')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40964/fig_1.jpg" alt="MoRA-World: A World Robots Can Practice In (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Real-robot success counts out of ten trials for each task. The bottle-on-tray task and the five-task study show the payoff of training on OMP-generated data.</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40964/fig_3.jpg', 'The OMP pipeline, read left to right: a three-camera scene is aligned and verified, one demonstration is expanded into sampled layouts, MoRA-World renders RGB views from simulated structure plus reference appearance, and a policy trains on rendered views pa...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40964/fig_3.jpg" alt="MoRA-World: A World Robots Can Practice In (method figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The OMP pipeline, read left to right: a three-camera scene is aligned and verified, one demonstration is expanded into sampled layouts, MoRA-World renders RGB views from simulated structure plus reference appearance, and a policy trains on rendered views pa...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>极高 Sim-to-Real 评估一致性：在 10 组跨条件对照测试中，MoRA-World 虚拟评估成功率与真实硬件测试结果的皮尔逊相关系数高达 r = 0.980，平均绝对误差（MAE）仅 3.7%。</li><li>跨桌面与移动操作真机提升：在 3 项桌面操作 + 2 项移动操作共计 5 项真实物理任务上，经过 OMP 管线扩展数据训练/微调的策略平均成功率由基线的 18% 大幅跃升至 66%。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40964/fig_2.jpg', 'Panel (a) plots real-world success rate against simulated success rate for each condition, with a fitted line, a 95% confidence band, and a dashed equality line. Panels (b) and (c) illustrate tabletop bottle placement, including an off-center release that t...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40964/fig_2.jpg" alt="MoRA-World: A World Robots Can Practice In (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a) plots real-world success rate against simulated success rate for each condition, with a fitted line, a 95% confidence band, and a dashed equality line. Panels (b) and (c) illustrate tabletop bottle placement, including an off-center release that t...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="a2-jepa-action-dynamics-in-jepa-world-models.html">下一篇：A²-JEPA：以动作激励与逆动力学让 JEPA 真正学会动作因果后果 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

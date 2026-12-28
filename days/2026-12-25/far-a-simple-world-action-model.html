@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>近期世界动作模型（WAM）普遍叠加了视频生成预测、重型视觉编码器微调和数十步迭代去噪头，导致训练与推理开销暴增，难以满足高速动态操作需求。作者系统性地追问：这些复杂组件究竟有多少是真贡献，多少是冗余负担？</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>冻结预训练视觉特征（Frozen Visual Backbone）：不对视觉主干做下游微调，完整保留大规模预训练获得的强空间与语义表征，彻底规避小数据微调导致的表征坍塌。</li><li>单步特征到动作回归（Feature-to-Action Regression, FAR）：移除未来视频/帧想象循环与多步迭代去噪，直接从冻结特征通过轻量策略头以纯 L1 损失单次前向回归连续动作块。</li><li>跨 7 种主流预训练视觉编码器的系统对照：横向剖析不同视觉表征（含视频/世界模型预训练特征）对单步回归上限的决定性作用。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.04313/fig_1.jpg', 'FAR pipeline: frozen vision, multi-layer features, task-conditioned direct action regression, and an L1 loss updating only the action model.')" title="点击放大查看">
+            <img src="../../assets/figures/2612.04313/fig_1.jpg" alt="A Simple World Action Model (FAR: Feature-to-Action Regression) (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>FAR pipeline: frozen vision, multi-layer features, task-conditioned direct action regression, and an L1 loss updating only the action model.</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>LIBERO 基准取得 98.50% 的顶尖成功率，RoboTwin 2.0 取得 93.00% 成功率，全面持平或超越重型扩散/视频 WAM 方案。</li><li>真机高速动态测试（6.0 cm/s 移动传送带抓取）：由于推理极快且响应及时，FAR 取得 60% 真机成功率，而推理延迟高昂的 FastWAM 与 π0.5 在该速度下均为 0%。</li><li>推理效率：硬件加速配置下在 H100 上中位推理延迟低至 5.70 ms，可直接支撑 100Hz+ 高频实时闭环控制。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.04313/fig_2.jpg', 'Baseline WAM recipe')" title="点击放大查看">
+            <img src="../../assets/figures/2612.04313/fig_2.jpg" alt="A Simple World Action Model (FAR: Feature-to-Action Regression) (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Baseline WAM recipe</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.04313/fig_3.jpg', 'FAR recipe')" title="点击放大查看">
+            <img src="../../assets/figures/2612.04313/fig_3.jpg" alt="A Simple World Action Model (FAR: Feature-to-Action Regression) (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>FAR recipe</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="embodied-harness-recursive-self-improvement.html">下一篇：Embodied-Harness：面向机械臂操作的递归自进化 Harness →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

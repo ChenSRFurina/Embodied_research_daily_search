@@ -372,6 +372,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -425,9 +498,37 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
+def render_figures(figures: list[dict] | None) -> str:
+    if not figures:
+        return ""
+    blocks = []
+    for fig in figures:
+        src = fig.get("src", "").strip()
+        if not src:
+            continue
+        href = src if src.startswith(("http://", "https://", "/")) else f"../../{src.lstrip('./')}"
+        cap = fig.get("caption", "").strip()
+        alt = fig.get("alt", cap or "Paper figure")
+        cap_html = f'<figcaption class="figure-caption"><strong>图注：</strong>{esc(cap)}</figcaption>' if cap else ""
+        blocks.append(f"""
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('{esc(href)}', '{esc(cap)}')" title="点击放大查看">
+            <img src="{esc(href)}" alt="{esc(alt)}" loading="lazy" />
+          </div>
+          {cap_html}
+        </figure>""")
+    if not blocks:
+        return ""
+    return f'<div class="figure-list">{"".join(blocks)}</div>'
+
+
 def render_deep_read(day_data: dict, paper: dict, prev_p: dict | None, next_p: dict | None) -> str:
     date = day_data["date"]
     dr = paper["deep_read"]
+    figs = dr.get("figures") or {}
+    mot_figs_html = render_figures(figs.get("motivation"))
+    method_figs_html = render_figures(figs.get("method"))
+    exp_figs_html = render_figures(figs.get("experiments"))
     tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in paper.get("tags", []))
     links = paper.get("links", {})
     link_labels = [
@@ -499,16 +600,19 @@ def render_deep_read(day_data: dict, paper: dict, prev_p: dict | None, next_p: d
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>{esc(dr["motivation"])}</p>
+      {mot_figs_html}
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul>{method_items}</ul>
+      {method_figs_html}
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul>{exp_items}</ul>
+      {exp_figs_html}
     </section>
 
     <section class="section-card">
@@ -526,6 +630,22 @@ def render_deep_read(day_data: dict, paper: dict, prev_p: dict | None, next_p: d
       {next_html}
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {{
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }}
+    function closeLightbox() {{
+      document.getElementById('lightbox').classList.remove('open');
+    }}
+    document.addEventListener('keydown', e => {{ if (e.key === 'Escape') closeLightbox(); }});
+  </script>
 </body>
 </html>
 """
@@ -565,6 +685,10 @@ def render_index(days: list[dict]) -> str:
                 " ".join(p.get("tags", [])),
             ]).lower()
             tags_badges = "".join(f'<span class="tag">{esc(t)}</span>' for t in p.get("tags", []))
+            figs_dict = p.get("deep_read", {}).get("figures") or {}
+            fig_cnt = sum(len(v) for v in figs_dict.values() if isinstance(v, list))
+            if fig_cnt > 0:
+                tags_badges += f'<span class="tag tag-fig">🖼 {fig_cnt} 图</span>'
             links = p.get("links", {})
             ext_parts = []
             if links.get("arxiv"):

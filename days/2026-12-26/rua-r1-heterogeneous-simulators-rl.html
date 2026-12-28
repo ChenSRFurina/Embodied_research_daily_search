@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>当前 Robot-Use Agent（RUA）在线强化学习往往局限在单一仿真器中，共享同一套物理模型与渲染管线，难以泛化至多变的真实物理世界；而跨异构仿真器联合训练又面临外观/动力学/本体差异大、回合时长悬殊（高达 20 倍偏斜）等探索与系统调度难题。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>RUA-Harness 跨本体探索协议：通过统一 3D 几何感知、动作分块（Action Chunking）与共享坐标系接口，屏蔽不同仿真器与机器人本体的底层控制差异。</li><li>RUA-Infra 异构异步 rollout 引擎：针对不同仿真任务高达 20× 的回合耗时偏斜，采用解耦异步采样调度维持高 GPU/CPU 利用率。</li><li>DAGPO（Decoupled Asynchronous Group Policy Optimization）：将异步策略优化与渐进式前沿课程（Progressive Frontier Curriculum）结合，按任务前沿难度动态分配探索预算。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41437/fig_1.jpg', 'Left, stapler placement: the base example leaves the stapler overhanging the mat, while the RL example verifies placement, finds an 8.16 cm versus 5.56 cm axis mismatch, re-grasps, rotates 90 degrees, and re-places. Right, bread-to-skillet: the base example...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41437/fig_1.jpg" alt="RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Left, stapler placement: the base example leaves the stapler overhanging the mat, while the RL example verifies placement, finds an 8.16 cm versus 5.56 cm axis mismatch, re-grasps, rotates 90 degrees, and re-places. Right, bread-to-skillet: the base example...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 LIBERO、LIBERO-PRO、RoboLab-120 与 RoboTwin 2.0 四大基准上取得 80.0% 平均成功率，较基座模型 Qwen3.8-27B 暴涨 +60.1 个百分点；其中 LIBERO 达 89.0%，零样本扰动基准 LIBERO-PRO 达 88.3%，同时完整保留通用多模态、数学与代码能力。</li><li>消融实验证实仿真器多样性改变了物理泛化的缩放曲线：固定更新预算下，覆盖更多仿真器显著提升样本效率与跨分布迁移，避免单一域训练的平台期效应。</li><li>真机零样本迁移：直接部署到单/双臂 Franka FR3、ARX X5 与 YAM 四套真实机器人平台，在配对真机测试中成功率持平闭源旗舰 GPT-6 Astra，同时端到端执行提速最高达 3.1×。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41437/fig_2.jpg', 'Panel (a) shows the loop from task and RGB-D observations through reasoning, active perception, 3D measurements, chunked actions, execution feedback, and context compaction. Panel (b) shows trajectory-level credit for perception and action turns and the fiv...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41437/fig_2.jpg" alt="RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a) shows the loop from task and RGB-D observations through reasoning, active perception, 3D measurements, chunked actions, execution feedback, and context compaction. Panel (b) shows trajectory-level credit for perception and action turns and the fiv...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41437/fig_3.jpg', 'Panels (a) and (b) plot LIBERO online success against update step and against cumulative LIBERO episodes for the 1-, 2-, and 5-simulator runs, with a dashed 85% threshold; LIBERO batch shares are 100%, 63.8%, and 36.9%. Panel (c) compares continued five-sim...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41437/fig_3.jpg" alt="RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panels (a) and (b) plot LIBERO online success against update step and against cumulative LIBERO episodes for the 1-, 2-, and 5-simulator runs, with a dashed 85% threshold; LIBERO batch shares are 100%, 63.8%, and 36.9%. Panel (c) compares continued five-sim...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="embodiedperf-policy-backbone-systems.html">下一篇：EmbodiedPerf：面向边缘与云端具身系统的执行效率剖析与 Policy Backbone 运行时 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

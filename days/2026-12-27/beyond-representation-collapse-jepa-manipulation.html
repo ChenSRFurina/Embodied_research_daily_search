@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>当前面向机器人操作的 JEPA 潜空间世界模型（如 LeWorldModel）普遍引入 SIGReg 等反坍塌正则器并追求更高的特征有效秩，但社区尚不清楚：更好的高斯分布拟合或更高特征秩是否真的转化为更高的真实操作成功率？动作监督微调又如何重塑 JEPA 特征？</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>四类适配协议系统对照：以 LeWM 紧凑 JEPA 变体为对象，定量检验冻结表征 vs 端到端动作微调、以及微调期是否保留 SIGReg 正则对表征几何与控制性能的因果影响。</li><li>紧凑条件混合器动作头（Conditional Mixer Action Head）：结合连续两帧观测与独立任务 token，通过条件混合器高效解码动作块（Action Chunks）。</li><li>历史状态与夹爪读出模块（History &amp; Gripper Readers）：在极小参数增量下补充细粒度局部执行状态与末端开合感知。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39328/fig_1.jpg', 'Panel (a): two observations pass through the JEPA encoder and, with proprioception and a separately embedded task ID, feed a transformer whose condition drives a mixer that outputs an eight-step command chunk (the gripper channel is orange). Panel (b): the...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39328/fig_1.jpg" alt="Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a): two observations pass through the JEPA encoder and, with proprioception and a separately embedded task ID, feed a transformer whose condition drives a mixer that outputs an eight-step command chunk (the gripper channel is orange). Panel (b): the...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39328/fig_3.jpg', 'Panel (a): trial outcomes per policy (no contact, contact without lift, lift without completion, completed) over 450 trials. Panel (b): net completion changes over 450 matched pairs, split by whether only one or both policies contacted the target: +157 (+14...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39328/fig_3.jpg" alt="Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation (method figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a): trial outcomes per policy (no contact, contact without lift, lift without completion, completed) over 450 trials. Panel (b): net completion changes over 450 matched pairs, split by whether only one or both policies contacted the target: +157 (+14...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>揭示关键反直觉结论：更紧密的高斯分布匹配与更高的有效秩并不一致对应更好的控制效果；在下游微调阶段继续开启 SIGReg 虽能提升高斯匹配指标，却会直接损害操作成功率。</li><li>LIBERO 40 任务评测：17M 参数基础策略经端到端动作学习后，平均成功率从冻结特征的 54.77% 跃升至 86.82%（超越 OFT 风格回归的 83.08% 与 Flow Matching 的 83.13%）；加入历史与夹爪读出器后主协议达 91.54%，全数据实验达 95.25%。</li><li>真实 Piper 机械臂三项任务评测：完成 101/120 次成功试验，显著超越 PSG-JEPA 基线的 83/120。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39328/fig_2.jpg', 'Picking up the black bowl on the stove: median and interquartile range of end-effector-to-bowl distance over 50 matched starts for one training–evaluation seed pair, with all trials running to step 80. The frozen policy&#x27;s distance stays near 40 cm while the...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39328/fig_2.jpg" alt="Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Picking up the black bowl on the stove: median and interquartile range of end-effector-to-bowl distance over 50 matched starts for one training–evaluation seed pair, with all trials running to step 80. The frozen policy&#x27;s distance stays near 40 cm while the...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="roll-jepa-compressing-world-without-losing-control.html">下一篇：Roll-JEPA：无需 EMA 与显式防坍塌的极简潜空间世界压缩策略 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

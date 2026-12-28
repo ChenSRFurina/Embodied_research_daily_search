@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>现有具身编程 Agent 几乎全部局限在单臂或简单平行夹爪上，面对包含双 22-DoF 灵巧手、双臂与可动腰部的全身高维运动学空间以及复杂手指接触几何，常规端到端与零样本 LLM 脚本极易失灵。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>一次性离线准备阶段（Preparation Phase）：在见到任何具体评测任务前，代码智能体仅凭机器人 URDF 模型、相机外参标定和基础运动检查原语，自主编写、调试并单元测试一套可复用的感知、抓取姿态生成与运动规划 Python 模块存入工作区。</li><li>在线闭环执行阶段（Online Execution）：面对自然语言指令，智能体每秒读取多视角相机观测与关节遥测，调用自建代码库联合规划 57 个自由度（双腕手各 22 关节 + 双臂各 5 关节 + 腰部 3 关节）的未来 1 秒运动轨迹并动态修正。</li><li>全基准评测生态建设：将 RoboLab-120 迁移适配至高自由度双臂灵巧手形态，构建并公开 120 项任务的 RoboLab-Dex 仿真基准。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41434/fig_1.jpg', 'The upper stage runs once per configuration: the robot model and predefined tools feed the agent, which writes and tests custom tools such as grasp.py and vision.py . In the lower stage, the agent combines the saved workspace with camera views and 57 joint...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41434/fig_1.jpg" alt="ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The upper stage runs once per configuration: the robot model and predefined tools feed the agent, which writes and tests custom tools such as grasp.py and vision.py . In the lower stage, the agent combines the saved workspace with camera views and 57 joint...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>RoboLab-Dex 120 任务仿真评估：ProDigi 原生评分完成 110/120（91.7%），在修正部分基准判定缺陷后达 113/120（94.2%），表现超越此前单臂平行夹爪基线（约 89.2%）。</li><li>关键模块消融：实验确认“离线自主准备与自测代码库”以及“可动腰部关节”是带来高成功率的核心驱动；同时升级底层大模型能力比单纯堆叠额外推理步数收益更明显。</li><li>Proception 1 真机零样本测试：无需任何真机微调数据，直接在 5 项多样化双臂灵巧操作任务（含垃圾分拣、叠碗等强接触任务，每任务 3 次试跑）上取得 12/15（80%）的零样本成功率。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.41434/fig_2.jpg', 'Selected rows from the ablation table: baseline 113/120 (94.2%), reduced tools 109/120 (90.8%), no preparation with the full toolset 91/120 (75.8%), and fixed waist 69/120 (57.5%). Agent wait is simulation-paused time while the agent reasons, not total task...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.41434/fig_2.jpg" alt="ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Selected rows from the ablation table: baseline 113/120 (94.2%), reduced tools 109/120 (90.8%), no preparation with the full toolset 91/120 (75.8%), and fixed waist 69/120 (57.5%). Agent wait is simulation-paused time while the agent reasons, not total task...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="mora-world-robots-can-practice-in.html">下一篇：MoRA-World：5,000 小时跨本体预训练的高保真机器人交互神经仿真世界 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

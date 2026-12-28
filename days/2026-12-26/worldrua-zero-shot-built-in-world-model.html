@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>基于通用大模型 API 的零样本 Robot-Use Agent 通常每次决策都要重新扫描和理解整帧场景，既缺乏持久空间记忆又无法在真机执行前预判碰撞与掉落风险，导致试错步数多、任务耗时长且在真实多阶段操作中容错率低。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>中心凹式持久化 3D 世界模型（Persistent Foveated World Model）：随机器人交互在线增量构建并更新 3D 场景记忆，在任务焦点区域保持高分辨率几何表征，同时持久保留已探索环境上下文。</li><li>内部沙盒预演与安全认证（Rehearse-Before-Execute）：LLM Agent 生成操作代码后，先在内置世界模型中进行前向推演与碰撞/可达性验证，仅将通过校验的安全步骤下发至真实物理硬件。</li><li>记忆复用跨任务加速：连续多阶段任务可直接查询已沉淀的场景 3D 世界模型，大幅减少重复视觉扫描与推理轮次。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38306/fig_1.jpg', 'Paper Figure 2, placing a book in a rack. (a) acts with no model; (b) scans a whole-scene twin, plans, and executes open loop; (c) WorldRUA keeps a model with precise regions (blue) and coarse ones (grey), rehearses, and looks again whenever clearance h h h...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38306/fig_1.jpg" alt="WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Paper Figure 2, placing a book in a rack. (a) acts with no model; (b) scans a whole-scene twin, plans, and executes open loop; (c) WorldRUA keeps a model with precise regions (blue) and coarse ones (grey), rehearses, and looks again whenever clearance h h h...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>RoboTwin 2.0 基准：在同一底层语言模型条件下，WorldRUA 取得 90.6% 成功率（超越最强 RUA 基线的 85.0%），同时单回合执行时间减少 37%。</li><li>LIBERO-PRO 基准：即便是搭配能力较弱的开源小权重 Agent 模型，WorldRUA 也能将所需环境交互步数减少 58%。</li><li>真实双臂机器人无人工干预多阶段测试：WorldRUA 成功完成 8/12 次试验，显著优于此前最优 RUA 框架的 5/12；在熟悉环境中执行后续序贯任务时，持久化场景记忆带来 1.7× 速度提升。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38306/fig_2.jpg', 'Paper Table 10. Success rate (%) and environment steps per episode on LIBERO-PRO. Opus 5.5: WorldRUA 82.0 / 966, without active perception 80.4 / 858, without world model 78.6 / 1,692. DeepSeek: 71.4 / 1,061, 69.4 / 915, 65.2 / 2,495. The informative contra...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38306/fig_2.jpg" alt="WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Paper Table 10. Success rate (%) and environment steps per episode on LIBERO-PRO. Opus 5.5: WorldRUA 82.0 / 966, without active perception 80.4 / 858, without world model 78.6 / 1,692. DeepSeek: 71.4 / 1,061, 69.4 / 915, 65.2 / 2,495. The informative contra...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <span></span>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>基于像素行动的智能体长期陷入两难：专用训练策略（如 VLA/GUI 模型）速度快但死板易脆；直接调用基础大模型虽通用但延迟高（数秒级）、开销大，且若每步物理动作都等待大模型返回极易引发碰撞与安全事故。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>严格三层决策层级（Code → Learned Policy → Language Model）：由大模型编写结构化执行与验证程序，程序内部将下层 VLA 或 GUI 策略封装为有界技能（Bounded Skills）调用，避免大模型逐帧微操。</li><li>Agent 编写反射守卫（Agent-Written Guards）：可在每个控制周期（tick）无大模型介入地本地高速检测环境异常与状态触发条件。</li><li>固定安全护盾（Fixed Safety Shield）：在所有执行通道末端部署硬编码确定性校验层，拦截危险指令以保障物理设备与系统安全。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39739/fig_1.jpg', 'The proposed architecture. The configured model, skills, and fixed safety shield sit on one side; the model-written program with its guards, signal watches, and controllers sits on the other. The same stack connects to robot, computer, and game embodiments....')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39739/fig_1.jpg" alt="The Harness: One Agent Harness for Anything that Acts (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The proposed architecture. The configured model, skills, and fixed safety shield sit on one side; the model-written program with its guards, signal watches, and controllers sits on the other. The same stack connects to robot, computer, and game embodiments....</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39739/fig_3.jpg', 'Survival and median time to first action for lava, falling, drowning, hostile mobs, and dragon&#x27;s breath. Totals are 0/50 (empty tree), 23/50 (hand-written), and 39/50 (grown). Grown-tree first-action times range from 0.13 s to 8.78 s, with drowning the slow...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39739/fig_3.jpg" alt="The Harness: One Agent Harness for Anything that Acts (method figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Survival and median time to first action for lava, falling, drowning, hostile mobs, and dragon&#x27;s breath. Totals are 0/50 (empty tree), 23/50 (hand-written), and 39/50 (grown). Grown-tree first-action times range from 0.13 s to 8.78 s, with drowning the slow...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>机器人操作（RoboDojo 34 项非开放任务）：在 Max 配置下结合 SAM 3 感知与关节控制编译技能程序，取得 72.12 综合分（64.58% 成功率）；搭配低成本小模型亦可显著抬升底层策略基线。</li><li>桌面操作（OSWorld）：达到 59.4% 任务成功率，相比单独使用底层 GUI 策略（46.4%）大幅提升 +13.0 个百分点。</li><li>高动态长程游戏（Minecraft）：从零背包未见随机种子出发且无任何预编程游戏指令，单次运行 46 分 02 秒零死亡击杀末影龙；其反射树中位响应延迟仅 0.001 秒，而模型推理回复中位耗时 2.25 秒。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.39739/fig_2.jpg', 'Panel (a) steps through the run from iron tools (2:37) to the dragon slain, reporting the kill at 46:02 with zero deaths and zero commands. Panel (b) shows a dragon-fireball and dragon&#x27;s-breath hazard at 44:56: the reflex fires 0.4 s after a frame at −0.3 s...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.39739/fig_2.jpg" alt="The Harness: One Agent Harness for Anything that Acts (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a) steps through the run from iron tools (2:37) to the dragon slain, reporting the kill at 46:02 with zero deaths and zero commands. Panel (b) shows a dragon-fireball and dragon&#x27;s-breath hazard at 44:56: the reflex fires 0.4 s after a frame at −0.3 s...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="beyond-representation-collapse-jepa-manipulation.html">下一篇：Beyond Representation Collapse：动作学习如何重塑用于机械臂操作的 JEPA 表征 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

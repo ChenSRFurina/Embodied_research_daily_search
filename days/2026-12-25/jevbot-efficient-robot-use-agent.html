@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>当前基于 VLM 的 Robot-Use Agent（RUA）通常在每个控制回合生成数千个文本推理 token 来决定机械臂下一步动作，即使在高端数据中心 GPU 上也需要数秒响应，无法满足物理世界交互的实时性与效率需求。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>无文本单次前向选择题决策头：在每个控制周期，模型接收多视角相机图像（前视、双肩、腕部 4 视角），在单次前向传播中并行回答关于下一关键帧（Keyframe）的 8 道多选题，完全消除自回归文本生成。</li><li>结构化关键帧动作输出：直接输出绝对末端夹爪位姿、目标夹爪开合状态及碰撞规避标志，再由标准运动规划器平滑解算为连续机械臂轨迹。</li><li>Robot-Use Reinforcement Learning（RURL）：先在演示关键帧上进行监督微调，随后利用仿真环境的二值任务完成奖励开展自采样强化学习优化。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38446/fig_1.jpg', 'Four camera views, the arm state, and the question enter a Qwen3.8-27B backbone with LoRA; a keyframe head emits the eight choice distributions in one pass and a planner executes the keyframe. On the right, supervised training converts demonstrations to key...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38446/fig_1.jpg" alt="JevBot: Embodied Decision Models as Efficient Robot-Use Agents (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Four camera views, the arm state, and the question enter a Qwen3.8-27B backbone with LoRA; a keyframe head emits the eight choice distributions in one pass and a planner executes the keyframe. On the right, supervised training converts demonstrations to key...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>RLBench-18 基准测试取得 59.1% 平均成功率，单张 NVIDIA A800 上每回合推理仅耗时 0.331 秒，相比低推理基线 PEAR 实现约 165× 加速。</li><li>真机零样本迁移验证：完全不使用真机遥操训练数据，仅通过数字孪生适配迁移至 RM75 真实机械臂平台，在 120 次物理测试中成功完成 100 次（83.3% 成功率）。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.38446/fig_2.jpg', 'Left: front and wrist camera views of a successful five-keyframe carrot pickup. Right: successful-trial counts for the digital twin versus the physical RM75, after twin adaptation with no physical-robot data: cube 46/50 vs 24/30, carrot 37/50 vs 26/30, bana...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.38446/fig_2.jpg" alt="JevBot: Embodied Decision Models as Efficient Robot-Use Agents (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Left: front and wrist camera views of a successful five-keyframe carrot pickup. Right: successful-trial counts for the digital twin versus the physical RM75, after twin adaptation with no physical-robot data: cube 46/50 vs 24/30, carrot 37/50 vs 26/30, bana...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="ordered-action-transport-at-rope.html">下一篇：AT-RoPE：保持动作执行序的生成式机器人策略位置编码 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>学术界常以单次前向推理速度或吞吐量评估 VLA/WAM 效率，却忽视了系统级真实瓶颈：调用频次激增会抵消单次加速收益，且高层慢策略（VLA/HLM）与低层高频控制器（如人形 WBC）共享机载 GPU 时会产生严重的显存带宽与算力争用，直接导致真机摔倒或操作失败。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>EmbodiedPerf 标准化测量契约：横跨 NVIDIA H100、Jetson Thor 与 Jetson Orin 平台，在 RoboTwin 操作与 Unitree G1 全身控制任务中同步采集任务级与推理级延迟、能耗及任务成功率，并以独立基线隔离共执行干扰。</li><li>跨层级性能解析模型：将底层算子与推理开销映射至端到端任务时长与能耗，支持在部署前定量预测四类系统优化的真实收益。</li><li>Policy Backbone 共享 GPU 运行时：借助 NVIDIA MPS（Multi-Process Service）、CUDA 流优先级隔离与编译态控制更新，确保高频低层控制回路不被高层推理尖峰阻塞。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40954/fig_1.jpg', 'Schematic timelines (not to scale). Before: control and high-level work take turns across separate contexts, and the encoder/decoder path includes a host wait plus another GPU wait. After: control gets priority in one execution domain and encoder/decoder st...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40954/fig_1.jpg" alt="From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Schematic timelines (not to scale). Before: control and high-level work take turns across separate contexts, and the encoder/decoder path includes a host wait plus another GPU wait. After: control gets priority in one execution domain and encoder/decoder st...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>揭示“单步推理 vs 任务效率”背离：在 RoboTwin 上，TurboVLA 单次请求比 DM0.5 快 26×，但由于需要发出 191 次调用（DM0.5 仅 4.3 次），整任务完成时间仅快 2%；且 8 组 H100 配置中有 5 组动作物理执行占总时长超 90%。</li><li>定量刻画共执行干扰：在单块 Jetson Thor GPU 上并发运行高层 OpenHLM 与低层 SONIC 人形控制器时，SONIC 控制 P99 响应时间从 6.7 ms 飙升至 21.9 ms，导致单脚落地仿真成功率从 44/50 暴跌至 28/50。</li><li>系统优化收益显著：启用 Policy Backbone 后，Jetson Thor 控制 P99 延迟降低 5.8×，H100 降低 3.0×，Jetson Orin 降低 2.8×，人形单脚落地成功率不仅完全恢复，还提升至 47/50；性能模型对任务延迟与能耗的预测误差分别控制在 11.2% 与 3.1% 以内。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40954/fig_2.jpg', 'Panel (a): control-P99 reduction (original ÷ optimized, log axis) across H100, Thor and Orin, Backbone versus green contexts. Panel (b): high-level P50 relative to original, with Backbone near the 100% reference. Panel (c): the control-first/single-submit a...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40954/fig_2.jpg" alt="From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a): control-P99 reduction (original ÷ optimized, log axis) across H100, Thor and Orin, Backbone versus green contexts. Panel (b): high-level P50 relative to original, with Backbone near the 100% reference. Panel (c): the control-first/single-submit a...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="worldpace-physically-aligned-world-modeling.html">下一篇：WorldPACE：面向物理可靠世界模型的价值校准与对齐后训练 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

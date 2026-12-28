@@ -9,8 +9,16 @@
       "short_title": "WAM vs VLA：受控变量 114 任务与真机下的公平硬核对比",
       "published": "2026-12-24",
       "authors": "Ying Wu, Boxuan Dong, Heshuai Li, Xuanchen Liu, Yuanhao Guo, Junyi Hu, Weijia Wu, Zhenxiong Tan, Weihao Yu",
-      "institutions": ["北京大学 (PKU)", "南方科技大学 (SUSTech)", "新加坡国立大学 (NUS)"],
-      "tags": ["VLA/WAM/JEPA", "机械臂操作", "具身智能"],
+      "institutions": [
+        "北京大学 (PKU)",
+        "南方科技大学 (SUSTech)",
+        "新加坡国立大学 (NUS)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作",
+        "具身智能"
+      ],
       "endorsement": "PKU + SUSTech + NUS 联合开源 JAX 实现与权重，114 个仿真任务 + Franka Research 3 真机受控对照",
       "experiment_badge": "114 仿真任务 W-WAM 胜 62 平 20 | LIBERO-Pro 43.55% vs 34.47% | Franka 真机 78% vs 72% (干扰下 40.0% vs 26.7%)",
       "tldr": "针对以往 VLA 与 WAM 对比中存在骨干规模、数据配方与动作头差异等混杂因素，本文在严格对齐 638M 流匹配动作专家与训练配方的受控条件下，对比基于 Qwen3-VL-8B 的 Q-VLA 与基于 Wan2.2-TI2V-5B 的 W-WAM。结果显示 W-WAM 在 114 个任务中胜出 62 项、平 20 项，在 LIBERO-Pro 与 Franka 真机干扰测试中优势进一步扩大，且消融证明训练期未来视频预测监督是性能优势的核心来源。",
@@ -36,7 +44,26 @@
         "limitations_and_takeaways": [
           "启发 1：在几乎相同的数据与动作头预算下，视频生成的未来预测监督确实能赋予机器人策略更强的空间动力学先验与抗干扰韧性。",
           "局限性：纯视频骨干在面对剧烈外观/背景语义切换（且缺乏多背景示教）时，泛化不如大规模图文 VLM 骨干稳定，未来“VLM 语义 + 视频动力学”双先验融合仍是关键方向。"
-        ]
+        ],
+        "figures": {
+          "experiments": [
+            {
+              "src": "assets/figures/2612.41454/fig_1.jpg",
+              "caption": "Task-by-task wins, ties, and losses of W-WAM against the VLA baselines. Panel (a) covers the standard LIBERO, RoboTwin, and RoboCasa tasks, with the \"All tasks (114)\" row against Q-VLA reading 62/20/32. Against Q-VLA, LIBERO alone is 16/12/12, so the lead t...",
+              "alt": "WAM Beats VLA on Most Tasks in a Controlled Comparison (experiments figure 1)"
+            },
+            {
+              "src": "assets/figures/2612.41454/fig_2.jpg",
+              "caption": "Success rates for Q-VLA (and its F30/L30 variants), W-WAM Main, W-WAM without video co-training, and the Joint variant across the six settings. On LIBERO-Plus at 1.5×, the three W-WAM values are 87.17% (Main), 73.04% (w/o VCT), and 90.31% (Joint). On RoboCa...",
+              "alt": "WAM Beats VLA on Most Tasks in a Controlled Comparison (experiments figure 2)"
+            },
+            {
+              "src": "assets/figures/2612.41454/fig_3.jpg",
+              "caption": "RoboCasa success rate against demonstration scale (1×, 2×, 4×, 5×). W-WAM climbs from 49.33% at 1× to 60.25% at 2× and 64.92% at 4×, whereas Q-VLA rises to 57.25% at 2× and then drops to 51.50% at 4×. Panel (b) compares W-WAM with L30 task by task, with epo...",
+              "alt": "WAM Beats VLA on Most Tasks in a Controlled Comparison (experiments figure 3)"
+            }
+          ]
+        }
       }
     },
     {
@@ -46,8 +73,13 @@
       "short_title": "MWMs：联合预测 RGB、稠密光流运动与相对深度的运动世界模型",
       "published": "2026-12-24",
       "authors": "Xiang Li, Yichi Zhang, Kanchana Ranasinghe, Ryan Burgert, Michael S. Ryoo",
-      "institutions": ["石溪大学 (Stony Brook University)"],
-      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "institutions": [
+        "石溪大学 (Stony Brook University)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
       "endorsement": "Stony Brook Michael S. Ryoo 团队出品，CALVIN ABC→D 平均连胜 4.74 项 + xArm7 / Galaxea A1X 双真机验证",
       "experiment_badge": "CALVIN ABC→D Avg. Len 4.74/5 | xArm7 装箱 33/50 vs 17/50 | Galaxea 双臂端锅 3/10 vs 0/10",
       "tldr": "指出仅预测未来 RGB 像素的世界模型易偏重静态外观纹理而弱化运动几何，提出 Motion World Models（MWMs），通过单画布视图拼接（View Tiling）复用视频扩散骨干同时预测未来 RGB、稠密像素运动（光流）与相对深度，并在单次前向中直接解码动作块。在 CALVIN ABC→D 达成 4.74 平均连续任务长度，并在 xArm7 与 Galaxea A1X 真机显著超越纯 RGB 世界模型基线。",
@@ -71,7 +103,23 @@
         "limitations_and_takeaways": [
           "启发 1：在视频世界模型中用“网格拼接”联合预测光流与相对深度，几乎不改主干结构即可把表征重心从“像素外观”拉回“运动与几何”。",
           "局限性：双臂高精度接触任务（如端锅）真机绝对成功率仍有较大提升空间（30%），且测试时依赖较重视频 DiT 特征提取开销。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.41448/fig_1.jpg",
+              "caption": "Method overview. Current RGB, proprioception, and language feed a VAE and a Wan DiT with LoRA, followed by the Action Expert, across the two training stages; the targets are RGB, motion, and depth across camera views. Locks mark frozen modules, and the DROI...",
+              "alt": "Motion World Models for Robot Control (method figure 1)"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.41448/fig_2.jpg",
+              "caption": "CALVIN ablation. Rows give the model, prediction targets, and image-grid size; columns report average tasks completed out of five (± sample standard deviation) for \"Head only\" versus \"Head + LoRA,\" each at the minimum-validation and last checkpoints.",
+              "alt": "Motion World Models for Robot Control (experiments figure 2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -81,8 +129,14 @@
       "short_title": "ProDigi：面向 57 自由度双臂灵巧手的通用 Agentic 具身策略",
       "published": "2026-12-24",
       "authors": "Sooyoung Kim, Nicolas Dickenmann, Sai Haneesh Allu, Daniel Wu, Jack Xu, Ankit Goyal",
-      "institutions": ["Proception AI"],
-      "tags": ["灵巧手", "Agent/Harness", "具身智能"],
+      "institutions": [
+        "Proception AI"
+      ],
+      "tags": [
+        "灵巧手",
+        "Agent/Harness",
+        "具身智能"
+      ],
       "endorsement": "Proception AI 发布 120 任务 RoboLab-Dex 基准，57-DoF 真机零样本 12/15 解决多类接触密集任务",
       "experiment_badge": "RoboLab-Dex 110/120 (91.7%, 修正评分 94.2%) | 57-DoF 真机零样本 12/15 (5 项双臂任务)",
       "tldr": "将编码式 Agentic 策略从简单平行夹爪首次规模化拓展至 57 自由度双臂灵巧手与可动腰部系统（Proception 1）：在无任务先验的准备阶段，智能体基于 URDF 与相机标定自主编写并自测感知、运动规划与抓握 Python 模块；执行阶段按 1 秒步长联合规划全身 57 关节并闭环纠偏，在新建的 120 任务 RoboLab-Dex 拿下 91.7%（94.2%）高分，并在真机零样本完成 12/15 项灵巧操作。",
@@ -105,7 +159,23 @@
         "limitations_and_takeaways": [
           "启发 1：让 Coding Agent 先根据 URDF 与相机标定“自我构建并单元测试基础设施代码库”，再进入在线任务执行，是 Agentic 策略攻克 50+ DoF 全身灵巧系统的关键跃迁。",
           "局限性：以 1 秒为周期的规划节奏对极高速动态抛接或高频滑移反射控制仍存在延迟瓶颈。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.41434/fig_1.jpg",
+              "caption": "The upper stage runs once per configuration: the robot model and predefined tools feed the agent, which writes and tests custom tools such as grasp.py and vision.py . In the lower stage, the agent combines the saved workspace with camera views and 57 joint...",
+              "alt": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies (method figure 1)"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.41434/fig_2.jpg",
+              "caption": "Selected rows from the ablation table: baseline 113/120 (94.2%), reduced tools 109/120 (90.8%), no preparation with the full toolset 91/120 (75.8%), and fixed waist 69/120 (57.5%). Agent wait is simulation-paused time while the agent reasons, not total task...",
+              "alt": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies (experiments figure 2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -115,8 +185,16 @@
       "short_title": "MoRA-World：5,000 小时跨本体预训练的高保真机器人交互神经仿真世界",
       "published": "2026-12-24",
       "authors": "Ye Fang, Shuai Yang, Xin Ma, Yixuan Li, Dongzhou Cheng, Gengxiong Zhuang, Weizhi Xue, Taoran Yi, Owen Cheng, Xingwu Zhang, Maoke Yang, Weizhi Chen, Yuxi Wei, Fan Feng, Xiruo Wang, Yikai Kang, Biyin Feng, Yao Li, Chufeng Tang, Jiaxing Huang, Jie Gui, Wenyao Jin, Siyuan Dong, Tianwei Lin, Xiaoqing Ye, Tai Wang, Qingqiu Huang, Tong Wu",
-      "institutions": ["上海魔栖智能 (Morphi AI)", "复旦大学可信具身智能研究院"],
-      "tags": ["具身智能", "机械臂操作", "Agent/Harness", "VLA/WAM/JEPA"],
+      "institutions": [
+        "上海魔栖智能 (Morphi AI)",
+        "复旦大学可信具身智能研究院"
+      ],
+      "tags": [
+        "具身智能",
+        "机械臂操作",
+        "Agent/Harness",
+        "VLA/WAM/JEPA"
+      ],
       "endorsement": "Morphi AI + 复旦大学联合开源代码与权重，Sim-to-Real 相关性 r=0.980，真机成功率 18%→66%",
       "experiment_badge": "5,000h 预训练 | 24fps VR 遥操 | Sim-to-Real r=0.980 (MAE 3.7%) | 真机 18%→66%",
       "tldr": "针对真机训练成本高与物理仿真资产渲染失真的瓶颈，开源混合神经仿真器 MoRA-World：基于 MiniMax H3 经 5,000+ 小时 7 类机器人与人手视频预训练，融合显式 3D 轨迹/场景引导与 3D 视角记忆，经 4 步去噪蒸馏实现 24fps 实时 VR 遥操；搭配编码智能体驱动的 OMP 数据管线，在 5 项桌面与移动操作真机任务中将平均成功率从 18% 暴增至 66%。",
@@ -140,7 +218,28 @@
         "limitations_and_takeaways": [
           "启发 1：“物理引擎保动力学合法 + 3D 引导神经世界模型保视觉写实 + 编码智能体做数据倍增（OMP）”构成了极具潜力的合成数据闭环飞轮。",
           "启发 2：r=0.980 的评估相关性意味着这类世界模型不仅能用于数据扩增，更可作为安全低成本的真机策略离线考场（Evaluation Harness）。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.40964/fig_1.jpg",
+              "caption": "Real-robot success counts out of ten trials for each task. The bottle-on-tray task and the five-task study show the payoff of training on OMP-generated data.",
+              "alt": "MoRA-World: A World Robots Can Practice In (method figure 1)"
+            },
+            {
+              "src": "assets/figures/2612.40964/fig_3.jpg",
+              "caption": "The OMP pipeline, read left to right: a three-camera scene is aligned and verified, one demonstration is expanded into sampled layouts, MoRA-World renders RGB views from simulated structure plus reference appearance, and a policy trains on rendered views pa...",
+              "alt": "MoRA-World: A World Robots Can Practice In (method figure 3)"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.40964/fig_2.jpg",
+              "caption": "Panel (a) plots real-world success rate against simulated success rate for each condition, with a fitted line, a 95% confidence band, and a dashed equality line. Panels (b) and (c) illustrate tabletop bottle placement, including an off-center release that t...",
+              "alt": "MoRA-World: A World Robots Can Practice In (experiments figure 2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -150,8 +249,15 @@
       "short_title": "A²-JEPA：以动作激励与逆动力学让 JEPA 真正学会动作因果后果",
       "published": "2026-12-17",
       "authors": "Jin Li, Yijun Shen, Mingxi Huang, Boyao Yang, Jingheng Ma, Zhiwei Yu, Sen Cui, Changshui Zhang",
-      "institutions": ["清华大学 (自动化系 / BNRist)", "北京智源研究院 (BAAI)", "Tensorwell"],
-      "tags": ["VLA/WAM/JEPA", "机械臂操作"],
+      "institutions": [
+        "清华大学 (自动化系 / BNRist)",
+        "北京智源研究院 (BAAI)",
+        "Tensorwell"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
       "endorsement": "清华张长水团队 + BAAI 联合开源代码与权重，Meta-World OOD 目标规划 23.9%→71.9%",
       "experiment_badge": "Meta-World 7 任务 OOD 规划 23.9%→71.9% (同架构零改动规划器)",
       "tldr": "揭示纯专家演示训练的 JEPA 世界模型陷入“轨迹延续（Continuation）”而非“动作后果（Consequences）”的本质原因：专家在同状态下动作近乎确定，模型无法感知反事实动作的影响。提出包含动作激励（受控噪声探索）与逆动力学辅助损失的 A²-JEPA，在完全不改模型架构与规划器的前提下，将 Meta-World 分布外目标规划成功率从 23.9% 暴拉至 71.9%。",
@@ -175,7 +281,23 @@
         "limitations_and_takeaways": [
           "启发 1：在 JEPA 世界模型里，“数据多样性中的反事实动作覆盖”与“逆动力学约束”比单纯扩参数更能解决“无视动作的虚假预测”顽疾。",
           "局限性：当前定量验证主要集中在 Meta-World 仿真桌面操作上，向高维真机视觉及灵巧手非刚体场景的扩展有待进一步实证。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.28528/fig_1.jpg",
+              "caption": "Action-effect diagnostics across seven tasks for four training variants. Panels show magnitude ratio (reference 1.0), direction cosine, and how often the best of 32 candidate action sequences is ranked closest to the goal (chance 3.1%); error bars are 95% c...",
+              "alt": "A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models (method figure 1)"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.28528/fig_2.jpg",
+              "caption": "Left: shifted-goal success on Push and Drawer for Expert, DART, DART + IDM, Excitation, and Excitation + IDM. DART reuses the excited trajectories with intended-command labels, so the drop from Excitation + IDM isolates the effect of recording executed acti...",
+              "alt": "A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models (experiments figure 2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -185,8 +307,17 @@
       "short_title": "VTA：将视频基座模型的“视觉思考”编译为高效机械臂控制的通用架构",
       "published": "2026-12-17",
       "authors": "Juncheng Mu*, Chengyu Bai*, Longfei Li, Chenxiao Zhang, Youliang Zhang, Shaoting Qiao, Heyuan Yao, Hao Luo, Yucheng Wang, Zhilong Zhang, Guanghao Li, Shanghang Zhang†, Boyi Li†, Huazhe Xu†, Qian Wang†",
-      "institutions": ["ByteDance Seed", "清华大学", "北京大学", "香港中文大学 (CUHK)"],
-      "tags": ["VLA/WAM/JEPA", "机械臂操作", "Agent/Harness"],
+      "institutions": [
+        "ByteDance Seed",
+        "清华大学",
+        "北京大学",
+        "香港中文大学 (CUHK)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作",
+        "Agent/Harness"
+      ],
       "endorsement": "ByteDance Seed + 清华许华哲 + 北大张尚杭 + CUHK 联合推出，真机未见任务 81% 且提速 36×",
       "experiment_badge": "RoboDojo-Open 88.13% | RoboTwin Clean2Random 83.8% | 真机 5 项未见任务 81% (提速 36×, 15m→25s)",
       "tldr": "针对长程泛化任务中纯语言规划缺乏几何细节、而逐帧生成视频规划又极度耗时的矛盾，提出 Visual Thought Action（VTA）模型：由视频基座模型生成致密的时空“视觉思考”规划，通过逆动力学模型（IDM）将其注意力 KV 编译压缩为紧凑只读记忆，再由高频 VLA 动作专家执行闭环控制。在 5 项未见真机任务取得 81% 零微调成功率，较直接调用大模型基线提速约 36×（15 分钟缩至 25 秒）。",
@@ -210,7 +341,21 @@
         "limitations_and_takeaways": [
           "启发 1：“视频模型做时空思考 + IDM 编译成只读 KV 记忆 + VLA 做高频执行”完美平衡了视频物理先验的泛化力与真机亚分钟级执行效率。",
           "启发 2：将视频生成中间过程直接沉淀为 RL 稠密奖励与合成数据管线，展示了 Visual Thought 作为通用具身中间表示的延展潜力。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.19032/fig_1.jpg",
+              "caption": "Initial ego view of a blue basket in RoboDojo",
+              "alt": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation (method figure 1)"
+            },
+            {
+              "src": "assets/figures/2612.19032/fig_2.jpg",
+              "caption": "The ego-only video expert passes Video KV to the IDM, which compiles Plan KV once per semantic event. The VLA combines the plan with live ego and wrist observations to produce feedback actions. The figure also shows the two training stages and optional vide...",
+              "alt": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation (method figure 2)"
+            }
+          ]
+        }
       }
     },
     {
@@ -220,8 +365,16 @@
       "short_title": "PACE：用三大具身先验工具破解编码智能体持续微调 VLA 时的灾难性遗忘",
       "published": "2026-12-09",
       "authors": "Zirui Li, Zhiqi Mao, Kuiyu Chen, Zhi Hou, Yangang Ren, Dongming Wu, Qihang Huang, Ziwei Liu, Chen Lv",
-      "institutions": ["南洋理工大学 (NTU)", "ACE Robotics", "香港中文大学 (CUHK)"],
-      "tags": ["Agent/Harness", "具身智能", "机械臂操作"],
+      "institutions": [
+        "南洋理工大学 (NTU)",
+        "ACE Robotics",
+        "香港中文大学 (CUHK)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "具身智能",
+        "机械臂操作"
+      ],
       "endorsement": "NTU Ziwei Liu / Chen Lv + ACE Robotics 联合提出，解决 Loss 下降但真机抓错目标的持续学习陷阱",
       "experiment_badge": "LIBERO-Spatial 新任务 0/50→46/50 | 挽回 53/68 遭遗忘旧任务回合",
       "tldr": "揭示常规 AI 编码智能体自主微调 VLA 持续学习时的隐蔽失败模式——训练 Loss 持续下降，机器人却形成空间肌肉习惯或遗忘旧技能并抓错碗。提出 PACE 框架，将操作阶段结构、反事实探针与成对验证三大具身先验封装为智能体可执行工具，引导准确诊断与针对性回放，在 π0.5 持续学习中将新任务成功率从 0/50 拉升至 46/50，并挽回 53/68 个原本被遗忘的旧任务回合。",
@@ -243,7 +396,28 @@
         "limitations_and_takeaways": [
           "启发 1：在具身 Agent/Harness 设计中，给编程智能体配备“反事实空间探针”等物理行为验证工具，远比单纯暴露 Loss/梯度日志更可靠。",
           "局限性：反事实探针测试在真机环境下需要额外重置成本，若与 MoRA-World 等高一致性神经仿真结合将大幅放大其实用性。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.14682/fig_1.jpg",
+              "caption": "Three archived single-state illustrations, not aggregate rates. On the new task T4, a telemetry-only patch (calibration loss 0.09146 to 0.09137) lifts the wrong bowl at step 65 and fails at step 220, while the PACE policy lifts the instructed bowl at step 6...",
+              "alt": "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners (method figure 1)"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.14682/fig_2.jpg",
+              "caption": "The overview of PACE. The phase funnel (approach, lift, transport, place), the counterfactual chain (instruction swap, layout swap, same-state fork, module substitution), and paired verification feed a Diagnose, Update, Verify loop in which rejection trigge...",
+              "alt": "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners (experiments figure 2)"
+            },
+            {
+              "src": "assets/figures/2612.14682/fig_3.jpg",
+              "caption": "Table I reports successes per task (each out of 50), the old-task sum (out of 150), and Ret , the number of the start policy's 91 old successes that are kept (separate from the 53/68 subset count). Uniform replay scores 48, 28, 31, 43 on T1–T4 (old sum 107,...",
+              "alt": "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners (experiments figure 3)"
+            }
+          ]
+        }
       }
     },
     {
@@ -253,8 +427,14 @@
       "short_title": "DexWAM：基于 5 万小时第一视角人类视频预训练的通用灵巧手世界动作模型",
       "published": "2026-12-09",
       "authors": "Ruowen Zhao, Rongxu Cui, Jingrui Pang, Zuyan Liu, Jiangfeng Liu, Jiahui Tian, Shuhe Huang, Chengwen Zhang, Chendong Xiang, Kai Ma, Hengkai Tan, Jun Zhu",
-      "institutions": ["清华大学 (Tsinghua University)", "生数科技 (ShengShu)"],
-      "tags": ["灵巧手", "VLA/WAM/JEPA"],
+      "institutions": [
+        "清华大学 (Tsinghua University)",
+        "生数科技 (ShengShu)"
+      ],
+      "tags": [
+        "灵巧手",
+        "VLA/WAM/JEPA"
+      ],
       "endorsement": "清华朱军团队 + 生数科技全面开源代码与项目主页，>5 万小时人类视频赋能 20-DoF Wuji2 灵巧手",
       "experiment_badge": ">50,000h 第一视角预训练 | Wuji2 灵巧手真机 Stack Cups 100% vs π0.5 10% | Sort Objects 61.7% vs 0%",
       "tldr": "面向通用多指灵巧操作高维数据稀缺痛点，利用超 50,000 小时第一视角人类操作视频构建三阶段世界动作模型 DexWAM：将 21 点人手关键点运动学重定向至 20-DoF Wuji2 灵巧手空间并做粗细粒度语言标注，基于 Wan2.2-TI2V-5B 耦合视频与动作 MoT 专家，配合多视角适配与随机腕视丢弃克服人机视角鸿沟。真机在 Stack Cups、Grasp Tubes 与 Sort Objects 等任务上大幅碾压 π0.5 与 OpenWAM-α。",
@@ -279,7 +459,23 @@
         "limitations_and_takeaways": [
           "启发 1：将 5 万小时规模的“人类视频 + 运动学重定向伪动作”纳入 WAM 联合预训练，能让 20-DoF 灵巧手在仅百余条真机演示下爆发出极强泛化力。",
           "局限性：如 Flip Box 等强依赖精细指尖力反馈的高动态翻转任务成功率（约 20%）仍提示纯视觉-运动学重定向在力控接触感知上的天然天花板。"
-        ]
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.09718/fig_1.jpg",
+              "caption": "DexWAM's architecture. Panel (b) shows the 67-dimensional action layout: left end-effector 9, left hand 20, right end-effector 9, right hand 20 and camera 9. Panel (c) shows the asymmetric attention mask, in which action tokens can attend to video tokens as...",
+              "alt": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data (method figure 1)"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.09718/fig_2.jpg",
+              "caption": "Task success rate for four view-handling variants on three tasks and their average. The full model averages 86.7%, versus 73.3% without wrist-view dropout, 65% when wrist views are removed at inference, and 60% for concatenated views.",
+              "alt": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data (experiments figure 2)"
+            }
+          ]
+        }
       }
     }
   ]

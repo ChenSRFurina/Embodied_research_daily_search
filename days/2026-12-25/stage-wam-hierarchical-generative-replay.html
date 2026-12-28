@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>世界动作模型在序贯学习新操作任务时面临严重的灾难性遗忘；传统无数据存储的生成式回放若从头推演整条长程轨迹，像素与动力学误差会随步数滚雪球般累积，导致回放样本失真。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>分层阶段锚点生成（Hierarchical Anchor Synthesis）：利用任务文本描述与阶段划分，直接合成特定中间阶段的“多视角图像 + 本体感受”锚点状态，跳过长程前置误差累积。</li><li>短程局部教师回放：由冻结的旧任务 WAM 教师模型从生成的阶段锚点出发，仅执行局部短窗口动作与状态推演，显著提升合成回放轨迹的物理保真度。</li><li>分歧引导重采样（Disagreement-Guided Resampling）：监测当前学生模型与冻结教师在各任务阶段上的预测分歧，将有限回放预算精准倾斜给遗忘最严重的任务-阶段组合。</li></ul>
+      
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 LIBERO 全四套基准上系统评测持续学习性能：同等训练预算下，LIBERO-Long 旧任务成功率从全轨迹回放基线的 8.9% 飙升至 70.4%（+61.5 pp）。</li><li>在 LIBERO-Object 上旧任务成功率从 71.8% 提升至 93.6%，同时新任务学习能力与常规独立训练持平。</li><li>真机 Franka 机械臂验证：在叠碗等序贯引入新桌面任务的真机持续学习测试中，成功验证了仿真发现向物理硬件的有效迁移与抗遗忘优势。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.29539/fig_1.jpg', 'The proposed pipeline: a frozen teacher turns a task instruction into stage descriptions, text-conditioned anchors, and short action/observation rollouts; the student trains on these plus new demonstrations; and probe anchors measure teacher–student action...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.29539/fig_1.jpg" alt="STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models (experiments figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The proposed pipeline: a frozen teacher turns a task instruction into stage descriptions, text-conditioned anchors, and short action/observation rollouts; the student trains on these plus new demonstrations; and probe anchors measure teacher–student action...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.29539/fig_2.jpg', 'Average success on previously learned tasks (%) over continual steps 0–4 for LIBERO-Spatial, Object, Goal and Long. STAGE-WAM stays above REGEN† after tasks are added in every suite; the gap is largest on Long (70.4% vs 8.9% at the end) and Object ends at 9...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.29539/fig_2.jpg" alt="STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Average success on previously learned tasks (%) over continual steps 0–4 for LIBERO-Spatial, Object, Goal and Long. STAGE-WAM stays above REGEN† after tasks are added in every suite; the gap is largest on Long (70.4% vs 8.9% at the end) and Object ends at 9...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="xr-harness-unified-embodiment-primitives.html">下一篇：XR-Harness：面向物理基座模型的统一具身原语与协议 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

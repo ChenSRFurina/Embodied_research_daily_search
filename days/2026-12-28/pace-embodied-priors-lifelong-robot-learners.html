@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>越来越多研究尝试让自动化编码智能体（Coding Agents）根据训练日志自行迭代改进机器人策略；但在具身持续学习中，常规数值遥测（如训练 Loss）具有极强欺骗性——Loss 顺利下降时，策略往往已发生阶段性动作漂移或过拟合空间位置捷径。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>面向编码智能体的具身先验工具箱（PACE）：不再让智能体盲目盯着 Loss 曲线调参，而是为其提供三类可调用物理诊断工具：</li><li>1）操作阶段结构（Manipulation Phase Structures）：将失败轨迹按“趋近-抓取-搬运-放置”切分并定位发生崩溃的具体阶段；2）反事实探针（Counterfactual Probes）：微调目标位置与视觉线索以检验策略是否死记了错误的空间捷径；3）成对验证（Paired Verification）：在新旧任务对照样本上做因果一致性检验。</li><li>诊断驱动定向回放：智能体基于上述工具输出的行为级根因诊断自动编排回放比例与微调配方，在不破坏已学技能的前提下吸收新任务。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.14682/fig_1.jpg', 'Three archived single-state illustrations, not aggregate rates. On the new task T4, a telemetry-only patch (calibration loss 0.09146 to 0.09137) lifts the wrong bowl at step 65 and fails at step 220, while the PACE policy lifts the instructed bowl at step 6...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.14682/fig_1.jpg" alt="Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Three archived single-state illustrations, not aggregate rates. On the new task T4, a telemetry-only patch (calibration loss 0.09146 to 0.09137) lifts the wrong bowl at step 65 and fails at step 220, while the PACE policy lifts the instructed bowl at step 6...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>LIBERO-Spatial 基于 π0.5 的终身持续学习评测：仅依赖原始训练指标的普通编码智能体在持续微调后新任务成功率跌至 0/50（与随机猜测无异），且严重破坏旧任务能力。</li><li>接入 PACE 先验工具箱后，策略顺利学会新任务并达成 46/50（92%）成功率，同时成功保住/恢复了 53/68 个在朴素持续微调中被彻底遗忘的旧任务测试回合。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.14682/fig_2.jpg', 'The overview of PACE. The phase funnel (approach, lift, transport, place), the counterfactual chain (instruction swap, layout swap, same-state fork, module substitution), and paired verification feed a Diagnose, Update, Verify loop in which rejection trigge...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.14682/fig_2.jpg" alt="Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The overview of PACE. The phase funnel (approach, lift, transport, place), the counterfactual chain (instruction swap, layout swap, same-state fork, module substitution), and paired verification feed a Diagnose, Update, Verify loop in which rejection trigge...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.14682/fig_3.jpg', 'Table I reports successes per task (each out of 50), the old-task sum (out of 150), and Ret , the number of the start policy&#x27;s 91 old successes that are kept (separate from the 53/68 subset count). Uniform replay scores 48, 28, 31, 43 on T1–T4 (old sum 107,...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.14682/fig_3.jpg" alt="Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Table I reports successes per task (each out of 50), the old-task sum (out of 150), and Ret , the number of the start policy&#x27;s 91 old successes that are kept (separate from the 53/68 subset count). Uniform replay scores 48, 28, 31, 43 on T1–T4 (old sum 107,...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="dexwam-egocentric-human-dexterous-wam.html">下一篇：DexWAM：基于 5 万小时第一视角人类视频预训练的通用灵巧手世界动作模型 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

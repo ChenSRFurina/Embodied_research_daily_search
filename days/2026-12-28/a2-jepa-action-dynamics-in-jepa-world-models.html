@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>基于 JEPA 的潜空间世界模型越来越多地用于目标条件规划，但若仅在专家示范轨迹上训练，给定历史画面时专家动作几乎唯一确定，导致预测器直接“抄写观测惯性”而忽视动作输入，一旦测试目标偏离示范分布便全盘失灵。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>动作激励数据采集（Action Excitation）：在采集数据时向专家动作施加受控扰动（如高斯噪声），在保持任务上下文连续的同时系统性地暴露非最优及反事实动作带来的环境转移变化。</li><li>逆动力学动作推断监督（Action Inference）：在训练目标中加入辅助逆动力学损失，要求模型从相邻两帧的潜空间表征中还原出所执行的动作，强制潜表征对动作变化保持高敏感度。</li><li>即插即用兼容现有规划器：无需更动主干编码器结构或 MPC/CEM 潜空间规划器即可直接赋能下游控制。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.28528/fig_1.jpg', 'Action-effect diagnostics across seven tasks for four training variants. Panels show magnitude ratio (reference 1.0), direction cosine, and how often the best of 32 candidate action sequences is ranked closest to the goal (chance 3.1%); error bars are 95% c...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.28528/fig_1.jpg" alt="A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Action-effect diagnostics across seven tasks for four training variants. Panels show magnitude ratio (reference 1.0), direction cosine, and how often the best of 32 candidate action sequences is ranked closest to the goal (chance 3.1%); error bars are 95% c...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>Meta-World 7 项经典操作任务评测（抽屉开关、推窗、门锁、推动、抓取放置、滑盘、箱内拾取）：在超出原始专家轨迹分布的 OOD 目标规划设置下，采用完全相同的模型架构与规划器，平均成功率从 23.9% 跃升至 71.9%（+48.0 pp）。</li><li>跨模型泛化验证：将动作激励数据策略迁移至其他主流世界模型与规划器基线中，同样取得稳定且显著的 OOD 规划收益。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.28528/fig_2.jpg', 'Left: shifted-goal success on Push and Drawer for Expert, DART, DART + IDM, Excitation, and Excitation + IDM. DART reuses the excited trajectories with intended-command labels, so the drop from Excitation + IDM isolates the effect of recording executed acti...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.28528/fig_2.jpg" alt="A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Left: shifted-goal success on Push and Drawer for Expert, DART, DART + IDM, Excitation, and Excitation + IDM. DART reuses the excited trajectories with intended-command labels, so the drop from Excitation + IDM isolates the effect of recording executed acti...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="visual-thought-action-model-vta.html">下一篇：VTA：将视频基座模型的“视觉思考”编译为高效机械臂控制的通用架构 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

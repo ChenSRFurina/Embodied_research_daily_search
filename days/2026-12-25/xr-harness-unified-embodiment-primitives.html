@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>当前具身 VLM 与 VLA 模型和具体机器人硬件强耦合，不同实验室的传感器命名、控制频率、安全围栏与人工接管逻辑各不相同，导致同一个 Agent 逻辑无法在双臂平台、人形机器人与仿真器间复用。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>Robot Agent Protocol（RAP v3）：不再硬编码本体假设，而是将机器人关节、相机、技能原语与安全边界抽象为运行时可自发现的物理契约上下文。</li><li>异步多速率执行运行时：在同一物理时间轴上解耦调度高频连续运动控制、低频 VLM 规划推理、基于证据的动作结果验证（Grounded Verification）与原子级安全围栏。</li><li>可逆人类接管（Reversible Human Takeover）：当物理执行陷入歧义或异常时，人类操作员可通过遥操或 Web 界面随时介入排障并无缝交还控制权，保持会话上下文不断裂。</li></ul>
+      
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 RoboDojo 端到端闭环基准上评估多维物理任务表现：搭配 GPT-6-Astra 取得四维平均分 75.5（成功率 69.3%），搭配 DeepSeek-V4.1-Flash-1214 取得 45.9（成功率 37.7%）。</li><li>跨本体与仿真器零改动复用：验证了同一套上层 Harness 代码可通过 RAP 适配器无缝部署至 RoboTwin 仿真、真实桌面双臂机器人以及 Unitree G1 人形平台，显著降低冷启动发现开销与 token 消耗。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.26417/fig_1.jpg', 'The authors&#x27; example rollout. A covered note is revealed when the toast is lifted, the earlier cup-and-block plan is replaced by an apple-to-basket plan (the revision is marked at 62 seconds on the timeline), and a fresh view confirms the apple is in the ba...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.26417/fig_1.jpg" alt="XR-Harness: Unified Embodiment Primitives for Physical Foundation Models (experiments figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The authors&#x27; example rollout. A covered note is revealed when the toast is lifted, the earlier cup-and-block plan is replaced by an apple-to-basket plan (the revision is marked at 62 seconds on the timeline), and a fresh view confirms the apple is in the ba...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.26417/fig_2.jpg', 'The authors&#x27; design rationale. On the left, three 30 Hz camera streams feeding one growing context (schematic O(T²)) are contrasted with event-driven compression (schematic O(T)). On the right, a 367.6-second rollout with five steps and nine plan patches sh...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.26417/fig_2.jpg" alt="XR-Harness: Unified Embodiment Primitives for Physical Foundation Models (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The authors&#x27; design rationale. On the left, three 30 Hz camera streams feeding one growing context (schematic O(T²)) are contrasted with event-driven compression (schematic O(T)). On the right, a 367.6-second rollout with five steps and nine plan patches sh...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="sage-dexman-physical-dexterous-wam.html">下一篇：Sage-DexMan：锚定物理表征的灵巧手世界动作模型 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

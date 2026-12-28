@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>多指灵巧手高自由度且接触密集，传统平行夹爪 VLA 架构难以兼顾高层语义推理、高频物理反应以及异构触觉/视觉多模态数据利用。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>双层 Agentic 协同架构：上层通用 VLM 负责多粒度语义理解与任务规划，通过多模态提示与 Critic 评估模型驱动下层反应式 DexWLA 基座，实现实时人机交互与闭环恢复。</li><li>32,000+ 小时异构 Omni-World 预训练：整合人类第一视角视频、跨本体轨迹与遥操触觉记录，利用视觉、语言及接触动力学特权信息进行世界建模。</li><li>灵巧手显著缩放律：实验表明在同等下游监督规模下，多指灵巧手从大规模预训练中获得的成功率增益是平行夹爪的 2.4 倍。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.35449/fig_1.jpg', 'Panel (a) breaks success down by how far the tile was pushed (¼, ½, ¾ cell): Agentic DexWLA completed 37/42, 40/42 and 39/42 puzzles, while CaP completed 18/42, 21/42 and 31/42. Panel (b) pairs the 126 trials: 68 solved by both, 48 by DexWLA only, 2 by CaP...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.35449/fig_1.jpg" alt="DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a) breaks success down by how far the tile was pushed (¼, ½, ¾ cell): Agentic DexWLA completed 37/42, 40/42 and 39/42 puzzles, while CaP completed 18/42, 21/42 and 31/42. Panel (b) pairs the 126 trials: 68 solved by both, 48 by DexWLA only, 2 by CaP...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.35449/fig_3.jpg', 'The proposed control loop. In (a), a user&#x27;s interruption (&quot;Wait, put it on the cola can&quot;) is handled by a fast model, with harder requests routed to larger models. In (b), vision, touch and joint state feed one shared DexWLA policy; prompts mark the object...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.35449/fig_3.jpg" alt="DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation (method figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The proposed control loop. In (a), a user&#x27;s interruption (&quot;Wait, put it on the cola can&quot;) is handled by a fast model, with harder requests routed to larger models. In (b), vision, touch and joint state feed one shared DexWLA policy; prompts mark the object...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>仿真全面 SOTA：在配备 22-DoF Sharpa W01 灵巧手的 MoMaInf Kitchen10，以及 Bench2Dex、DexJoCo、RoboCasa-GR1 等多构型灵巧手基准上均刷新 SOTA。</li><li>真机物理部署（Sharpa North 平台）：稳定运行于 25Hz 控制频率，在 10 项未微调任务上取得 65% 零样本成功率；在 6 项高难度接触密集型任务上微调后最高超越强基线 35%。</li><li>高动态交互与抗扰：面对用户中途语音/动作打断的平均响应延迟仅 146.6ms；在带人为扰动的拼图测试中成功率达 92.1%（Code as Policy 基线仅 55.6%）。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.35449/fig_2.jpg', 'Validation action error keeps falling with more pretraining data (the 32k-hour run reaches 0.0589 at 200k steps with no visible upturn, while smaller runs bottom out and rise). Success on RoboCasa-GR1 Tabletop climbs from 58.2% to 70.2%, and on RoboCasa-DC...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.35449/fig_2.jpg" alt="DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Validation action error keeps falling with more pretraining data (the 32k-hour run reaches 0.0589 at 200k steps with no visible upturn, while smaller runs bottom out and rise). Success on RoboCasa-GR1 Tabletop climbs from 58.2% to 70.2%, and on RoboCasa-DC...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="crossmemvla-anchor-event-memory-coupling.html">下一篇：CrossMemVLA：面向长程操作 VLA 的锚点-事件双向记忆耦合 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>现有具身操作基准（如 LIBERO、CALVIN）在模型推理期间会冻结物理仿真时间，导致评测结果掩盖了 VLM/Agent 推理延迟对真实物理交互的致命影响。在传送带抓取、滚动物体拦截、热/化学过程干预等动态场景中，“晚一步就等于失败（late is the same as wrong）”。RUABench 旨在填补实时动态约束评测的空白。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>墙钟-仿真时间强耦合架构：仿真环境持续按真实物理时钟推进，Agent 的每次推理耗时直接消耗环境时间窗口。</li><li>四档渐进式时序压力模式：提供 Offline Execution（离线）、Online-Slow（1/8× 速）、Online-Medium（1/4× 速）以及 Online-Real-Time（1× 实时），定量拆解推理能力与延迟敏感度。</li><li>多构型全覆盖：涵盖 4 类机器人本体共 73 个动态任务配置（57 条独立工作流），包括 42 个单臂夹爪、8 个单臂灵巧手、18 个双臂夹爪与 5 个双臂灵巧手任务，横跨家居、物流与实验室场景。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.25287/fig_1.jpg', 'Schematic comparison of three protocols. In serial execution and serial execution with latency replay, the environment pauses during inference (the replay version advances the delay afterward); in RUABench&#x27;s concurrent execution, physics keeps running while...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.25287/fig_1.jpg" alt="RUABench: Benchmarking Robot-Use Agents under Real-Time Dynamic Manipulation Constraints (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Schematic comparison of three protocols. In serial execution and serial execution with latency replay, the environment pauses during inference (the replay version advances the delay afterward); in RUABench&#x27;s concurrent execution, physics keeps running while...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>对主流 VLM-based Robot-Use Agent 与端到端策略的系统评测表明：从 Offline 切换到 Online-Real-Time 后，几乎所有依赖多步慢思考的 Agent 成功率均出现剧烈下滑。</li><li>揭示了关键的 Reasoning vs. Responsiveness 权衡：在宽松时间模式下深度推理架构优势显著，但在 1× 实时约束下，同步阻塞式调用使其反而落后于更轻量的异步/反应式策略。</li><li>通过 5 个核心操作维度（抓取、追踪、时机干预、双臂协同、灵巧手精细操作）提供细粒度诊断指标，清晰定位系统瓶颈究竟来自视觉感知、规划推理还是控制频率。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.25287/fig_2.jpg', 'Left: four-mode mean subtask scores for seven agents across the five capabilities. Right: paired low and xhigh reasoning-effort results for GPT-6.2 Astra in each timing mode; the subtask-score gap shrinks as pacing tightens (23.45/38.82, 16.23/29.32, 15.56/...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.25287/fig_2.jpg" alt="RUABench: Benchmarking Robot-Use Agents under Real-Time Dynamic Manipulation Constraints (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Left: four-mode mean subtask scores for seven agents across the five capabilities. Right: paired low and xhigh reasoning-effort results for GPT-6.2 Astra in each timing mode; the subtask-score gap shrinks as pacing tightens (23.45/38.82, 16.23/29.32, 15.56/...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="sigma-0-humanoid-dexterous-whole-body-manipulation.html">下一篇：Σ-0：从任意异构演示学习人形灵巧全身操作 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

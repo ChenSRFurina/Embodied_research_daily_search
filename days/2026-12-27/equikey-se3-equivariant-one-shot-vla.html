@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>通用 VLA 模型具备丰富的语义与运动先验，但在面对仅提供一条演示的新任务（One-Shot Adaptation）时，尽管能识别目标物体，却往往无法准确推理执行所需的 3D 空间构型与位姿变换，导致空间/视角变化后泛化急剧退化。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>EQUIKEY 物体中心 SE(3) 等变关键位姿预测器：基于物体中心 3D 表征学习 SE(3) 等变几何特征，仅从单条任务示范中即可预测稀疏且与任务语义对齐的 3D 关键位姿序列。</li><li>EQUIKEY-VLA 分层条件化策略：以预测得到的几何关键位姿作为中间条件信号，引导预训练 VLA 策略输出高频连续机械臂控制动作，兼顾几何精确性与语义泛化。</li><li>跨空间/视角不变性：利用 SE(3) 群等变结构天然保证物体位姿旋转平移及相机视角变化下的稳定预测，大幅压缩单样本微调所需数据规模。</li></ul>
+      
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>RoboTwin 2.0 基准（10 项单样本 OOD 操作任务）：Easy 设定平均成功率达 77.1%（超越最强 VLA 基线 +42.5%，超越最强单样本适配基线 +26.5%）；Hard 设定达 76.9%（分别超越 +44.6% 与 +33.6%）。</li><li>UR5 真机硬件平台评估（搭配平行夹爪与双 Intel RealSense L515 深度相机）：在 Hanging Cup、Open Box、PnP Banana 分布内任务之外，重点评测 PnP Doll、PnP Drawer、Pour Water 三项严格单样本未见任务（Task-OOD）。</li><li>真机单样本 Task-OOD 测试取得 73.3% 平均成功率，以压倒性优势大幅领先最强对比基线的 18.3%。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40587/fig_1.jpg', 'Overview of EquiKey: a one-shot demonstration yields marked keyposes, which enter a frozen VLA as geometric guidance. The bar charts show RoboTwin 2.0 OOD success rates (Easy: X-VLA 30.3, π₀ 27.1, π₀.₅ 34.6, Ours 77.1; Hard: 29.2, 24.4, 32.3, 76.9), average...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40587/fig_1.jpg" alt="EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation (experiments figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Overview of EquiKey: a one-shot demonstration yields marked keyposes, which enter a frozen VLA as geometric guidance. The bar charts show RoboTwin 2.0 OOD success rates (Easy: X-VLA 30.3, π₀ 27.1, π₀.₅ 34.6, Ours 77.1; Hard: 29.2, 24.4, 32.3, 76.9), average...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40587/fig_2.jpg', 'Ablation success rates (%) on OOD Easy/Hard: Ours 77.1/76.9, Non-equivariant 42.1/40.8, Reach Scheduler 61.3/59.0, Interp. Planning 55.6/53.5, w/o Keypose 34.6/32.3. The Oracle row (85.7/84.1) uses expert-demonstration keyposes as a reference, not a strict...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40587/fig_2.jpg" alt="EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Ablation success rates (%) on OOD Easy/Hard: Ours 77.1/76.9, Non-equivariant 42.1/40.8, Reach Scheduler 61.3/59.0, Interp. Planning 55.6/53.5, w/o Keypose 34.6/32.3. The Oracle row (85.7/84.1) uses expert-demonstration keyposes as a reference, not a strict...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40587/fig_3.jpg', 'Real-world success rates by setting. Task-ID + Area-OOD: best baseline 13.3%, EquiKey 66.7%. Task-OOD: best baseline 18.3%, EquiKey 73.3%. Task-ID + Area-ID is 93.3% for π₀.₅ and LoRA and 90.0% for EquiKey. Area settings use 10 rollouts per Task-ID task; Ta...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40587/fig_3.jpg" alt="EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Real-world success rates by setting. Task-ID + Area-OOD: best baseline 13.3%, EquiKey 66.7%. Task-OOD: best baseline 18.3%, EquiKey 73.3%. Task-ID + Area-ID is 93.3% for π₀.₅ and LoRA and 90.0% for EquiKey. Area settings use 10 rollouts per Task-ID task; Ta...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="the-harness-one-agent-harness-for-anything.html">下一篇：The Harness：面向任意具身与数字行动体的统一 Agent Harness 平台 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

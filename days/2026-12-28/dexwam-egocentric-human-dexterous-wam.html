@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>灵巧手自由度极高，真机遥操采集成本远高于平行夹爪；尽管互联网与公开库拥有海量第一视角人类操作视频，但人体动作噪声、视角差异及人-机手部拓扑鸿沟严重制约了迁移效果。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>超大规模人手数据清洗与重定向管线：从 &gt;50,000 小时第一视角视频中过滤手部遮挡与运动断层片段，将 21 个三维人手关键点运动学重定向映射至 20-DoF Wuji2 机械手关节空间，并生成粗细分层语言指令标注。</li><li>三阶段 MoT 协同预训练与微调：基于 Wan2.2-TI2V-5B 搭建视频-动作双专家混合架构（MoT），依次执行（1）纯人类视频预训练、（2）人类“视频-重定向动作”联合预训练、（3）真机少量示教后训练。</li><li>人机视角鸿沟消除机制：在后训练引入多视角适配、随机腕部视角丢弃（Random Wrist-View Dropout）与训练期实时控制（RTC）对齐模块，显著缓解人类头戴视角与机器人第三人称/腕视角的观测错配。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.09718/fig_1.jpg', 'DexWAM&#x27;s architecture. Panel (b) shows the 67-dimensional action layout: left end-effector 9, left hand 20, right end-effector 9, right hand 20 and camera 9. Panel (c) shows the asymmetric attention mask, in which action tokens can attend to video tokens as...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.09718/fig_1.jpg" alt="DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>DexWAM&#x27;s architecture. Panel (b) shows the 67-dimensional action layout: left end-effector 9, left hand 20, right end-effector 9, right hand 20 and camera 9. Panel (c) shows the asymmetric attention mask, in which action tokens can attend to video tokens as...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>真机物理评测（Tianji Gento 机械臂 + 20-DoF Wuji2 灵巧手，每任务仅 150 条微调演示 × 20 次测试）：</li><li>堆叠杯子（Stack Cups）：DexWAM 达到 100% 成功率，大幅超越 π0.5（10%）、OpenWAM-α（15%）及无人类预训练版（50%）。</li><li>精细试管抓取（Grasp Tubes）与物体分拣（Sort Objects）：分别取得 55%（vs π0.5 20% / OpenWAM-α 40%）与 61.7%（vs π0.5 0% / OpenWAM-α 40%）的优异成绩；数据缩放对比证实 50% 至 100% 人类视频预训练带来持续性能增益。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.09718/fig_2.jpg', 'Task success rate for four view-handling variants on three tasks and their average. The full model averages 86.7%, versus 73.3% without wrist-view dropout, 65% when wrist views are removed at inference, and 60% for concatenated views.')" title="点击放大查看">
+            <img src="../../assets/figures/2612.09718/fig_2.jpg" alt="DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Task success rate for four view-handling variants on three tasks and their average. The full model averages 86.7%, versus 73.3% without wrist-view dropout, 65% when wrist views are removed at inference, and 60% for concatenated views.</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <span></span>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

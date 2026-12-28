@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>主流 VLA 模型直接从当前视觉观测映射到底层动作，缺乏对“动作如何引发物理状态变化（Δ State）”的显式建模。一旦执行过程中出现微小偏移，模型极易落入“记忆陷阱（memorization trap）”而无法恢复。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>显式物理状态转移监督：在预训练阶段将当前状态与未来状态之间的物理变化（Δ）作为核心辅助学习目标。</li><li>多模态 Δ 信号融合：引入结构化转移槽（Structured Transition Slots），联合监督稠密光流（捕捉像素/物体级连续运动）与未来状态文本差分（捕捉语义级交互结果）。</li><li>大规模预训练与零开销推理：在 484 小时、2400 万帧的大规模机器人语料上完成预训练；部署推理时直接生成动作，不增加任何额外解码步骤或延迟。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2610.21306/fig_1.jpg', 'Multi-view images and the instruction enter the Qwen3-VL backbone together with the Physical State Difference Queries. Slot heads, optical-flow heads and autoregressive difference text supervise the shared representation, and the action expert, which also r...')" title="点击放大查看">
+            <img src="../../assets/figures/2610.21306/fig_1.jpg" alt="VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Multi-view images and the instruction enter the Qwen3-VL backbone together with the Physical State Difference Queries. Slot heads, optical-flow heads and autoregressive difference text supervise the shared representation, and the action expert, which also r...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 LIBERO 与 RoboTwin 基准上达到 SOTA 或极具竞争力的表现。</li><li>在真机机械臂操作实验中稳定超越 π0.5 等强基线，尤其在发生微小位置扰动时的恢复能力显著提升。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2610.21306/fig_2.jpg', 'Panel (b) compares π₀, π₀.₅, ZR-0 and VLA-Δ on each real-robot task. VLA-Δ leads on obstacle avoidance (42.5%), fine-grained manipulation (72.5%) and spatial reasoning (87.5%). On long-horizon execution it scores 67.5%, below ZR-0&#x27;s 70%, and on generalizati...')" title="点击放大查看">
+            <img src="../../assets/figures/2610.21306/fig_2.jpg" alt="VLA-Δ: Learning Physical State Transition for Vision-Language-Action Models (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (b) compares π₀, π₀.₅, ZR-0 and VLA-Δ on each real-robot task. VLA-Δ leads on obstacle avoidance (42.5%), fine-grained manipulation (72.5%) and spatial reasoning (87.5%). On long-horizon execution it scores 67.5%, below ZR-0&#x27;s 70%, and on generalizati...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="self-adaptive-vla-robust-deployment.html">下一篇：Self-Adaptive VLA：面向硬件偏移的测试时自适应 VLA →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>传统 JEPA 世界模型虽能预测未来视觉抽象表征，但在接入自然语言指令控制时，往往丢弃“物体是否被稳定抓持/支撑”等细粒度物理状态，且联合训练极易引发视觉特征子空间坍塌。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>跨视角物体与目标查询（Cross-View Object and Goal Queries）：由自然语言指令引导跨第三人称全局视角与腕部第一视角的交叉查询，精准锚定待操作物体与放置目标区域。</li><li>子空间正则化（Subspace SIGReg）：对视觉表征子空间施加显式正则约束，在双潜空间联合训练下有效防止表征坍塌。</li><li>内容-结构分解（Content-Structure Factorization）：将表面纹理外观（内容）与空间位置/动力学关系（结构）解耦，使策略对物体材质与外观变化具备更强鲁棒性。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.36972/fig_1.jpg', 'Two independent sequences from a fixed overhead camera, with times relative to each trial&#x27;s first inference request. In (a), the right gripper carries the orange block toward a black frame that has been moved; a cyan dashed marker shows a corner&#x27;s original...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.36972/fig_1.jpg" alt="JEPA Dots 2: Toward General Physical Intelligence: Grounding Robot Actions with Cross-View Object and Goal Queries (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Two independent sequences from a fixed overhead camera, with times relative to each trial&#x27;s first inference request. In (a), the right gripper carries the orange block toward a black frame that has been moved; a cyan dashed marker shows a corner&#x27;s original...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.36972/fig_3.jpg', 'Information flow in Dots 2. A blue physical-history path produces four history tokens H; an orange task path uses cross-view object and goal queries plus an instruction summary to produce three task tokens G. The future predictor sees H and demonstrated act...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.36972/fig_3.jpg" alt="JEPA Dots 2: Toward General Physical Intelligence: Grounding Robot Actions with Cross-View Object and Goal Queries (method figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Information flow in Dots 2. A blue physical-history path produces four history tokens H; an orange task path uses cross-view object and goal queries plus an instruction summary to produce three task tokens G. The future predictor sees H and demonstrated act...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 40 个 LIBERO 任务（每任务 50 初始状态 × 2 随机种子，共 4,000 次闭环测试）中，JEPA Dots 2 成功率达 92.25%（3,690/4,000），显著超越初代 JEPA Dots 的 84.875%（3,395/4,000）。</li><li>长程任务收益尤为突出：LIBERO-10 成功率从 64.8% 跃升至 86.3%（+21.5 pp）。</li><li>在 Z Robotics 自研 TR2 双臂真机平台上实现测试时闭环自适应：当操作员中途移动目标框时可实时重定向方块，并在细长物体（如笔）滑落后自主检测并执行重抓。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.36972/fig_2.jpg', 'The same initial scene read under a plate instruction and a stove instruction, with external and wrist views at the first decision; object attention is red and goal attention blue. Each overlay is scaled to its own peak, so intensities are not comparable ac...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.36972/fig_2.jpg" alt="JEPA Dots 2: Toward General Physical Intelligence: Grounding Robot Actions with Cross-View Object and Goal Queries (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The same initial scene read under a plate instruction and a stove instruction, with external and wrist views at the first decision; object attention is red and goal attention blue. Each overlay is scaled to its own peak, so intensities are not comparable ac...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="dexwla-agentic-dexterous-manipulation.html">下一篇：DexWLA：面向 Agentic 灵巧操作的具身基座大模型 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

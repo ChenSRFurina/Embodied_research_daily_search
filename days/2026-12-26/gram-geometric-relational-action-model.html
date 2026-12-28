@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,31 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>当前许多先进 VLA 模型通过先预测未来视觉目标图像再经逆动力学解码动作，然而策略往往学会了从视觉目标背景/像素分布中走捷径；即使直接拼接 3D 几何特征，视觉捷径依然占主导地位，导致物体一旦发生横向、深度或高度偏移便迅速失效。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>任务相关实体几何解耦：在 3D 几何特征表征之上，显式分离执行交互的机械手/末端执行器与目标操作物体的局部几何表征。</li><li>显式几何关系建模（Relational Modeling）：在交互实体之间构建空间相对关系表征，从结构上阻断模型对无关背景像素的过拟合捷径。</li><li>关系驱动动作提议引导：将几何关系解码为显式动作提议（Action Proposals），用于直接引导动作生成专家，使策略自适应协同利用视觉世界建模与几何关系推理。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40603/fig_1.jpg', 'GRAM&#x27;s data flow: stereo input becomes a pointmap; target and actor tokens retrieve geometry by cross-attention; pairwise enumeration yields relation tokens; proposal tokens query those relations and, with the other token representations, condition the flow...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40603/fig_1.jpg" alt="GRAM: Geometric Relational Action Model for Robotic Manipulation (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>GRAM&#x27;s data flow: stereo input becomes a pointmap; target and actor tokens retrieve geometry by cross-attention; pairwise enumeration yields relation tokens; proposal tokens query those relations and, with the other token representations, condition the flow...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>提出 RoboCasa-Geom 空间泛化基准：基于 RoboCasa GR1 Tabletop 构建，沿横向位置、深度与高度三个轴向严格受控变量，系统评测空间插值、外推、组合泛化与关系泛化能力。</li><li>在 RoboCasa GR1 Tabletop 标准集、域外（OOD）变体以及 RoboCasa-Geom 基准上均取得领先表现，在空间外推与物体布局重组测试中显著优于纯视觉目标条件化 VLA 基线。</li><li>真机物理部署：在小鹏 IRON 人形机器人真机上完成多组空间位置变化与实体关系推理操作实验，验证了几何关系动作建模向真实人形硬件的有效性。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40603/fig_2.jpg', 'Panel (a) plots success rate by height offset (−12 to +8 cm) for DIAL, DIAL with geometry, and GRAM; GRAM&#x27;s trace is generally farther from the centre, with some close or crossing points. Panels (b) and (c) show action change and success after replacing the...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40603/fig_2.jpg" alt="GRAM: Geometric Relational Action Model for Robotic Manipulation (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Panel (a) plots success rate by height offset (−12 to +8 cm) for DIAL, DIAL with geometry, and GRAM; GRAM&#x27;s trace is generally farther from the centre, with some close or crossing points. Panels (b) and (c) show action change and success after replacing the...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +558,21 @@ a:hover { text-decoration: underline; }
       <a href="ego2dex-shared-human-robot-hand-latents.html">下一篇：Ego2Dex：基于人-机共享手部潜空间的第一视角灵巧操作学习 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

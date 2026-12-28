@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>现有跨本体（Cross-Embodiment）机器人基础模型仅覆盖有限的十余种真实机器人，且多依赖视觉隐式推断或共享低维控制空间；一旦部署到运动学、连杆质量、关节极限或驱动器配置全新的未见真机，零样本迁移往往彻底失效。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>两阶段物理一致性本体生成管线：基于 50 款主流真实机械臂参数拟合核密度估计（KDE）与高斯 Copula 统计分布，按“几何构型 → 质量/惯量 → 驱动力矩 → 伺服控制增益”确定性物理管线衍生出约 86,000 个物理自洽的仿真机械臂本体。</li><li>显式本体 Token 条件化（Explicit Embodiment Token）：扩展 π0.5 VLA 骨干，为每个控制维度显式编码关节位置、轴向、限位、负载质量惯量、摩擦、力矩上限与伺服增益，并与整机总质量、尺寸、控制频率及夹爪行程拼接为本体 Token 注入图文前缀。</li><li>百万级仿真-真机混合流匹配训练：将 86,000 本体上生成的 140 万条仿真演示与 DROID 等真实数据混合，以 Flow Matching 目标联合训练。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.31577/fig_1.jpg', '(a) A conceptual picture of real robots versus sampled robots, and the pipeline of sampling discrete designs, sampling continuous designs, and deriving the full robot. (b) Simulated demonstrations and real-robot images, paired with instructions and an embod...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.31577/fig_1.jpg" alt="Scaling Embodiments for Robot Manipulation (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>(a) A conceptual picture of real robots versus sampled robots, and the pipeline of sampling discrete designs, sampling continuous designs, and deriving the full robot. (b) Simulated demonstrations and real-robot images, paired with instructions and an embod...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>未见真机零样本迁移评测（平均零样本成功率约 71%）：在 TidyBot++ (Kinova Gen3) 抓取放置任务达到 68%（对比 RAX 20%、LAP 12%、OmniAct 0%、π0.5 0%）。</li><li>在 TidyBot++ (UFactory xArm7) 整臂推拉抽屉任务达到 74%（对比 RAX、LAP、OmniAct、π0.5 全部为 0%）。</li><li>在静态 YAM 机械臂抓取放置任务达到 72%（对比 RAX 64%、LAP 16%、OmniAct 10%、π0.5 0%）。</li><li>揭示单调本体缩放律（Embodiment Scaling Law）：随着训练涵盖本体数量持续增加，未见机器人上的任务成功率呈现无饱和迹象的单调攀升趋势。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.31577/fig_2.jpg', 'Success rate (%) on three unseen real platforms: pick-place on TidyBot++ Kinova, whole-arm drawer closing on TidyBot++ xArm7, and pick-place on YAM. CORES reaches 68%, 74%, and 72%. On Kinova pick-place the baselines score RAX 20%, LAP 12%, OmniAct 0%, π₀.₅...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.31577/fig_2.jpg" alt="Scaling Embodiments for Robot Manipulation (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Success rate (%) on three unseen real platforms: pick-place on TidyBot++ Kinova, whole-arm drawer closing on TidyBot++ xArm7, and pick-place on YAM. CORES reaches 68%, 74%, and 72%. On Kinova pick-place the baselines score RAX 20%, LAP 12%, OmniAct 0%, π₀.₅...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.31577/fig_3.jpg', 'Success rate (%) with and without the embodiment token. (a) Drawer opening: seen 81% vs 79%, unseen 61% vs 46%. (b) Pick-and-place with randomized control rates only: seen 78% vs 44%, unseen 77% vs 38%.')" title="点击放大查看">
+            <img src="../../assets/figures/2612.31577/fig_3.jpg" alt="Scaling Embodiments for Robot Manipulation (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Success rate (%) with and without the embodiment token. (a) Drawer opening: seen 81% vs 79%, unseen 61% vs 46%. (b) Pick-and-place with randomized control rates only: seen 78% vs 44%, unseen 77% vs 38%.</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="effectvla-grounding-action-effect-prediction.html">下一篇：EffectVLA：通过潜空间效应预测锚定动作表征的高效 VLA →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

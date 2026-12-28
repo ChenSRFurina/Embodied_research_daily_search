@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>大规模第一视角人类手-物交互视频虽已广泛用于灵巧手策略预训练，但普通 RGB 视频仅能提供运动学外观，无法直接监督接触建立瞬间与指腹触觉变化，导致下游多指灵巧手在接触密集操作中缺乏触觉先验。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>Ego Hand Interface（EHI）统一表征：在共享三维手部网格上统一编码手部姿态、表面交互场（Surface Interaction Field, SIF）、离散接触状态以及相对触觉响应图。</li><li>FeelFormer 联合预测网络：以连续 4 帧因果 RGB 图像及相机内参为输入，同步回归双手 3D 几何姿态、SIF 与连续触觉响应分布。</li><li>双向外观配对与区域对比学习：针对佩戴触觉手套采集数据与真实裸手视频间的外观域差，引入双向外观配对与手部局部区域对比学习实现无手套迁移。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.37032/fig_1.jpg', 'The training design. Panel A: four RGB frames and intrinsics pass through a V-JEPA 2.1 ViT-B/16 encoder and a calibration MLP, then shared temporal attention and geometry and surface decoders produce pose, SIF, contact, and response. Panel B: the two editin...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.37032/fig_1.jpg" alt="Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The training design. Panel A: four RGB frames and intrinsics pass through a V-JEPA 2.1 ViT-B/16 encoder and a calibration MLP, then shared temporal attention and geometry and surface decoders produce pose, SIF, contact, and response. Panel B: the two editin...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>多源规模化评测：在 14 个涵盖同步动捕与触觉手套的公开数据集上系统训练与验证，并构建独立高精度基准 Touch-AoE GT（645 个采集场次、约 24 小时双目第一视角视频，几何与触觉测试对半划分）。</li><li>精度与接触收益：在真实手套视频上将对齐关节误差降低 2.0 mm；在编辑裸手视频上将响应接触 IoU（cIoU）提升 9.0 个百分点，并在连续触觉响应体积 IoU（vIoU）上全面超越专用纯触觉专家模型。</li><li>真实灵巧手跨域迁移：FeelFormer 在未知野外场景与新物体上展现出强泛化性，其自动标注生成的 FeelFormer Annotations 已验证可有效迁移用于物理多指灵巧机器人手的触觉预测与策略预训练。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.37032/fig_2.jpg', 'Two qualitative comparisons. Panel A shows hand pose through real gloves, where the paper reports that WiLoR misses one gloved hand and mislocalizes the other in both examples. Panel B shows tactile response after glove removal, where the paper reports that...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.37032/fig_2.jpg" alt="Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Two qualitative comparisons. Panel A shows hand pose through real gloves, where the paper reports that WiLoR misses one gloved hand and mislocalizes the other in both examples. Panel B shows tactile response after glove removal, where the paper reports that...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.37032/fig_3.jpg', 'Held-out error against hours of annotated human video (0, 0.5, 2, 8, 32; axis positions equally spaced). Position error drops sharply by 0.5 hours on both SharpaDex and Xp-Teleop, then improves more slowly. Tactile error keeps falling to 32 hours on SharpaD...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.37032/fig_3.jpg" alt="Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Held-out error against hours of annotated human video (0, 0.5, 2, 8, 32; axis positions equally spaced). Position error drops sharply by 0.5 hours on both SharpaDex and Xp-Teleop, then improves more slowly. Tactile error keeps falling to 32 hours on SharpaD...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="cores-scaling-embodiments-robot-manipulation.html">下一篇：CORES：通过 8.6 万仿真本体规模化训练实现跨构型真机零样本迁移 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

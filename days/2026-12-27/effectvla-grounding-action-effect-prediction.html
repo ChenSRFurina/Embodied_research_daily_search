@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>常规 VLA 仅靠行为克隆监督动作输出，模型内部对动作将引发何种物理后果缺乏显式理解；而现有 World Action Model 虽引入未来视觉预测，却往往将其绑定在推理链路上或直接重构像素，带来沉重的计算开销与延迟。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>动作专家潜空间效应预测（Action-Effect Prediction）：并非从 VLM 特征直接预测未来帧，而是直接从流匹配动作专家（Action Expert）的内部表征出发，在冻结 DINOv2 视觉潜空间中预测动作引起的局部物理变化。</li><li>零推理开销辅助监督（Zero Inference Overhead）：效应预测头与 DINOv2 目标编码器仅在训练期作为结构化正则约束存在，部署推理阶段彻底移除，不增加任何算力或延迟负担。</li><li>结构化双臂与灵巧手动作精修（PAR）：针对高自由度单/双臂灵巧手操作，设计结构化双臂动作表征与成对动作精修机制，提升高维协同控制稳定性。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.25986/fig_1.jpg', 'The upper path is the ordinary policy: views, optional state, and instruction pass through a vision-language backbone and flow-matching action expert to an action chunk. The dashed, training-only lower path encodes current and future frames with frozen DINO...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.25986/fig_1.jpg" alt="EffectVLA: Grounding Action Representations through Effect Prediction (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The upper path is the ordinary policy: views, optional state, and instruction pass through a vision-language backbone and flow-matching action expert to an action chunk. The dashed, training-only lower path encodes current and future frames with frozen DINO...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>LIBERO 标准基准：取得 97.8% 四套件平均成功率，优于同期竞争基线 VLA-JEPA（97.2%）与 π0.5。</li><li>LIBERO-Plus 7 维精细扰动鲁棒性基准（涵盖物体布局、相机视角、初始状态、语言改写、光照、纹理与传感器噪声）：取得 88.2% 平均成功率，验证了效应锚定表征对环境分布偏移的强抗性。</li><li>DexJoCo 单/双臂灵巧手基准（11 项 Franka Panda + Allegro Hand 灵巧操作任务，3 随机种子 × 50 回合，覆盖 rand-obj 与 rand-full 强随机化）：在单臂与双臂子集上均取得超越 π0.5、ACT、DP-T 与 DP-C 的领先表现。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.25986/fig_2.jpg', 'Each row is a demonstrated task (e.g. orange juice into a basket, a mug into a microwave). Columns show the current observation, the observed frame H=10 steps later, decoded current features, decoded predicted future features, and the magnitude of predicted...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.25986/fig_2.jpg" alt="EffectVLA: Grounding Action Representations through Effect Prediction (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Each row is a demonstrated task (e.g. orange juice into a basket, a mug into a microwave). Columns show the current observation, the observed frame H=10 steps later, decoded current features, decoded predicted future features, and the magnitude of predicted...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.25986/fig_3.jpg', 'Success rates (%) by perturbation category for π0, π0.5, and EffectVLA, with averages of 68.8, 82.1, and 88.2. EffectVLA gains most on Camera (93.9 vs. 71.6), Robot (82.6 vs. 53.5), and Noise (95.6 vs. 86.2), but trails π0.5 on Language (75.7 vs. 85.8) and...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.25986/fig_3.jpg" alt="EffectVLA: Grounding Action Representations through Effect Prediction (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Success rates (%) by perturbation category for π0, π0.5, and EffectVLA, with averages of 68.8, 82.1, and 88.2. EffectVLA gains most on Camera (93.9 vs. 71.6), Robot (82.6 vs. 53.5), and Noise (95.6 vs. 86.2), but trails π0.5 on Language (75.7 vs. 85.8) and...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <span></span>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>

@@ -365,6 +365,79 @@ a:hover { text-decoration: underline; }
 .section-card li { margin-bottom: 8px; }
 .section-card li:last-child { margin-bottom: 0; }
 
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -443,16 +516,37 @@ a:hover { text-decoration: underline; }
     <section class="section-card">
       <h2>1. 核心问题与动机</h2>
       <p>从海量人类单目 RGB 演示视频学习灵巧操作极具潜力，但单目重建得到的 3D 手部与物体位姿不可避免地存在噪声与遮挡误差；若在 RL 中无差别地强制跟踪含噪参考手指姿态，反而在接触物体后会直接挤飞或破坏稳定抓握。</p>
+      
     </section>
 
     <section class="section-card">
       <h2>2. 方法架构与关键创新</h2>
       <ul><li>接触依赖的参考信任切换（Tactile Contact Gate）：利用仿真指尖接触力检测物理接触瞬间——接触前信任手腕与手-物相对接近引导以加快趋近；一旦建立接触，门控立即屏蔽含噪参考指形误差，转为优先跟踪平滑物体运动轨迹。</li><li>在线参考偏置修正（Online Bias Correction）：在动作残差空间内动态估计并补偿手腕/目标定位的系统性常模偏差。</li><li>接触前状态重采样回放（Pre-Contact State Replay）：从策略已成功抵达的高价值接触前物理状态重启仿真轨迹，显著加速高维灵巧接触探索。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40788/fig_1.jpg', 'The method overview, read left to right: video becomes a noisy reference and a retargeted robot reference; pre-contact and post-contact behavior are separated by a fingertip-force gate; and the three components (contact-gated reward trust, action-side bias...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40788/fig_1.jpg" alt="DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos (method figure 1)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The method overview, read left to right: video becomes a noisy reference and a retargeted robot reference; pre-contact and post-contact behavior are separated by a fingertip-force gate; and the three components (contact-gated reward trust, action-side bias...</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
       <h2>3. 实验设置与核心定量结果</h2>
       <ul><li>在 DexYCB、TACO 与 ACE-Data-0 三大基准上跨 Wuji、Inspire 与 XHand 三款多指灵巧手系统验证，证明方法具备强跨构型适应性与抗噪声退化鲁棒性。</li><li>在 DexYCB 单目含噪估计测试中，Wuji 灵巧手成功完成 37/45 序列（无动态门控基线仅 28/45）；XHand 成功完成 36/45 序列，是强对比基线 ConTrack（12/45）的 3 倍。</li><li>训练极度高效：在单张 GPU 上每个技能策略平均仅需约 31.5 分钟即可收敛。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40788/fig_2.jpg', 'The teaser pairs a human video of a hand picking up a small box with noisy pose estimates and DexTrust&#x27;s simulated result, splits reference error into whole-hand displacement versus finger and object error, and shows simulated grasps with Wuji, Inspire, and...')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40788/fig_2.jpg" alt="DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos (experiments figure 2)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The teaser pairs a human video of a hand picking up a small box with noisy pose estimates and DexTrust&#x27;s simulated result, splits reference error into whole-hand displacement versus finger and object error, and shows simulated grasps with Wuji, Inspire, and...</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.40788/fig_3.jpg', 'The ablation table for the Wuji hand on 45 DexYCB tasks: full DexTrust at 82.2% (37/45) against variants without contact-gated reward trust (62.2%), viewing-ray expansion or estimated bias (64.4% each), and state replay (77.8%).')" title="点击放大查看">
+            <img src="../../assets/figures/2612.40788/fig_3.jpg" alt="DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos (experiments figure 3)" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>The ablation table for the Wuji hand on 45 DexYCB tasks: full DexTrust at 82.2% (37/45) against variants without contact-gated reward trust (62.2%), viewing-ray expansion or estimated bias (64.4% each), and state replay (77.8%).</figcaption>
+        </figure></div>
     </section>
 
     <section class="section-card">
@@ -470,5 +564,21 @@ a:hover { text-decoration: underline; }
       <a href="gram-geometric-relational-action-model.html">下一篇：GRAM：克服视觉目标捷径学习的几何关系动作模型 →</a>
     </nav>
   </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
 </body>
 </html>
