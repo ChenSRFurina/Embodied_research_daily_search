@@ -1,10 +1,59 @@
 {
   "days": [
+    "2026-12-28",
     "2026-12-27",
     "2026-12-26",
     "2026-12-25"
   ],
   "papers": [
+    {
+      "id": "2612.41454",
+      "slug": "wam-beats-vla-controlled-comparison",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.41448",
+      "slug": "motion-world-models-robot-control",
+      "title": "Motion World Models for Robot Control",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.41434",
+      "slug": "prodigi-generalized-dexterous-agentic-policies",
+      "title": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.40964",
+      "slug": "mora-world-robots-can-practice-in",
+      "title": "MoRA-World: A World Robots Can Practice In",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.28528",
+      "slug": "a2-jepa-action-dynamics-in-jepa-world-models",
+      "title": "A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.19032",
+      "slug": "visual-thought-action-model-vta",
+      "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.14682",
+      "slug": "pace-embodied-priors-lifelong-robot-learners",
+      "title": "Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "2612.09718",
+      "slug": "dexwam-egocentric-human-dexterous-wam",
+      "title": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
+      "date": "2026-12-28"
+    },
     {
       "id": "2612.41132",
       "slug": "cold-correcting-open-loop-dexterous-trajectories",

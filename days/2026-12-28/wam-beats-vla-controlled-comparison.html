@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAM vs VLA：受控变量 114 任务与真机下的公平硬核对比 | 具身智能每日精读 (2026-12-28)</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="article-wrap">
+    <div class="back-bar">
+      <a class="back-link" href="../../index.html?date=2026-12-28">← 返回 2026-12-28 每日列表</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </div>
+
+    <header class="article-hero">
+      <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+      <h1>WAM vs VLA：受控变量 114 任务与真机下的公平硬核对比</h1>
+      <p class="en-title">WAM Beats VLA on Most Tasks in a Controlled Comparison</p>
+      <div class="meta-list">
+        <div><strong>arXiv / ID：</strong>2612.41454（发布时间：2026-12-24）</div>
+        <div><strong>作者：</strong>Ying Wu, Boxuan Dong, Heshuai Li, Xuanchen Liu, Yuanhao Guo, Junyi Hu, Weijia Wu, Zhenxiong Tan, Weihao Yu</div>
+        <div><strong>机构：</strong>北京大学 (PKU) · 南方科技大学 (SUSTech) · 新加坡国立大学 (NUS)</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge-endorse">🏛 背书：PKU + SUSTech + NUS 联合开源 JAX 实现与权重，114 个仿真任务 + Franka Research 3 真机受控对照</div>
+        <div class="badge-exp">🧪 实验亮点：114 仿真任务 W-WAM 胜 62 平 20 | LIBERO-Pro 43.55% vs 34.47% | Franka 真机 78% vs 72% (干扰下 40.0% vs 26.7%)</div>
+      </div>
+      <div class="link-bar"><a class="link-chip" href="https://arxiv.org/abs/2612.41454" target="_blank" rel="noopener">📄 arXiv 原文</a><a class="link-chip" href="https://huggingface.co/ipplab/WAM-vs-VLA" target="_blank" rel="noopener">🌐 项目主页</a><a class="link-chip" href="https://github.com/iPPLab/WAM-vs-VLA" target="_blank" rel="noopener">💻 开源代码</a></div>
+    </header>
+
+    <section class="section-card">
+      <h2>一句话总结（TL;DR）</h2>
+      <p>针对以往 VLA 与 WAM 对比中存在骨干规模、数据配方与动作头差异等混杂因素，本文在严格对齐 638M 流匹配动作专家与训练配方的受控条件下，对比基于 Qwen3-VL-8B 的 Q-VLA 与基于 Wan2.2-TI2V-5B 的 W-WAM。结果显示 W-WAM 在 114 个任务中胜出 62 项、平 20 项，在 LIBERO-Pro 与 Franka 真机干扰测试中优势进一步扩大，且消融证明训练期未来视频预测监督是性能优势的核心来源。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 核心问题与动机</h2>
+      <p>近期基于视频生成的世界动作模型（WAM）在诸多基准上表现亮眼，但现有工作往往与视觉-语言-动作模型（VLA）在预训练语料、参数量、动作专家架构和训练步数上并不对齐，无法断定 WAM 的优势究竟源于物理世界建模还是工程红利。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>2. 方法架构与关键创新</h2>
+      <ul><li>严格受控对照架构：构建参数量级可比的 Q-VLA（Qwen3-VL-8B 骨干）与 W-WAM（Wan2.2-TI2V-5B 骨干 + 冻结 5.7B UMT5-XXL 文本编码器），两者均采用 Mixture-of-Transformers（MoT）挂载完全一致、独立训练的 638M 流匹配（Flow-Matching）动作专家。</li><li>零推理开销辅助世界监督（Fast-WAM 范式）：W-WAM 仅在训练阶段联合预测未来视频帧作为辅助监督信号，在测试推理阶段直接由当前观测单步生成动作，确保与 Q-VLA 公平对比。</li><li>全链路开源复现体系：统一 JAX 训练管线与闭环评测接口，覆盖仿真分布偏移、数据规模缩放及真机干扰测试。</li></ul>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 实验设置与核心定量结果</h2>
+      <ul><li>大规模仿真基准（LIBERO、RoboTwin、RoboCasa 共 114 项任务）：W-WAM 胜出 62 项、打平 20 项、仅负 32 项，并在三大套件整体平均成功率上全面领先 Q-VLA。</li><li>分布外鲁棒性（无额外微调）：标准 LIBERO 上 W-WAM 小幅领先 +1.05 个百分点；在 LIBERO-Plus 上领先扩至 71.05% vs 64.62%（+6.43 pp）；在更严苛的 LIBERO-Pro 上达 43.55% vs 34.47%（+9.08 pp）。</li><li>Franka Research 3 真机验证（4 项操作任务共 1,000 条演示）：常规设定下 W-WAM 达 78%（78/100），高于 Q-VLA 的 72%（72/100）；在加入桌面视觉干扰物的测试中，W-WAM 保持 40.0% 成功率，大幅领先 Q-VLA 的 26.7%。</li><li>核心消融实证：一旦移除训练期的未来视频预测监督，W-WAM 在所有测试场景下均会退化并落后于 Q-VLA，同时论文也诚实指出在单一背景突变（1× background change）下，Q-VLA 初始表现占优（79.37% vs 39.41%），需每任务补充 12 条多背景演示后方能追平。</li></ul>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 开源代码与复现要点</h2>
+      <p>已完整开源 JAX 训练与闭环评测代码（github.com/iPPLab/WAM-vs-VLA）及 Hugging Face 权重（huggingface.co/ipplab/WAM-vs-VLA），可作为 WAM 与 VLA 公平对比的标准化 Baseline。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>5. 局限性与研究启发</h2>
+      <ul><li>启发 1：在几乎相同的数据与动作头预算下，视频生成的未来预测监督确实能赋予机器人策略更强的空间动力学先验与抗干扰韧性。</li><li>局限性：纯视频骨干在面对剧烈外观/背景语义切换（且缺乏多背景示教）时，泛化不如大规模图文 VLM 骨干稳定，未来“VLM 语义 + 视频动力学”双先验融合仍是关键方向。</li></ul>
+    </section>
+
+    <nav class="pager">
+      <span></span>
+      <a href="motion-world-models-robot-control.html">下一篇：MWMs：联合预测 RGB、稠密光流运动与相对深度的运动世界模型 →</a>
+    </nav>
+  </div>
+</body>
+</html>

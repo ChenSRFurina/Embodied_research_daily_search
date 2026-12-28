@@ -417,7 +417,7 @@ a:hover { text-decoration: underline; }
     <header class="topbar">
       <div class="brand">
         <h1>🤖 具身智能每日精选 · Embodied AI Daily</h1>
-        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 3 天 · 31 篇）</p>
+        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 4 天 · 39 篇）</p>
       </div>
       <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
     </header>
@@ -425,7 +425,7 @@ a:hover { text-decoration: underline; }
     <section class="controls">
       <div class="control-row" id="date-bar">
         <span class="control-label">日期：</span>
-        <button class="pill active" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
+        <button class="pill active" data-date="2026-12-28">2026-12-28 (8)</button><button class="pill" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
       </div>
       <div class="control-row" id="tag-bar">
         <span class="control-label">方向：</span>
@@ -438,6 +438,142 @@ a:hover { text-decoration: underline; }
 
     <main id="content">
       
+    <section class="day-section" data-section-date="2026-12-28">
+      <div class="day-header">
+        <h2 class="day-title">📅 2026-12-28 精选论文与项目</h2>
+        <span class="day-count">共 8 篇</span>
+      </div>
+      <div class="day-summary"><strong>今日导读：</strong>本日精选 8 篇兼具严谨实验支撑与顶尖机构背书的具身智能前沿论文与开源工作，重点收录 12 月 24 日最新预印本并全面覆盖五大方向：首个受控变量下系统对比 WAM 与 VLA 的 114 任务基准实证（WAM Beats VLA，PKU/SUSTech/NUS 开源 JAX 代码）；融合 RGB、稠密光流运动与相对深度的联合预测世界模型（Motion World Models，Stony Brook，CALVIN Avg. Len 4.74 + xArm7/Galaxea 真机）；可协调 57 自由度双臂灵巧手自编感知规划代码的 Agentic 策略（ProDigi，Proception AI，RoboLab-Dex 94.2% + 真机零样本 12/15）；5,000 小时跨本体预训练且支持 24fps VR 遥操与 OMP 自动扩增的混合神经仿真世界（MoRA-World，Morphi AI + 复旦开源，真机 18%→66%）；通过动作激励与逆动力学突破 JEPA 仅学轨迹延续局限的因果动力学模型（A²-JEPA，清华 + BAAI 开源，Meta-World OOD 23.9%→71.9%）；将视频基座模型“视觉思考”编译为高效机械臂控制的 VTA 框架（Visual Thought Action Model，ByteDance Seed + 清华 + 北大 + CUHK，真机提速 36×）；以具身先验工具赋能编程智能体破解 VLA 持续学习遗忘的 PACE（NTU + CUHK）；以及基于 5 万小时第一视角人类视频预训练的通用灵巧手世界动作模型（DexWAM，清华 + 生数科技开源）。</div>
+      <div class="grid">
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|具身智能" data-search="wam beats vla on most tasks in a controlled comparison wam vs vla：受控变量 114 任务与真机下的公平硬核对比 ying wu, boxuan dong, heshuai li, xuanchen liu, yuanhao guo, junyi hu, weijia wu, zhenxiong tan, weihao yu 北京大学 (pku) 南方科技大学 (sustech) 新加坡国立大学 (nus) 针对以往 vla 与 wam 对比中存在骨干规模、数据配方与动作头差异等混杂因素，本文在严格对齐 638m 流匹配动作专家与训练配方的受控条件下，对比基于 qwen3-vl-8b 的 q-vla 与基于 wan2.2-ti2v-5b 的 w-wam。结果显示 w-wam 在 114 个任务中胜出 62 项、平 20 项，在 libero-pro 与 franka 真机干扰测试中优势进一步扩大，且消融证明训练期未来视频预测监督是性能优势的核心来源。 pku + sustech + nus 联合开源 jax 实现与权重，114 个仿真任务 + franka research 3 真机受控对照 114 仿真任务 w-wam 胜 62 平 20 | libero-pro 43.55% vs 34.47% | franka 真机 78% vs 72% (干扰下 40.0% vs 26.7%) vla/wam/jepa 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/wam-beats-vla-controlled-comparison.html">WAM vs VLA：受控变量 114 任务与真机下的公平硬核对比</a></h3>
+          <p class="card-title-en">WAM Beats VLA on Most Tasks in a Controlled Comparison</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 PKU + SUSTech + NUS 联合开源 JAX 实现与权重，114 个仿真任务 + Franka Research 3 真机受控对照</div>
+            <div class="badge-exp">🧪 114 仿真任务 W-WAM 胜 62 平 20 | LIBERO-Pro 43.55% vs 34.47% | Franka 真机 78% vs 72% (干扰下 40.0% vs 26.7%)</div>
+          </div>
+          <p class="card-tldr">针对以往 VLA 与 WAM 对比中存在骨干规模、数据配方与动作头差异等混杂因素，本文在严格对齐 638M 流匹配动作专家与训练配方的受控条件下，对比基于 Qwen3-VL-8B 的 Q-VLA 与基于 Wan2.2-TI2V-5B 的 W-WAM。结果显示 W-WAM 在 114 个任务中胜出 62 项、平 20 项，在 LIBERO-Pro 与 Franka 真机干扰测试中优势进一步扩大，且消融证明训练期未来视频预测监督是性能优势的核心来源。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.41454" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/iPPLab/WAM-vs-VLA" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-28/wam-beats-vla-controlled-comparison.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="motion world models for robot control mwms：联合预测 rgb、稠密光流运动与相对深度的运动世界模型 xiang li, yichi zhang, kanchana ranasinghe, ryan burgert, michael s. ryoo 石溪大学 (stony brook university) 指出仅预测未来 rgb 像素的世界模型易偏重静态外观纹理而弱化运动几何，提出 motion world models（mwms），通过单画布视图拼接（view tiling）复用视频扩散骨干同时预测未来 rgb、稠密像素运动（光流）与相对深度，并在单次前向中直接解码动作块。在 calvin abc→d 达成 4.74 平均连续任务长度，并在 xarm7 与 galaxea a1x 真机显著超越纯 rgb 世界模型基线。 stony brook michael s. ryoo 团队出品，calvin abc→d 平均连胜 4.74 项 + xarm7 / galaxea a1x 双真机验证 calvin abc→d avg. len 4.74/5 | xarm7 装箱 33/50 vs 17/50 | galaxea 双臂端锅 3/10 vs 0/10 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/motion-world-models-robot-control.html">MWMs：联合预测 RGB、稠密光流运动与相对深度的运动世界模型</a></h3>
+          <p class="card-title-en">Motion World Models for Robot Control</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Stony Brook Michael S. Ryoo 团队出品，CALVIN ABC→D 平均连胜 4.74 项 + xArm7 / Galaxea A1X 双真机验证</div>
+            <div class="badge-exp">🧪 CALVIN ABC→D Avg. Len 4.74/5 | xArm7 装箱 33/50 vs 17/50 | Galaxea 双臂端锅 3/10 vs 0/10</div>
+          </div>
+          <p class="card-tldr">指出仅预测未来 RGB 像素的世界模型易偏重静态外观纹理而弱化运动几何，提出 Motion World Models（MWMs），通过单画布视图拼接（View Tiling）复用视频扩散骨干同时预测未来 RGB、稠密像素运动（光流）与相对深度，并在单次前向中直接解码动作块。在 CALVIN ABC→D 达成 4.74 平均连续任务长度，并在 xArm7 与 Galaxea A1X 真机显著超越纯 RGB 世界模型基线。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.41448" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-28/motion-world-models-robot-control.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|Agent/Harness|具身智能" data-search="prodigi: towards generalized dexterous manipulation with agentic policies prodigi：面向 57 自由度双臂灵巧手的通用 agentic 具身策略 sooyoung kim, nicolas dickenmann, sai haneesh allu, daniel wu, jack xu, ankit goyal proception ai 将编码式 agentic 策略从简单平行夹爪首次规模化拓展至 57 自由度双臂灵巧手与可动腰部系统（proception 1）：在无任务先验的准备阶段，智能体基于 urdf 与相机标定自主编写并自测感知、运动规划与抓握 python 模块；执行阶段按 1 秒步长联合规划全身 57 关节并闭环纠偏，在新建的 120 任务 robolab-dex 拿下 91.7%（94.2%）高分，并在真机零样本完成 12/15 项灵巧操作。 proception ai 发布 120 任务 robolab-dex 基准，57-dof 真机零样本 12/15 解决多类接触密集任务 robolab-dex 110/120 (91.7%, 修正评分 94.2%) | 57-dof 真机零样本 12/15 (5 项双臂任务) 灵巧手 agent/harness 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">Agent/Harness</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/prodigi-generalized-dexterous-agentic-policies.html">ProDigi：面向 57 自由度双臂灵巧手的通用 Agentic 具身策略</a></h3>
+          <p class="card-title-en">ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Proception AI 发布 120 任务 RoboLab-Dex 基准，57-DoF 真机零样本 12/15 解决多类接触密集任务</div>
+            <div class="badge-exp">🧪 RoboLab-Dex 110/120 (91.7%, 修正评分 94.2%) | 57-DoF 真机零样本 12/15 (5 项双臂任务)</div>
+          </div>
+          <p class="card-tldr">将编码式 Agentic 策略从简单平行夹爪首次规模化拓展至 57 自由度双臂灵巧手与可动腰部系统（Proception 1）：在无任务先验的准备阶段，智能体基于 URDF 与相机标定自主编写并自测感知、运动规划与抓握 Python 模块；执行阶段按 1 秒步长联合规划全身 57 关节并闭环纠偏，在新建的 120 任务 RoboLab-Dex 拿下 91.7%（94.2%）高分，并在真机零样本完成 12/15 项灵巧操作。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.41434" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-28/prodigi-generalized-dexterous-agentic-policies.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="具身智能|机械臂操作|Agent/Harness|VLA/WAM/JEPA" data-search="mora-world: a world robots can practice in mora-world：5,000 小时跨本体预训练的高保真机器人交互神经仿真世界 ye fang, shuai yang, xin ma, yixuan li, dongzhou cheng, gengxiong zhuang, weizhi xue, taoran yi, owen cheng, xingwu zhang, maoke yang, weizhi chen, yuxi wei, fan feng, xiruo wang, yikai kang, biyin feng, yao li, chufeng tang, jiaxing huang, jie gui, wenyao jin, siyuan dong, tianwei lin, xiaoqing ye, tai wang, qingqiu huang, tong wu 上海魔栖智能 (morphi ai) 复旦大学可信具身智能研究院 针对真机训练成本高与物理仿真资产渲染失真的瓶颈，开源混合神经仿真器 mora-world：基于 minimax h3 经 5,000+ 小时 7 类机器人与人手视频预训练，融合显式 3d 轨迹/场景引导与 3d 视角记忆，经 4 步去噪蒸馏实现 24fps 实时 vr 遥操；搭配编码智能体驱动的 omp 数据管线，在 5 项桌面与移动操作真机任务中将平均成功率从 18% 暴增至 66%。 morphi ai + 复旦大学联合开源代码与权重，sim-to-real 相关性 r=0.980，真机成功率 18%→66% 5,000h 预训练 | 24fps vr 遥操 | sim-to-real r=0.980 (mae 3.7%) | 真机 18%→66% 具身智能 机械臂操作 agent/harness vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">具身智能</span><span class="tag">机械臂操作</span><span class="tag">Agent/Harness</span><span class="tag">VLA/WAM/JEPA</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/mora-world-robots-can-practice-in.html">MoRA-World：5,000 小时跨本体预训练的高保真机器人交互神经仿真世界</a></h3>
+          <p class="card-title-en">MoRA-World: A World Robots Can Practice In</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Morphi AI + 复旦大学联合开源代码与权重，Sim-to-Real 相关性 r=0.980，真机成功率 18%→66%</div>
+            <div class="badge-exp">🧪 5,000h 预训练 | 24fps VR 遥操 | Sim-to-Real r=0.980 (MAE 3.7%) | 真机 18%→66%</div>
+          </div>
+          <p class="card-tldr">针对真机训练成本高与物理仿真资产渲染失真的瓶颈，开源混合神经仿真器 MoRA-World：基于 MiniMax H3 经 5,000+ 小时 7 类机器人与人手视频预训练，融合显式 3D 轨迹/场景引导与 3D 视角记忆，经 4 步去噪蒸馏实现 24fps 实时 VR 遥操；搭配编码智能体驱动的 OMP 数据管线，在 5 项桌面与移动操作真机任务中将平均成功率从 18% 暴增至 66%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.40964" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/morphi-ai/MoRA-World" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-28/mora-world-robots-can-practice-in.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="a²-jepa: from continuation to consequences, learning action dynamics in jepa world models a²-jepa：以动作激励与逆动力学让 jepa 真正学会动作因果后果 jin li, yijun shen, mingxi huang, boyao yang, jingheng ma, zhiwei yu, sen cui, changshui zhang 清华大学 (自动化系 / bnrist) 北京智源研究院 (baai) tensorwell 揭示纯专家演示训练的 jepa 世界模型陷入“轨迹延续（continuation）”而非“动作后果（consequences）”的本质原因：专家在同状态下动作近乎确定，模型无法感知反事实动作的影响。提出包含动作激励（受控噪声探索）与逆动力学辅助损失的 a²-jepa，在完全不改模型架构与规划器的前提下，将 meta-world 分布外目标规划成功率从 23.9% 暴拉至 71.9%。 清华张长水团队 + baai 联合开源代码与权重，meta-world ood 目标规划 23.9%→71.9% meta-world 7 任务 ood 规划 23.9%→71.9% (同架构零改动规划器) vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/a2-jepa-action-dynamics-in-jepa-world-models.html">A²-JEPA：以动作激励与逆动力学让 JEPA 真正学会动作因果后果</a></h3>
+          <p class="card-title-en">A²-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 清华张长水团队 + BAAI 联合开源代码与权重，Meta-World OOD 目标规划 23.9%→71.9%</div>
+            <div class="badge-exp">🧪 Meta-World 7 任务 OOD 规划 23.9%→71.9% (同架构零改动规划器)</div>
+          </div>
+          <p class="card-tldr">揭示纯专家演示训练的 JEPA 世界模型陷入“轨迹延续（Continuation）”而非“动作后果（Consequences）”的本质原因：专家在同状态下动作近乎确定，模型无法感知反事实动作的影响。提出包含动作激励（受控噪声探索）与逆动力学辅助损失的 A²-JEPA，在完全不改模型架构与规划器的前提下，将 Meta-World 分布外目标规划成功率从 23.9% 暴拉至 71.9%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.28528" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/lijin686686/a2-jepa" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-28/a2-jepa-action-dynamics-in-jepa-world-models.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|Agent/Harness" data-search="visual thought action model: grounding video foundation models for generalizable robot manipulation vta：将视频基座模型的“视觉思考”编译为高效机械臂控制的通用架构 juncheng mu*, chengyu bai*, longfei li, chenxiao zhang, youliang zhang, shaoting qiao, heyuan yao, hao luo, yucheng wang, zhilong zhang, guanghao li, shanghang zhang†, boyi li†, huazhe xu†, qian wang† bytedance seed 清华大学 北京大学 香港中文大学 (cuhk) 针对长程泛化任务中纯语言规划缺乏几何细节、而逐帧生成视频规划又极度耗时的矛盾，提出 visual thought action（vta）模型：由视频基座模型生成致密的时空“视觉思考”规划，通过逆动力学模型（idm）将其注意力 kv 编译压缩为紧凑只读记忆，再由高频 vla 动作专家执行闭环控制。在 5 项未见真机任务取得 81% 零微调成功率，较直接调用大模型基线提速约 36×（15 分钟缩至 25 秒）。 bytedance seed + 清华许华哲 + 北大张尚杭 + cuhk 联合推出，真机未见任务 81% 且提速 36× robodojo-open 88.13% | robotwin clean2random 83.8% | 真机 5 项未见任务 81% (提速 36×, 15m→25s) vla/wam/jepa 机械臂操作 agent/harness">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">Agent/Harness</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/visual-thought-action-model-vta.html">VTA：将视频基座模型的“视觉思考”编译为高效机械臂控制的通用架构</a></h3>
+          <p class="card-title-en">Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 ByteDance Seed + 清华许华哲 + 北大张尚杭 + CUHK 联合推出，真机未见任务 81% 且提速 36×</div>
+            <div class="badge-exp">🧪 RoboDojo-Open 88.13% | RoboTwin Clean2Random 83.8% | 真机 5 项未见任务 81% (提速 36×, 15m→25s)</div>
+          </div>
+          <p class="card-tldr">针对长程泛化任务中纯语言规划缺乏几何细节、而逐帧生成视频规划又极度耗时的矛盾，提出 Visual Thought Action（VTA）模型：由视频基座模型生成致密的时空“视觉思考”规划，通过逆动力学模型（IDM）将其注意力 KV 编译压缩为紧凑只读记忆，再由高频 VLA 动作专家执行闭环控制。在 5 项未见真机任务取得 81% 零微调成功率，较直接调用大模型基线提速约 36×（15 分钟缩至 25 秒）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.19032" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-28/visual-thought-action-model-vta.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|具身智能|机械臂操作" data-search="loss goes down, the robot picks the wrong bowl: embodied priors make coding agents lifelong robot learners pace：用三大具身先验工具破解编码智能体持续微调 vla 时的灾难性遗忘 zirui li, zhiqi mao, kuiyu chen, zhi hou, yangang ren, dongming wu, qihang huang, ziwei liu, chen lv 南洋理工大学 (ntu) ace robotics 香港中文大学 (cuhk) 揭示常规 ai 编码智能体自主微调 vla 持续学习时的隐蔽失败模式——训练 loss 持续下降，机器人却形成空间肌肉习惯或遗忘旧技能并抓错碗。提出 pace 框架，将操作阶段结构、反事实探针与成对验证三大具身先验封装为智能体可执行工具，引导准确诊断与针对性回放，在 π0.5 持续学习中将新任务成功率从 0/50 拉升至 46/50，并挽回 53/68 个原本被遗忘的旧任务回合。 ntu ziwei liu / chen lv + ace robotics 联合提出，解决 loss 下降但真机抓错目标的持续学习陷阱 libero-spatial 新任务 0/50→46/50 | 挽回 53/68 遭遗忘旧任务回合 agent/harness 具身智能 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/pace-embodied-priors-lifelong-robot-learners.html">PACE：用三大具身先验工具破解编码智能体持续微调 VLA 时的灾难性遗忘</a></h3>
+          <p class="card-title-en">Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 NTU Ziwei Liu / Chen Lv + ACE Robotics 联合提出，解决 Loss 下降但真机抓错目标的持续学习陷阱</div>
+            <div class="badge-exp">🧪 LIBERO-Spatial 新任务 0/50→46/50 | 挽回 53/68 遭遗忘旧任务回合</div>
+          </div>
+          <p class="card-tldr">揭示常规 AI 编码智能体自主微调 VLA 持续学习时的隐蔽失败模式——训练 Loss 持续下降，机器人却形成空间肌肉习惯或遗忘旧技能并抓错碗。提出 PACE 框架，将操作阶段结构、反事实探针与成对验证三大具身先验封装为智能体可执行工具，引导准确诊断与针对性回放，在 π0.5 持续学习中将新任务成功率从 0/50 拉升至 46/50，并挽回 53/68 个原本被遗忘的旧任务回合。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.14682" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-28/pace-embodied-priors-lifelong-robot-learners.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|VLA/WAM/JEPA" data-search="dexwam: learning general dexterous world action model from egocentric human data dexwam：基于 5 万小时第一视角人类视频预训练的通用灵巧手世界动作模型 ruowen zhao, rongxu cui, jingrui pang, zuyan liu, jiangfeng liu, jiahui tian, shuhe huang, chengwen zhang, chendong xiang, kai ma, hengkai tan, jun zhu 清华大学 (tsinghua university) 生数科技 (shengshu) 面向通用多指灵巧操作高维数据稀缺痛点，利用超 50,000 小时第一视角人类操作视频构建三阶段世界动作模型 dexwam：将 21 点人手关键点运动学重定向至 20-dof wuji2 灵巧手空间并做粗细粒度语言标注，基于 wan2.2-ti2v-5b 耦合视频与动作 mot 专家，配合多视角适配与随机腕视丢弃克服人机视角鸿沟。真机在 stack cups、grasp tubes 与 sort objects 等任务上大幅碾压 π0.5 与 openwam-α。 清华朱军团队 + 生数科技全面开源代码与项目主页，&gt;5 万小时人类视频赋能 20-dof wuji2 灵巧手 &gt;50,000h 第一视角预训练 | wuji2 灵巧手真机 stack cups 100% vs π0.5 10% | sort objects 61.7% vs 0% 灵巧手 vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">VLA/WAM/JEPA</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-28/dexwam-egocentric-human-dexterous-wam.html">DexWAM：基于 5 万小时第一视角人类视频预训练的通用灵巧手世界动作模型</a></h3>
+          <p class="card-title-en">DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 清华朱军团队 + 生数科技全面开源代码与项目主页，&gt;5 万小时人类视频赋能 20-DoF Wuji2 灵巧手</div>
+            <div class="badge-exp">🧪 &gt;50,000h 第一视角预训练 | Wuji2 灵巧手真机 Stack Cups 100% vs π0.5 10% | Sort Objects 61.7% vs 0%</div>
+          </div>
+          <p class="card-tldr">面向通用多指灵巧操作高维数据稀缺痛点，利用超 50,000 小时第一视角人类操作视频构建三阶段世界动作模型 DexWAM：将 21 点人手关键点运动学重定向至 20-DoF Wuji2 灵巧手空间并做粗细粒度语言标注，基于 Wan2.2-TI2V-5B 耦合视频与动作 MoT 专家，配合多视角适配与随机腕视丢弃克服人机视角鸿沟。真机在 Stack Cups、Grasp Tubes 与 Sort Objects 等任务上大幅碾压 π0.5 与 OpenWAM-α。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.09718" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/zhaorw02/DexWAM" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-28/dexwam-egocentric-human-dexterous-wam.html">进入精读 →</a>
+        </div>
+      </article></div>
+    </section>
     <section class="day-section" data-section-date="2026-12-27">
       <div class="day-header">
         <h2 class="day-title">📅 2026-12-27 精选论文与项目</h2>
@@ -965,7 +1101,7 @@ a:hover { text-decoration: underline; }
   <script>
     (function() {
       const params = new URLSearchParams(window.location.search);
-      let activeDate = params.get('date') || '2026-12-27';
+      let activeDate = params.get('date') || '2026-12-28';
       let activeTag = 'ALL';
       let query = '';
 
@@ -976,7 +1112,7 @@ a:hover { text-decoration: underline; }
       const emptyEl = document.getElementById('empty-state');
 
       if (!dateBtns.some(b => b.dataset.date === activeDate)) {
-        activeDate = '2026-12-27';
+        activeDate = '2026-12-28';
       }
 
       function applyFilters() {
