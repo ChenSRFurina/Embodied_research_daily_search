@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Φ-WAM：基于控制相关转移与证据门控的潜世界动作模型 | 具身智能每日精读 (2026-12-29)</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="article-wrap">
+    <div class="back-bar">
+      <a class="back-link" href="../../index.html?date=2026-12-29">← 返回 2026-12-29 每日列表</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </div>
+
+    <header class="article-hero">
+      <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span></div>
+      <h1>Φ-WAM：基于控制相关转移与证据门控的潜世界动作模型</h1>
+      <p class="en-title">Φ-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation</p>
+      <div class="meta-list">
+        <div><strong>arXiv / ID：</strong>2612.06836（发布时间：2026-12-04）</div>
+        <div><strong>作者：</strong>Shuaiyang Xie, Jingyi Zhang, Yuxi Wang, He Guan, Xiuze Xia, Mingren Jia, Junyu Dong</div>
+        <div><strong>机构：</strong>中国海洋大学 (OUC) · 中国科学技术大学 (USTC) · Five-Ages</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge-endorse">🏛 背书：中国海大 + 中科大开源代码与 HF 权重，LIBERO 98.5% 且真机超越 VLA-JEPA 20.0 pp</div>
+        <div class="badge-exp">🧪 实验亮点：LIBERO 98.5% | LIBERO-Plus Long 零样本 55.0% | 真机多阶段操作 75.6% (+20.0 pp vs VLA-JEPA)</div>
+      </div>
+      <div class="link-bar"><a class="link-chip" href="https://arxiv.org/abs/2612.06836" target="_blank" rel="noopener">📄 arXiv 原文</a><a class="link-chip" href="https://phi-wam.netlify.app/" target="_blank" rel="noopener">🌐 项目主页</a><a class="link-chip" href="https://github.com/xieshuaiyang02/Phi-WAM" target="_blank" rel="noopener">💻 开源代码</a></div>
+    </header>
+
+    <section class="section-card">
+      <h2>一句话总结（TL;DR）</h2>
+      <p>指出潜空间世界动作模型若盲目预测包含背景抖动在内的全部未来表征、或无条件信任不准确的未来预测，反而会误导动作生成。提出 Φ-WAM：借助 7B VLM 骨干专门预测与控制相关的潜空间状态转移，并设计带一致性监督的残差证据门控模块（Evidence-Calibrated Action Module），在分布偏移时自动回退以当前真实观测为主导。在 LIBERO 取得 98.5%、LIBERO-Plus Long 零样本达 55.0%，真机操作达成 75.6%（领先 VLA-JEPA 20.0 个百分点）。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 核心问题与动机</h2>
+      <p>常规潜空间世界动作模型容易把大量模型容量浪费在预测与控制无关的背景外观变化上；同时在分布外场景下，一旦世界模型产生幻觉式未来预测，强行据此解码动作会直接导致执行失败。</p>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.06836/fig_1.png', 'Φ-WAM 总览：对比像素空间 WAM 与通用表征 WAM，Φ-WAM 聚焦控制相关潜表征并引入证据校准门控，在 LIBERO-Plus Long 分布偏移各维度（布局 77.2%、光照 74.1%、背景 91.0% 等）与真机多阶段任务上全面领先。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.06836/fig_1.png" alt="Φ-WAM 总览与 LIBERO-Plus Long / 真机性能概览图" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Φ-WAM 总览：对比像素空间 WAM 与通用表征 WAM，Φ-WAM 聚焦控制相关潜表征并引入证据校准门控，在 LIBERO-Plus Long 分布偏移各维度（布局 77.2%、光照 74.1%、背景 91.0% 等）与真机多阶段任务上全面领先。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. 方法架构与关键创新</h2>
+      <ul><li>控制相关转移潜世界模型（Control-Relevant Transition Modeling）：以 7B VLM 为骨干，过滤静态背景冗余，仅在潜空间预测与语言指令和操作对象状态变化直接相关的未来转移特征。</li><li>一致性监督残差证据门控（Consistency-Supervised Residual Gate）：保留当前真实观测作为主要控制基线路径，同时由一致性监督门控动态评估“预测未来特征”与“真实物理演化”的可信度，按需加权融合未来想象线索。</li><li>分布偏移自适应降级：当遇到未知视觉扰动导致预测不确定性升高时，门控自动降低未来特征权重，防止世界模型幻觉污染动作策略。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.06836/fig_2.png', 'Φ-WAM 两阶段架构：(a) 先通过阶段 1 吸收控制无关背景转移 Q_ci，再在阶段 2 学习控制相关转移表征 Q_cr；(b) VLM 预测控制相关转移规格 z_cr 驱动潜世界模型，再经证据校准门控 g_t 融合当前与未来表征输出动作。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.06836/fig_2.png" alt="Φ-WAM 两阶段控制相关转移学习与证据校准架构图" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Φ-WAM 两阶段架构：(a) 先通过阶段 1 吸收控制无关背景转移 Q_ci，再在阶段 2 学习控制相关转移表征 Q_cr；(b) VLM 预测控制相关转移规格 z_cr 驱动潜世界模型，再经证据校准门控 g_t 融合当前与未来表征输出动作。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 实验设置与核心定量结果</h2>
+      <ul><li>LIBERO 四大标准套件：Φ-WAM 取得 98.5% 平均成功率；在极具挑战的第三人称视角分布偏移基准 LIBERO-Plus Long 上取得 55.0% 零样本成功率。</li><li>真机多阶段接触敏感操作测试：在真实机器人平台上取得 75.6% 平均成功率，大幅超越基线 VLA-JEPA 20.0 个百分点，验证了证据门控在真实物理扰动下的稳健性。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.06836/fig_3.png', 'Φ-WAM 真机多阶段操作实验环境（左）及复合指令“把香蕉放入红碗并把胡萝卜放到蓝盘”的 6 步连续闭环执行过程（右）。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.06836/fig_3.png" alt="Φ-WAM 真机实验平台与多阶段长程操作执行序列" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Φ-WAM 真机多阶段操作实验环境（左）及复合指令“把香蕉放入红碗并把胡萝卜放到蓝盘”的 6 步连续闭环执行过程（右）。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 开源代码与复现要点</h2>
+      <p>已完整开源代码仓库（github.com/xieshuaiyang02/Phi-WAM）与 Hugging Face 模型权重（shuaiyangX/Phi-WAM-LIBERO-Long），便于直接评估与微调复现。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>5. 局限性与研究启发</h2>
+      <ul><li>启发 1：“以当前观测为主路径 + 一致性门控按需注入未来世界预测”是非常优雅的防幻觉安全设计，解决了世界模型“预测不准反拖累策略”的普遍顽疾。</li><li>局限性：基于 7B VLM 骨干的整体显存占用与单步延时高于超轻量专用架构（如 JAM 0.09B），边缘端高帧率部署仍需量化或蒸馏。</li></ul>
+    </section>
+
+    <nav class="pager">
+      <a href="jam-joint-embedding-predictive-action-model.html">← 上一篇：JAM：融合世界模型与策略的极速联合嵌入预测动作模型</a>
+      <span></span>
+    </nav>
+  </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

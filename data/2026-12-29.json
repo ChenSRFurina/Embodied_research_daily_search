@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-29",
+  "daily_summary": "本日精选 8 篇兼具严格基准评测/真机验证与顶尖高校/实验室背书的具身智能前沿论文与开源工作，全面覆盖五大方向：UIUC、Amazon FAR 与斯坦福开源的人形全身自改进运动代码生成智能体（SIMON，1,856 场景 98.4% + 真机 53/60）；NUS 开源的消除 VLM 推理停顿的异步具身控制框架（AsyncRUA，提速 1.25× 且保持 92.0% 成功率）；普林斯顿从源分布兼容性切入的 SE(3) 等变流匹配操作策略（GARLIC，RLBench + Franka 真机）；上海科大仅在训练期引入触觉微分世界模型的灵巧手零样本转笔（TacMimic，Wuji Hand 2 连续 23 圈零样本真机）；港科大/上海科大/上交大/港大等联合打造的编码智能体大规模人形灵巧交互合成系统（InterHarness，Unitree G1 70+ 小时数据且穿模降至 <1%）；港科大(广州)/BrainCo/CMU 的视觉探索在手灵巧重定向智能体（REVEAL，Revo3 真机 87.5%）；上交大开源的极速联合嵌入预测动作模型（JAM，LIBERO 98.4% 且比 π0.5 快 10.1×）；以及中国海大与中科大开源的控制相关转移潜世界动作模型（Φ-WAM，LIBERO 98.5% + 真机 75.6%）。",
+  "papers": [
+    {
+      "id": "2612.35514",
+      "slug": "simon-agentic-self-improving-humanoid-motion",
+      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "short_title": "SIMON：面向人形机器人的 Agentic 自改进全身运动合成",
+      "published": "2026-12-21",
+      "authors": "Runpei Dong, Xialin He, Saurabh Gupta, C. Karen Liu",
+      "institutions": [
+        "伊利诺伊大学厄巴纳-香槟分校 (UIUC)",
+        "Amazon Frontier AI & Robotics (Amazon FAR)",
+        "斯坦福大学 (Stanford University)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "具身智能"
+      ],
+      "endorsement": "UIUC + Amazon FAR + Stanford 联合开源 amazon-far/SIMON-Agent，1,856 场景 98.4% + 真机 53/60",
+      "experiment_badge": "1,856 仿真场景 98.4% | SIMPLE 89/90 | HumanoidDojo 48.3% vs 30.8% | 真机 Sim2Real 53/60",
+      "tldr": "提出无需更新神经网络权重、纯靠可执行代码生成与语言递归自改进的人形机器人学习框架 SIMON：智能体编写 50 Hz 全身运动程序并由里程计感知全局追踪器 HERO-S 进行物理验证，通过比对运动学参考与真实回放诊断动力学失配，将反思与工具沉淀为可迁移上下文记忆。在 1,856 个零先验场景中单组即解决 98.4%，并在 SIMPLE 达到 89/90、真机 Sim2Real 达成 53/60 成功。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35514",
+        "project": "https://simon-agentic-humanoid.github.io/",
+        "code": "https://github.com/amazon-far/SIMON-Agent"
+      },
+      "deep_read": {
+        "motivation": "人形机器人高自由度全身移动操作长期依赖大量示范数据或反复更新策略网络权重，遇到新场景或动力学失配时缺乏自主诊断与持续自我改进机制。",
+        "method": [
+          "可执行全身代码运动表征：由编码智能体直接生成并编辑 50 Hz 全身关节运动控制程序，从语言任务描述出发无需预训练行走策略即可驱动全身协调。",
+          "物理验证与运动-动力学失配诊断（HERO-S）：借助里程计感知的全局追踪器 HERO-S 在物理环境中执行代码，系统性比对期望运动学参考与实际物理回放轨迹以定位倾覆、碰撞或打滑根因。",
+          "语言递归自改进（Language-Only Recursive Self-Improvement）：将经过物理验证的反思经验、修复工具与成功策略提炼为纯文本上下文记忆，在不更新任何模型权重的前提下实现跨任务迁移。"
+        ],
+        "experiments": [
+          "大规模零先验场景泛化：完全从零开始仅依据语言规范（无运动先验或预训练步态策略），在单组 1,856 个仿真场景中成功解决 98.4%（8 组累计达 100.0%），显著超越学习型步态基线（76.5%）与局部追踪器（56.6%）；上下文记忆迁移使操作首试成功率从 34.7% 跃升至 77.3%。",
+          "公开基准领先：在 SIMPLE 基准仅凭机载视觉、零示教与零权重更新条件下在线攻克 89/90 布局（优于 ATLAS 的 87/90 与最佳 100-demo 策略的 84/90）；在 40 任务 HumanoidDojo 取得 48.3% 成功率（最佳 50-demo 策略为 30.8%）。",
+          "真机与无仿真测试时学习：将技能编译为无智能体生成器产出约 60 万条轨迹实现 Sim-to-Real 迁移，在真机测试取得 53/60 次成功；直接在物理硬件开展无仿真 RGB-D 测试时学习，在 6 项双阶段任务取得 60.0% 成功率（每任务 10 次），5 项全新未见任务达 54.0%。"
+        ],
+        "reproducibility": "已完整公开项目主页（simon-agentic-humanoid.github.io）与官方开源代码仓库（github.com/amazon-far/SIMON-Agent），支持低层全局追踪器 HERO-S 与智能体自改进循环复现。",
+        "limitations_and_takeaways": [
+          "启发 1：将“代码作为高自由度全身运动介质 + 物理回放失配诊断 + 纯上下文记忆沉淀”结合，证明了不改模型权重也能完成具身递归自改进。",
+          "局限性：在线反复物理试错与 VLM/LLM 代码迭代在极高动态或脆弱硬件上的试错安全边界仍依赖底层保护策略与追踪器稳定性。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.35514/fig_1.jpg",
+              "caption": "SIMON 自改进闭环架构：从指令与场景出发生成 50 Hz 全身运动代码（基座位姿 + 29 关节角），由全局追踪器 HERO-S 结合 SuperOdometry 残差反馈在物理世界执行并生成诊断日志，经迭代日志、经验库与技能库沉淀实现纯语言上下文的递归自改进。",
+              "alt": "SIMON 架构与语言递归自改进闭环示意图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.35514/fig_2.jpg",
+              "caption": "4 小时墙钟预算下的任务成功率曲线与智能体 Token 花费对比：SIMON 显著领先去除上下文记忆、更换局部追踪器（SONIC）及 ASPIRE、EmbodiedSWE、CapAgent0 等基线，同时保持最低级 Token 成本（1× 基准）。",
+              "alt": "SIMON 成功率随时间预算变化与 Token 成本对比实验"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.35234",
+      "slug": "asyncrua-keep-moving-robot",
+      "title": "Keep Moving, Robot",
+      "short_title": "AsyncRUA：消除 VLM 推理等待停顿的异步机器人智能体框架",
+      "published": "2026-12-21",
+      "authors": "Shihua Zhang, Zhenxiong Tan, Shizun Wang, Qiuhong Shen, Xinchao Wang",
+      "institutions": [
+        "新加坡国立大学 (NUS)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "机械臂操作",
+        "具身智能"
+      ],
+      "endorsement": "NUS 团队开源 SuhZhang/AsyncRUA，无需重训即令 LIBERO 提速 1.25× 并保持 92.0% 成功率",
+      "experiment_badge": "LIBERO 耗时 15.80s→12.65s (1.25× 提速, 92.0% 成功率) | 86.7% 动作零等待启动",
+      "tldr": "针对原生 VLM 驱动的 Robot-Use Agent（RUA）在每步执行后必须停机等待大模型解码下一条末端指令、导致“走走停停”的痛点，提出无需重训的异步执行框架 AsyncRUA：通过推测预测（Speculative Forecasting）、基于最新观测的指令纠偏（Command Correction）以及无缝运动融合（Motion Blending），使机械臂 86.7% 的动作转换实现零初始等待，在 LIBERO 系列基准保持 92.0% 成功率的同时实现 1.25× 加速。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35234",
+        "project": "https://suhzhang.github.io/AsyncRUA/",
+        "code": "https://github.com/SuhZhang/AsyncRUA"
+      },
+      "deep_read": {
+        "motivation": "原生基于视觉-语言模型（VLM）的 Robot-Use Agent 通常采用同步阻塞式“执行-停顿-推理”闭环，等待数秒级 VLM 解码会切断机械臂运动连续性，拉长任务耗时并破坏动态衔接。",
+        "method": [
+          "推测预测（Speculative Forecasting）：在机械臂执行当前末端位姿指令的同时，VLM 后台并行超前草拟下一条指令，将大模型推理延迟掩盖在物理运动窗口中。",
+          "指令纠偏（Command Correction）：借鉴大语言模型推测解码校验思想，利用运动过程中新抵达的实时视觉观测，在偏差出现时动态修正超前预测的指令。",
+          "运动融合（Motion Blending）：当连续两段预测轨迹方向基本对齐时提前切换目标位姿，避免机械臂在每个路标点强制减速归零，输出连续平滑轨迹。"
+        ],
+        "experiments": [
+          "LIBERO 标准基准：平均单回合任务耗时从同步基线的 15.80 秒降至 12.65 秒（1.25× 提速），同时完整保持 92.0% 的任务成功率；在 80% 成功率阈值设定下完成时间从 15.46 秒降至 10.86 秒。",
+          "分布外鲁棒性扩展（LIBERO-Plus 与 LIBERO-PRO）：LIBERO-Plus 平均回合耗时从 16.90 秒缩短至 13.55 秒（同样保持 1.25× 加速比）；LIBERO-PRO 回合耗时从 20.70 秒缩短至 16.70 秒。",
+          "调度流水线效率剖析：统计表明 86.7% 的运动切换在零初始等待下直接启动，84.9% 的切换全程无空闲等待。"
+        ],
+        "reproducibility": "已正式开源 GitHub 代码仓库（github.com/SuhZhang/AsyncRUA）与项目主页（suhzhang.github.io/AsyncRUA/），即插即用无需重新训练底层 VLM 权重。",
+        "limitations_and_takeaways": [
+          "启发 1：将 LLM 领域的“推测执行 + 验证回滚”引入具身 Harness 层，是解决大模型推理延迟与物理连续控制矛盾的高性价比工程范式。",
+          "局限性：在高速动态碰撞或极短程精细插装阶段，超前预测与纠偏切换的时间预算仍受限于底层视觉反馈与 VLM 首字延迟。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.35234/fig_1.jpg",
+              "caption": "AsyncRUA 五轮异步调度示意：第 1 轮等待首条指令；第 2 轮超前预测命中直接无缝衔接；第 3 轮偏差在容差内实现运动中纠偏；第 4–5 轮超出容差则触发即时制动并转向或等待新指令。",
+              "alt": "AsyncRUA 推测预测、纠偏与运动融合时序机制"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.35234/fig_2.jpg",
+              "caption": "(a) 异步与同步 6 轮调度对比；(b) LIBERO-Object 实测末端速度曲线，AsyncRUA 消除了基线在推理期的归零停顿；(c) 在 LIBERO（11.47s→7.92s, 1.45×）、LIBERO-Plus（12.91s→9.51s, 1.36×）及 LIBERO-PRO（14.86s→11.59s, 1.28×）均保持甚至超越原成功率。",
+              "alt": "AsyncRUA 速度曲线与 LIBERO 系列基准耗时/成功率对比"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.35371",
+      "slug": "garlic-equivariance-begins-at-source",
+      "title": "Equivariance Begins at the Source: Characterizing Compatible Sources for Generative Robot Policies",
+      "short_title": "GARLIC：揭示源分布兼容性并构建 SE(3) 等变流匹配操作策略",
+      "published": "2026-12-21",
+      "authors": "Keqin Wang, Tao Zhong, Yulong Yang, Christine Allen-Blanchette",
+      "institutions": [
+        "普林斯顿大学 (Princeton University)"
+      ],
+      "tags": [
+        "机械臂操作",
+        "具身智能"
+      ],
+      "endorsement": "Princeton 理论+实证突破，RLBench 全任务超越 DP3/PFM/EquiBot 并完成 Franka 真机迁移",
+      "experiment_badge": "RLBench 10/50/100 示教全任务领先 | 50 条示教比肩/超越 100 条基线 | Franka 真机迁移",
+      "tldr": "在理论上证明了流匹配/扩散机器人策略即使网络层本身具备等变性，若初始源分布与观测空间不兼容，仍会以二次方规模继承源分布等变误差；据此提出 SE(3) 等变流匹配策略 GARLIC，将平移源锚定于末端执行器、旋转采自归一化 Haar 测度并采用几何代数 Transformer（GATr）。在 RLBench 全任务与示教规模下全面领先 DP3、EquiBot 等基线并成功迁移至 Franka 真机。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35371"
+      },
+      "deep_read": {
+        "motivation": "现有 SE(3) 等变生成式机器人策略通常只关注传输网络（如去噪/流匹配骨干）的群等变设计，却习惯性以世界坐标系原点为中心的高斯噪声作为源分布，忽视了源分布与观测空间的兼容性问题。",
+        "method": [
+          "源分布等变误差理论刻画：严格证明可逆等变流无法消除初始源分布的等变性破坏，以世界原点为中心的高斯源会引入随场景距离二次方增长的平移等变误差。",
+          "观测兼容的 SE(3) 源构造：将三维平移噪声源锚定在当前末端执行器位姿处（观测依赖），将三维旋转噪声源从 SO(3) 上唯一的双不变归一化 Haar 测度中采样，从而严格满足端到端 SE(3) 兼容条件。",
+          "GATr 等变流匹配传输：在兼容源基础上采用几何代数 Transformer（Geometric Algebra Transformer, GATr）执行条件流匹配速度场预测，实现高样本效率的三维空间泛化。"
+        ],
+        "experiments": [
+          "RLBench 多预算对比（开锅盖、浇花、拔充电器、取相框 4 项任务，覆盖 10 / 50 / 100 条示教）：GARLIC 在全部任务与全部示教规模下均超越非等变基线 DP3、PFM 以及等变/规范化基线 EquiBot 与 DP3-Canon。",
+          "样本效率与 OOD 泛化：在多项任务上，仅用 50 条示教训练的 GARLIC 即可持平或超越使用 100 条示教训练的非等变基线，且在空间分布偏移测试中保持最小性能衰减。",
+          "真机迁移验证：将所学的 SE(3) 等变流匹配策略直接迁移至 Franka 真实机械臂操作任务中，验证了物理硬件上的空间泛化能力。"
+        ],
+        "reproducibility": "理论推导完备，采用标准 GATr 几何代数架构与观测锚定采样策略，基于公开 RLBench 基准评测（官方源码待作者主页进一步释出）。",
+        "limitations_and_takeaways": [
+          "启发 1：做空间等变生成式策略时“起点（源分布）”与“网络（向量场）”同等重要，仅把平移噪点中心锚定到末端执行器即可消除大量空间外推失效。",
+          "局限性：论文对真机硬件测试侧重定性迁移验证，未提供像仿真那样详尽的真机分任务百分比统计表；且 GATr 几何代数计算开销高于普通 MLP/UNet。"
+        ],
+        "figures": {
+          "motivation": [
+            {
+              "src": "assets/figures/2612.35371/fig_1.jpg",
+              "caption": "源分布兼容性动机示意：若使用固定在世界原点的源分布（上），即便流网络本身等变，物体变换后的输出分布仍会产生等变误差（ρ' ≠ ρ）；将源分布锚定到物体/末端坐标系（下）方可获得严格等变策略。",
+              "alt": "固定世界原点源与锚定坐标系源的等变性对比示意图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.35371/fig_2.jpg",
+              "caption": "平面 SE(2) 测试结果：(a) 未见场景下锚定高斯源准确命中双目标而固定高斯源偏移；(b)–(c) 平移距离 r 与旋转角度 φ 增大时，锚定高斯源的等变误差全程保持为 0。",
+              "alt": "GARLIC 平面 SE(2) 平移与旋转等变误差定量探测"
+            },
+            {
+              "src": "assets/figures/2612.35371/fig_3.jpg",
+              "caption": "RLBench Unplug Charger 消融实验：完整 GARLIC 在分布内（ID 84.7%）与分布外（OOD 83.2%）间仅相差 -1.5%，而固定高斯源（OOD 31.3%）、移除 GATr（OOD 8.7%）与 DP3+数据增强（OOD 4.0%）均出现严重性能退化。",
+              "alt": "GARLIC 在 Unplug Charger 任务上的 ID 与 OOD 消融对比表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.30622",
+      "slug": "tacmimic-tactile-aware-world-model",
+      "title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+      "short_title": "TacMimic：训练期引入触觉世界模型的灵巧手零样本高难度追踪控制",
+      "published": "2026-12-18",
+      "authors": "Zhaoyang Liu, Shutong Ding, Panxin Tao, Yimiao Zhou, Jingya Wang, Ye Shi",
+      "institutions": [
+        "上海科技大学 (ShanghaiTech University)"
+      ],
+      "tags": [
+        "灵巧手",
+        "VLA/WAM/JEPA"
+      ],
+      "endorsement": "上科大团队出品，Wuji Hand 2 真机无触觉传感器零样本连续转笔 23 圈",
+      "experiment_badge": "物体中心误差 -52.5% | 轴角误差 -39.9% vs SuperMimic | Wuji Hand 2 真机连续转笔 23 圈",
+      "tldr": "针对高接触密度灵巧操作（如连续转笔）中微小指尖动作引发接触突变、导致纯视觉/状态可微世界模型梯度失效的问题，提出基于模型的强化学习框架 TacMimic：训练期在世界模型中编码手掌与手指 21 个区域的局部接触力以精确估计动作灵敏度，部署期则彻底弃用触觉传感器。相比最强 MBRL 基线 SuperMimic，中心与轴角误差分别降低 52.5% 与 39.9%，并零样本部署至 Wuji Hand 2 真机完成连续 23 圈转笔。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.30622"
+      },
+      "deep_read": {
+        "motivation": "在手掌转笔等接触频繁切换的灵巧操作中，无触觉监督的世界模型很难准确刻画微小的手指关节变化如何改变接触力和物体旋转动力学，导致基于梯度的策略优化易发散。",
+        "method": [
+          "触觉感知可微世界模型（Tactile-Aware Differentiable World Model）：将手掌与五指划分为 21 个解剖区域，利用结构化触觉编码器联合预测物体运动与局部接触力矢量。",
+          "精准动作-运动灵敏度估计：通过显式监督接触力演化，平滑接触突变带来的动力学梯度，使策略能沿可微世界模型高效反向传播优化长程跟踪轨迹。",
+          "训练-部署特权信息解耦：触觉力信号仅作为仿真训练期的特权状态（Privileged Supervision）塑造策略能力；推理部署阶段策略完全不依赖任何物理触觉传感器输入。"
+        ],
+        "experiments": [
+          "连续转笔高难度追踪评估（17 种不同初始物体位姿）：相比领先的模型基强化学习基线 SuperMimic，TacMimic 将平均物体中心位置误差降低 52.5%，平均轴向角误差降低 39.9%。",
+          "真机零样本迁移（Wuji Hand 2 20-DoF 直驱仿生灵巧手）：在真实硬件无任何触觉传感器反馈的条件下直接零样本部署，单次试验稳定完成连续 23 圈不间断转笔。"
+        ],
+        "reproducibility": "清晰定义了 21 区域触觉编码与可微世界模型训练流程，且不依赖昂贵的真机指尖触觉硬件即可复现部署效果。",
+        "limitations_and_takeaways": [
+          "启发 1：“仿真特权触觉训练 + 真机无触觉零样本部署”在成本和可靠性上极具工程价值，用世界模型把接触物理内化进了本体关节策略中。",
+          "局限性：目前重点验证了手内动态旋转（转笔）等追踪控制任务，对强外力扰动或未知易碎材质的精细力控抓握仍需真实触觉反馈。"
+        ]
+      }
+    },
+    {
+      "id": "2612.29980",
+      "slug": "interharness-agentic-humanoid-loco-manipulation",
+      "title": "InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation",
+      "short_title": "InterHarness：基于编码智能体的多样化人形灵巧移动操作数据合成引擎",
+      "published": "2026-12-18",
+      "authors": "Yufei Zhu, Runyi Yu, Yinhuai Wang, Xingyu Chen, Tao Huang, Mengyang Li, Yushi Du, Qifeng Chen, Ping Tan, Ruoli Dai, Yuexin Ma, Lei Han",
+      "institutions": [
+        "香港科技大学 (HKUST) / 港科大(广州)",
+        "上海科技大学",
+        "上海交通大学",
+        "香港大学 (HKU)",
+        "Noitom Robotics"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "灵巧手",
+        "具身智能"
+      ],
+      "endorsement": "HKUST + 上科大 + 上交大 + HKU + Noitom 联合开源 70+ 小时 G1 数据集，穿模率从 30-47% 降至 <1%",
+      "experiment_badge": "自主编写 60+ 任务 | Unitree G1 70+ 小时 (7,300+ 轨迹) | 穿模 30-47%→<1% | 漂浮 10-35%→≤1%",
+      "tldr": "针对人体动捕重定向至人形机器人极易产生手物穿模、物体悬浮和滑步的问题，构建了由编码智能体与视觉-语言裁判驱动的自动化仿真数据合成引擎 InterHarness：智能体围绕可扩展技能库编写运动学规划、物理抓取与程序化校验代码，并在 VLM 裁判反馈下无人值守迭代扩展。一周内为 Unitree G1 自动合成超 70 小时（7,300+ 次运行）高质量灵巧交互数据，将手物穿模从 30–47% 压低至 <1%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.29980",
+        "project": "https://huggingface.co/datasets/yufeizhu/InterHarness"
+      },
+      "deep_read": {
+        "motivation": "人形机器人需要海量带灵巧手接触的全身移动操作数据，但人工遥操成本极高，而直接将 GRAB、OMOMO 等人体动捕数据重定向到异构机器人手部往往造成严重穿模、物体漂浮或足部打滑。",
+        "method": [
+          "本体原生技能组合库（Embodiment-Native Skill Composition）：每个技能将代码规划的运动学参考、针对特定机械手结构物理验证的抓取、稀疏全身追踪器及可执行程序化校验绑定为可复用模块。",
+          "VLM 裁判与自修复闭环（Vision-Language Critic & Self-Correction）：视觉-语言模型审阅仿真渲染回放视频，编码智能体自动将文字批评转化为新的硬编码物理校验条件并修复程序，实现全自动大规模扩展。",
+          "跨构型与复杂场景组合扩展：随着技能库积累，复杂长程任务（如连续清扫三个房间）可直接组合已有技能与校验规则，显著降低新代码编写开销。"
+        ],
+        "experiments": [
+          "自主合成规模：编码智能体在一周内自主编写超过 60 个任务程序，覆盖 Unitree G1、H2 及 SMPL-X 形态，涵盖从单物体抓取到 190 秒跨三房间拖地等长程全身任务。",
+          "数据质量与物理保真度：在 Unitree G1 上累计产出超 70 小时、7,300+ 次经校验的全身交互数据；与基于 UMR 的传统重定向基线（GRAB/OMOMO）相比，手物穿模帧比例从 30–47% 骤降至 <1%，物体漂浮/滑脱伪影从 10–35% 降至 ≤1%。"
+        ],
+        "reproducibility": "已于 Hugging Face 开源合成数据集（huggingface.co/datasets/yufeizhu/InterHarness），包含 Unitree G1 模型、物体网格与完整全身灵巧轨迹集。",
+        "limitations_and_takeaways": [
+          "启发 1：用“Coding Agent + 物理仿真 + VLM 视觉质检转程序断言”替代脆弱的跨形态动捕重定向，能以近乎零人工成本批量生产物理无穿模的高质量全身数据。",
+          "局限性：数据主要在仿真刚体与扫描环境网格中合成，涉及柔性物体变形与复杂真实摩擦时仍需配合领域随机化与 Sim2Real 微调。"
+        ]
+      }
+    },
+    {
+      "id": "2612.16866",
+      "slug": "reveal-agentic-in-hand-visual-exploration",
+      "title": "REVEAL: Agentic In-Hand Manipulation for Visual Exploration",
+      "short_title": "REVEAL：面向视觉主动探索的 Agentic 手内灵巧操作框架",
+      "published": "2026-12-10",
+      "authors": "Jiaju Yin, Ke Zhang, Zhenhui Zhang, Lixin Xu, Heng Zhang, Jie Tan, Xiyue Dong, Menghao Yin, Renjing Xu",
+      "institutions": [
+        "香港科技大学(广州) [HKUST(GZ)]",
+        "BrainCo",
+        "卡内基梅隆大学 (CMU)"
+      ],
+      "tags": [
+        "灵巧手",
+        "Agent/Harness"
+      ],
+      "endorsement": "HKUST(GZ) + BrainCo + CMU 联合出品，Revo3 灵巧手真机实现 87.5% 目标探索呈现成功率",
+      "experiment_badge": "6 仿真物体 70.4% vs 44.2% | Revo3 灵巧手真机 4 物体 87.5% vs 66.25%",
+      "tldr": "针对自然语言指定的目标面/符号初始被手掌或手指遮挡的在手视觉探索难题，提出双层 Agentic 在手操作框架 REVEAL：上层多模态智能体根据当前视觉线索主动决策旋转方向与持续时间以寻找隐藏目标，下层由抗遮挡位姿估计器驱动的低层策略在推理延迟期间稳定维持手内持物平衡。在 6 类仿真物体达到 70.4%（基线 44.2%），并在 BrainCo Revo3 真实灵巧手上取得 87.5% 成功率。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.16866",
+        "project": "https://reveal-inhand.github.io/"
+      },
+      "deep_read": {
+        "motivation": "现有手内重定位方法大多假设目标朝向已知或始终可见，但在现实任务（如“把骰子的 6 点朝上”或寻找瓶身隐藏标签）中，目标特征往往被手指遮挡或背向相机，预设固定旋转路径极易失效。",
+        "method": [
+          "主动视觉探索智能体（High-Level Exploration Agent）：高层智能体结合历史观测与语义指令，动态规划旋转轴向与探索时长，逐步扫除盲区并在发现目标特征后下达最终呈现朝向指令。",
+          "推理延迟容错底层策略（Occlusion-Robust Low-Level Policy）：为应对大模型视觉推理耗时，底层控制策略结合抗手部遮挡的物体位姿估计器高频运行，在大模型思考空窗期保持物体稳态持握而不掉落。",
+          "闭环验证与终止判定：通过持续视觉确认确保目标符号完全进入相机可读视野且姿态稳定。"
+        ],
+        "experiments": [
+          "多物体仿真评测（6 类不同几何与表面标记物体）：REVEAL 取得 70.4% 平均任务成功率，大幅超越最强预设旋转与非智能体基线（44.2%，+26.2 pp）。",
+          "真实灵巧手硬件验证（Revo3 灵巧手平台，4 类实体物体）：在真机闭环测试中达成 87.5% 成功率，显著优于对比基线的 66.25%。"
+        ],
+        "reproducibility": "已上线项目主页（reveal-inhand.github.io）展示真机实验视频与框架细节，可结合作者开源手内旋转基础设施（如 FastWhirl）复现底层稳定控制。",
+        "limitations_and_takeaways": [
+          "启发 1：在手内操作中引入“高层主动信息采集（Active Perception）+ 低层延迟容错稳态持握”，成功打通了视觉语言推理与高频接触控制的时间尺度鸿沟。",
+          "局限性：对于无明显视觉纹理差异的纯对称物体，仅依赖外置单目/多目视觉探索难以区分朝向，需结合指尖触觉特征。"
+        ],
+        "figures": {
+          "experiments": [
+            {
+              "src": "assets/figures/2612.16866/fig_1.jpg",
+              "caption": "REVEAL 关键组件消融表：(a) 持续多轮反馈（84.6%）显著高于单次初始规划（15.4%）；(b) 实时新观测（80.0%）远胜重复首帧（22.5%）；(c)–(d) 在立方体（95.0% vs 77.5%）与球体（92.5% vs 72.5%）上自适应探索全面优于固定扫掠。",
+              "alt": "REVEAL 闭环反馈、实时观测与探索策略消融结果"
+            },
+            {
+              "src": "assets/figures/2612.16866/fig_2.jpg",
+              "caption": "6 类物体在原始映射（a）与变更映射（b）下的分任务成功率对比：REVEAL 在所有物体与两种映射设定下均显著高于规则法及微调基线（如 Ball 最高达 92% / 82%、Cube 达 80%）。",
+              "alt": "REVEAL 在 6 类物体与双映射设定下的分项成功率柱状图"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.10944",
+      "slug": "jam-joint-embedding-predictive-action-model",
+      "title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
+      "short_title": "JAM：融合世界模型与策略的极速联合嵌入预测动作模型",
+      "published": "2026-12-04",
+      "authors": "Yanxu Meng, Yibin Yan, Ya Zhang, Weidi Xie",
+      "institutions": [
+        "上海交通大学 (SJTU)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
+      "endorsement": "上海交大开源代码与 HF 权重，0.09B 轻量模型 LIBERO 98.4% 且比 π0.5 快 10.1×",
+      "experiment_badge": "LIBERO 98.4% (25.7ms/chunk, 比 π0.5 快 10.1×, 比 Fast-WAM 快 20.1×) | RoboTwin 2.0 84.64%",
+      "tldr": "提出端到端联合嵌入预测动作模型 JAM，将多视角 RGB 观测经 DINOv3 与聚合器压缩为单步单一紧凑场景 token，再由共享的因果 Transformer 在统一潜空间中同时充当世界模型（预测潜状态转移）与控制策略（生成动作块）。无需本体感觉输入、像素重建或耗时的 CEM 采样规划，0.09B 参数版本在 LIBERO 取得 98.4% 平均成功率，推理仅 25.7ms/chunk（比 π0.5 快 10.1×、比 Fast-WAM 快 20.1×），0.37B 版本在 RoboTwin 2.0 达 84.64%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.10944",
+        "project": "https://mengmouxu.github.io/Jam/",
+        "code": "https://github.com/Mengmouxu/JAM"
+      },
+      "deep_read": {
+        "motivation": "基于像素级视频生成的世界动作模型推理沉重，而传统潜空间 JEPA 世界模型往往需要与策略分离或在测试时进行高开销的采样规划（如 CEM），难以兼顾高精度与毫秒级闭环响应。",
+        "method": [
+          "单 token 多视角场景压缩：利用 DINOv3 视觉骨干与 MLP 聚合器将每个时间步的多视角 RGB 图像编码为单个紧凑状态 token，极大减轻长历史序列计算负担。",
+          "世界模型与策略合一的因果预测器：在历史观测 token 序列上运行单一因果 Transformer，联合优化潜空间未来状态转移损失与动作块回归损失，共享一套因果表征完成物理动力学推演与控制输出。",
+          "零本体感觉与零采样闭环推理：完全不依赖机器人关节本体传感输入，也无需测试时优化采样或图像解码，单次前向直接输出动作块。"
+        ],
+        "experiments": [
+          "LIBERO 全套件基准：极轻量的 0.09B 参数版 JAM 平均成功率高达 98.4%，同时平均每动作块闭环推理耗时仅 25.7 ms，速度达到 π0.5 的 10.1 倍、Fast-WAM 的 20.1 倍。",
+          "RoboTwin 2.0 复杂双臂/多视角基准：参数扩展至 0.37B 的 JAM 变体在 RoboTwin 2.0 上取得 84.64% 平均成功率，显著证明了紧凑潜空间预测器的多视角泛化能力。"
+        ],
+        "reproducibility": "已全面开源 PyTorch 训练与评测代码（github.com/Mengmouxu/JAM）、项目主页（mengmouxu.github.io/Jam/）及 Hugging Face 预训练权重，可在常规多卡工作站上高效训练部署。",
+        "limitations_and_takeaways": [
+          "启发 1：在 JEPA 范式下“单步紧凑场景 token + 世界/策略共享因果 Transformer”证明了无需重型视频生成与庞大参数量也能在标准操作基准触及 98%+ 天花板。",
+          "局限性：不输入本体关节状态的纯视觉设置在相机标定变化或自遮挡严重场景下可能受限，且在真机复杂接触力控任务上的泛化仍待进一步扩展。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.10944/fig_1.jpg",
+              "caption": "JAM 总体架构：多视角视觉特征经聚合器压缩为单步状态 token z_t，配合高维高斯正则防坍塌与像素差分运动对齐监督，输入共享因果 Predictor——接动作条件即作为世界模型预测潜空间变化率，接语言指令即作为策略通过动作头输出动作块。",
+              "alt": "JAM 联合嵌入预测动作模型架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.10944/fig_2.jpg",
+              "caption": "LIBERO 同训练预算消融表：完整 JAM 达成 98.4% 成功率，而仅动作模仿降至 88.0%、按视角分拆 token 降至 93.2%、冻结编码器降至 93.9%，验证了单 token 聚合与世界/动作联合学习的必要性。",
+              "alt": "JAM 在 LIBERO 上的架构消融实验对比表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.06836",
+      "slug": "phi-wam-control-relevant-latent-wam",
+      "title": "Φ-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
+      "short_title": "Φ-WAM：基于控制相关转移与证据门控的潜世界动作模型",
+      "published": "2026-12-04",
+      "authors": "Shuaiyang Xie, Jingyi Zhang, Yuxi Wang, He Guan, Xiuze Xia, Mingren Jia, Junyu Dong",
+      "institutions": [
+        "中国海洋大学 (OUC)",
+        "中国科学技术大学 (USTC)",
+        "Five-Ages"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
+      "endorsement": "中国海大 + 中科大开源代码与 HF 权重，LIBERO 98.5% 且真机超越 VLA-JEPA 20.0 pp",
+      "experiment_badge": "LIBERO 98.5% | LIBERO-Plus Long 零样本 55.0% | 真机多阶段操作 75.6% (+20.0 pp vs VLA-JEPA)",
+      "tldr": "指出潜空间世界动作模型若盲目预测包含背景抖动在内的全部未来表征、或无条件信任不准确的未来预测，反而会误导动作生成。提出 Φ-WAM：借助 7B VLM 骨干专门预测与控制相关的潜空间状态转移，并设计带一致性监督的残差证据门控模块（Evidence-Calibrated Action Module），在分布偏移时自动回退以当前真实观测为主导。在 LIBERO 取得 98.5%、LIBERO-Plus Long 零样本达 55.0%，真机操作达成 75.6%（领先 VLA-JEPA 20.0 个百分点）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.06836",
+        "project": "https://phi-wam.netlify.app/",
+        "code": "https://github.com/xieshuaiyang02/Phi-WAM"
+      },
+      "deep_read": {
+        "motivation": "常规潜空间世界动作模型容易把大量模型容量浪费在预测与控制无关的背景外观变化上；同时在分布外场景下，一旦世界模型产生幻觉式未来预测，强行据此解码动作会直接导致执行失败。",
+        "method": [
+          "控制相关转移潜世界模型（Control-Relevant Transition Modeling）：以 7B VLM 为骨干，过滤静态背景冗余，仅在潜空间预测与语言指令和操作对象状态变化直接相关的未来转移特征。",
+          "一致性监督残差证据门控（Consistency-Supervised Residual Gate）：保留当前真实观测作为主要控制基线路径，同时由一致性监督门控动态评估“预测未来特征”与“真实物理演化”的可信度，按需加权融合未来想象线索。",
+          "分布偏移自适应降级：当遇到未知视觉扰动导致预测不确定性升高时，门控自动降低未来特征权重，防止世界模型幻觉污染动作策略。"
+        ],
+        "experiments": [
+          "LIBERO 四大标准套件：Φ-WAM 取得 98.5% 平均成功率；在极具挑战的第三人称视角分布偏移基准 LIBERO-Plus Long 上取得 55.0% 零样本成功率。",
+          "真机多阶段接触敏感操作测试：在真实机器人平台上取得 75.6% 平均成功率，大幅超越基线 VLA-JEPA 20.0 个百分点，验证了证据门控在真实物理扰动下的稳健性。"
+        ],
+        "reproducibility": "已完整开源代码仓库（github.com/xieshuaiyang02/Phi-WAM）与 Hugging Face 模型权重（shuaiyangX/Phi-WAM-LIBERO-Long），便于直接评估与微调复现。",
+        "limitations_and_takeaways": [
+          "启发 1：“以当前观测为主路径 + 一致性门控按需注入未来世界预测”是非常优雅的防幻觉安全设计，解决了世界模型“预测不准反拖累策略”的普遍顽疾。",
+          "局限性：基于 7B VLM 骨干的整体显存占用与单步延时高于超轻量专用架构（如 JAM 0.09B），边缘端高帧率部署仍需量化或蒸馏。"
+        ],
+        "figures": {
+          "motivation": [
+            {
+              "src": "assets/figures/2612.06836/fig_1.png",
+              "caption": "Φ-WAM 总览：对比像素空间 WAM 与通用表征 WAM，Φ-WAM 聚焦控制相关潜表征并引入证据校准门控，在 LIBERO-Plus Long 分布偏移各维度（布局 77.2%、光照 74.1%、背景 91.0% 等）与真机多阶段任务上全面领先。",
+              "alt": "Φ-WAM 总览与 LIBERO-Plus Long / 真机性能概览图"
+            }
+          ],
+          "method": [
+            {
+              "src": "assets/figures/2612.06836/fig_2.png",
+              "caption": "Φ-WAM 两阶段架构：(a) 先通过阶段 1 吸收控制无关背景转移 Q_ci，再在阶段 2 学习控制相关转移表征 Q_cr；(b) VLM 预测控制相关转移规格 z_cr 驱动潜世界模型，再经证据校准门控 g_t 融合当前与未来表征输出动作。",
+              "alt": "Φ-WAM 两阶段控制相关转移学习与证据校准架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.06836/fig_3.png",
+              "caption": "Φ-WAM 真机多阶段操作实验环境（左）及复合指令“把香蕉放入红碗并把胡萝卜放到蓝盘”的 6 步连续闭环执行过程（右）。",
+              "alt": "Φ-WAM 真机实验平台与多阶段长程操作执行序列"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

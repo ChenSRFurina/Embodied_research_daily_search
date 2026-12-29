@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsyncRUA：消除 VLM 推理等待停顿的异步机器人智能体框架 | 具身智能每日精读 (2026-12-29)</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="article-wrap">
+    <div class="back-bar">
+      <a class="back-link" href="../../index.html?date=2026-12-29">← 返回 2026-12-29 每日列表</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </div>
+
+    <header class="article-hero">
+      <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+      <h1>AsyncRUA：消除 VLM 推理等待停顿的异步机器人智能体框架</h1>
+      <p class="en-title">Keep Moving, Robot</p>
+      <div class="meta-list">
+        <div><strong>arXiv / ID：</strong>2612.35234（发布时间：2026-12-21）</div>
+        <div><strong>作者：</strong>Shihua Zhang, Zhenxiong Tan, Shizun Wang, Qiuhong Shen, Xinchao Wang</div>
+        <div><strong>机构：</strong>新加坡国立大学 (NUS)</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge-endorse">🏛 背书：NUS 团队开源 SuhZhang/AsyncRUA，无需重训即令 LIBERO 提速 1.25× 并保持 92.0% 成功率</div>
+        <div class="badge-exp">🧪 实验亮点：LIBERO 耗时 15.80s→12.65s (1.25× 提速, 92.0% 成功率) | 86.7% 动作零等待启动</div>
+      </div>
+      <div class="link-bar"><a class="link-chip" href="https://arxiv.org/abs/2612.35234" target="_blank" rel="noopener">📄 arXiv 原文</a><a class="link-chip" href="https://suhzhang.github.io/AsyncRUA/" target="_blank" rel="noopener">🌐 项目主页</a><a class="link-chip" href="https://github.com/SuhZhang/AsyncRUA" target="_blank" rel="noopener">💻 开源代码</a></div>
+    </header>
+
+    <section class="section-card">
+      <h2>一句话总结（TL;DR）</h2>
+      <p>针对原生 VLM 驱动的 Robot-Use Agent（RUA）在每步执行后必须停机等待大模型解码下一条末端指令、导致“走走停停”的痛点，提出无需重训的异步执行框架 AsyncRUA：通过推测预测（Speculative Forecasting）、基于最新观测的指令纠偏（Command Correction）以及无缝运动融合（Motion Blending），使机械臂 86.7% 的动作转换实现零初始等待，在 LIBERO 系列基准保持 92.0% 成功率的同时实现 1.25× 加速。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 核心问题与动机</h2>
+      <p>原生基于视觉-语言模型（VLM）的 Robot-Use Agent 通常采用同步阻塞式“执行-停顿-推理”闭环，等待数秒级 VLM 解码会切断机械臂运动连续性，拉长任务耗时并破坏动态衔接。</p>
+      
+    </section>
+
+    <section class="section-card">
+      <h2>2. 方法架构与关键创新</h2>
+      <ul><li>推测预测（Speculative Forecasting）：在机械臂执行当前末端位姿指令的同时，VLM 后台并行超前草拟下一条指令，将大模型推理延迟掩盖在物理运动窗口中。</li><li>指令纠偏（Command Correction）：借鉴大语言模型推测解码校验思想，利用运动过程中新抵达的实时视觉观测，在偏差出现时动态修正超前预测的指令。</li><li>运动融合（Motion Blending）：当连续两段预测轨迹方向基本对齐时提前切换目标位姿，避免机械臂在每个路标点强制减速归零，输出连续平滑轨迹。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.35234/fig_1.jpg', 'AsyncRUA 五轮异步调度示意：第 1 轮等待首条指令；第 2 轮超前预测命中直接无缝衔接；第 3 轮偏差在容差内实现运动中纠偏；第 4–5 轮超出容差则触发即时制动并转向或等待新指令。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.35234/fig_1.jpg" alt="AsyncRUA 推测预测、纠偏与运动融合时序机制" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>AsyncRUA 五轮异步调度示意：第 1 轮等待首条指令；第 2 轮超前预测命中直接无缝衔接；第 3 轮偏差在容差内实现运动中纠偏；第 4–5 轮超出容差则触发即时制动并转向或等待新指令。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 实验设置与核心定量结果</h2>
+      <ul><li>LIBERO 标准基准：平均单回合任务耗时从同步基线的 15.80 秒降至 12.65 秒（1.25× 提速），同时完整保持 92.0% 的任务成功率；在 80% 成功率阈值设定下完成时间从 15.46 秒降至 10.86 秒。</li><li>分布外鲁棒性扩展（LIBERO-Plus 与 LIBERO-PRO）：LIBERO-Plus 平均回合耗时从 16.90 秒缩短至 13.55 秒（同样保持 1.25× 加速比）；LIBERO-PRO 回合耗时从 20.70 秒缩短至 16.70 秒。</li><li>调度流水线效率剖析：统计表明 86.7% 的运动切换在零初始等待下直接启动，84.9% 的切换全程无空闲等待。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.35234/fig_2.jpg', '(a) 异步与同步 6 轮调度对比；(b) LIBERO-Object 实测末端速度曲线，AsyncRUA 消除了基线在推理期的归零停顿；(c) 在 LIBERO（11.47s→7.92s, 1.45×）、LIBERO-Plus（12.91s→9.51s, 1.36×）及 LIBERO-PRO（14.86s→11.59s, 1.28×）均保持甚至超越原成功率。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.35234/fig_2.jpg" alt="AsyncRUA 速度曲线与 LIBERO 系列基准耗时/成功率对比" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>(a) 异步与同步 6 轮调度对比；(b) LIBERO-Object 实测末端速度曲线，AsyncRUA 消除了基线在推理期的归零停顿；(c) 在 LIBERO（11.47s→7.92s, 1.45×）、LIBERO-Plus（12.91s→9.51s, 1.36×）及 LIBERO-PRO（14.86s→11.59s, 1.28×）均保持甚至超越原成功率。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 开源代码与复现要点</h2>
+      <p>已正式开源 GitHub 代码仓库（github.com/SuhZhang/AsyncRUA）与项目主页（suhzhang.github.io/AsyncRUA/），即插即用无需重新训练底层 VLM 权重。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>5. 局限性与研究启发</h2>
+      <ul><li>启发 1：将 LLM 领域的“推测执行 + 验证回滚”引入具身 Harness 层，是解决大模型推理延迟与物理连续控制矛盾的高性价比工程范式。</li><li>局限性：在高速动态碰撞或极短程精细插装阶段，超前预测与纠偏切换的时间预算仍受限于底层视觉反馈与 VLM 首字延迟。</li></ul>
+    </section>
+
+    <nav class="pager">
+      <a href="simon-agentic-self-improving-humanoid-motion.html">← 上一篇：SIMON：面向人形机器人的 Agentic 自改进全身运动合成</a>
+      <a href="garlic-equivariance-begins-at-source.html">下一篇：GARLIC：揭示源分布兼容性并构建 SE(3) 等变流匹配操作策略 →</a>
+    </nav>
+  </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

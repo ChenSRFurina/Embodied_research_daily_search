@@ -1,11 +1,60 @@
 {
   "days": [
+    "2026-12-29",
     "2026-12-28",
     "2026-12-27",
     "2026-12-26",
     "2026-12-25"
   ],
   "papers": [
+    {
+      "id": "2612.35514",
+      "slug": "simon-agentic-self-improving-humanoid-motion",
+      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.35234",
+      "slug": "asyncrua-keep-moving-robot",
+      "title": "Keep Moving, Robot",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.35371",
+      "slug": "garlic-equivariance-begins-at-source",
+      "title": "Equivariance Begins at the Source: Characterizing Compatible Sources for Generative Robot Policies",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.30622",
+      "slug": "tacmimic-tactile-aware-world-model",
+      "title": "TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.29980",
+      "slug": "interharness-agentic-humanoid-loco-manipulation",
+      "title": "InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.16866",
+      "slug": "reveal-agentic-in-hand-visual-exploration",
+      "title": "REVEAL: Agentic In-Hand Manipulation for Visual Exploration",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.10944",
+      "slug": "jam-joint-embedding-predictive-action-model",
+      "title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "2612.06836",
+      "slug": "phi-wam-control-relevant-latent-wam",
+      "title": "Φ-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
+      "date": "2026-12-29"
+    },
     {
       "id": "2612.41454",
       "slug": "wam-beats-vla-controlled-comparison",

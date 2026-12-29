@@ -490,7 +490,7 @@ a:hover { text-decoration: underline; }
     <header class="topbar">
       <div class="brand">
         <h1>🤖 具身智能每日精选 · Embodied AI Daily</h1>
-        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 4 天 · 39 篇）</p>
+        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 5 天 · 47 篇）</p>
       </div>
       <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
     </header>
@@ -498,7 +498,7 @@ a:hover { text-decoration: underline; }
     <section class="controls">
       <div class="control-row" id="date-bar">
         <span class="control-label">日期：</span>
-        <button class="pill active" data-date="2026-12-28">2026-12-28 (8)</button><button class="pill" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
+        <button class="pill active" data-date="2026-12-29">2026-12-29 (8)</button><button class="pill" data-date="2026-12-28">2026-12-28 (8)</button><button class="pill" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
       </div>
       <div class="control-row" id="tag-bar">
         <span class="control-label">方向：</span>
@@ -511,6 +511,142 @@ a:hover { text-decoration: underline; }
 
     <main id="content">
       
+    <section class="day-section" data-section-date="2026-12-29">
+      <div class="day-header">
+        <h2 class="day-title">📅 2026-12-29 精选论文与项目</h2>
+        <span class="day-count">共 8 篇</span>
+      </div>
+      <div class="day-summary"><strong>今日导读：</strong>本日精选 8 篇兼具严格基准评测/真机验证与顶尖高校/实验室背书的具身智能前沿论文与开源工作，全面覆盖五大方向：UIUC、Amazon FAR 与斯坦福开源的人形全身自改进运动代码生成智能体（SIMON，1,856 场景 98.4% + 真机 53/60）；NUS 开源的消除 VLM 推理停顿的异步具身控制框架（AsyncRUA，提速 1.25× 且保持 92.0% 成功率）；普林斯顿从源分布兼容性切入的 SE(3) 等变流匹配操作策略（GARLIC，RLBench + Franka 真机）；上海科大仅在训练期引入触觉微分世界模型的灵巧手零样本转笔（TacMimic，Wuji Hand 2 连续 23 圈零样本真机）；港科大/上海科大/上交大/港大等联合打造的编码智能体大规模人形灵巧交互合成系统（InterHarness，Unitree G1 70+ 小时数据且穿模降至 &lt;1%）；港科大(广州)/BrainCo/CMU 的视觉探索在手灵巧重定向智能体（REVEAL，Revo3 真机 87.5%）；上交大开源的极速联合嵌入预测动作模型（JAM，LIBERO 98.4% 且比 π0.5 快 10.1×）；以及中国海大与中科大开源的控制相关转移潜世界动作模型（Φ-WAM，LIBERO 98.5% + 真机 75.6%）。</div>
+      <div class="grid">
+      <article class="card" data-tags="Agent/Harness|具身智能" data-search="do as simon says: agentic self-improving motion synthesis for humanoid robots simon：面向人形机器人的 agentic 自改进全身运动合成 runpei dong, xialin he, saurabh gupta, c. karen liu 伊利诺伊大学厄巴纳-香槟分校 (uiuc) amazon frontier ai &amp; robotics (amazon far) 斯坦福大学 (stanford university) 提出无需更新神经网络权重、纯靠可执行代码生成与语言递归自改进的人形机器人学习框架 simon：智能体编写 50 hz 全身运动程序并由里程计感知全局追踪器 hero-s 进行物理验证，通过比对运动学参考与真实回放诊断动力学失配，将反思与工具沉淀为可迁移上下文记忆。在 1,856 个零先验场景中单组即解决 98.4%，并在 simple 达到 89/90、真机 sim2real 达成 53/60 成功。 uiuc + amazon far + stanford 联合开源 amazon-far/simon-agent，1,856 场景 98.4% + 真机 53/60 1,856 仿真场景 98.4% | simple 89/90 | humanoiddojo 48.3% vs 30.8% | 真机 sim2real 53/60 agent/harness 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/simon-agentic-self-improving-humanoid-motion.html">SIMON：面向人形机器人的 Agentic 自改进全身运动合成</a></h3>
+          <p class="card-title-en">Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UIUC + Amazon FAR + Stanford 联合开源 amazon-far/SIMON-Agent，1,856 场景 98.4% + 真机 53/60</div>
+            <div class="badge-exp">🧪 1,856 仿真场景 98.4% | SIMPLE 89/90 | HumanoidDojo 48.3% vs 30.8% | 真机 Sim2Real 53/60</div>
+          </div>
+          <p class="card-tldr">提出无需更新神经网络权重、纯靠可执行代码生成与语言递归自改进的人形机器人学习框架 SIMON：智能体编写 50 Hz 全身运动程序并由里程计感知全局追踪器 HERO-S 进行物理验证，通过比对运动学参考与真实回放诊断动力学失配，将反思与工具沉淀为可迁移上下文记忆。在 1,856 个零先验场景中单组即解决 98.4%，并在 SIMPLE 达到 89/90、真机 Sim2Real 达成 53/60 成功。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.35514" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/amazon-far/SIMON-Agent" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-29/simon-agentic-self-improving-humanoid-motion.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|机械臂操作|具身智能" data-search="keep moving, robot asyncrua：消除 vlm 推理等待停顿的异步机器人智能体框架 shihua zhang, zhenxiong tan, shizun wang, qiuhong shen, xinchao wang 新加坡国立大学 (nus) 针对原生 vlm 驱动的 robot-use agent（rua）在每步执行后必须停机等待大模型解码下一条末端指令、导致“走走停停”的痛点，提出无需重训的异步执行框架 asyncrua：通过推测预测（speculative forecasting）、基于最新观测的指令纠偏（command correction）以及无缝运动融合（motion blending），使机械臂 86.7% 的动作转换实现零初始等待，在 libero 系列基准保持 92.0% 成功率的同时实现 1.25× 加速。 nus 团队开源 suhzhang/asyncrua，无需重训即令 libero 提速 1.25× 并保持 92.0% 成功率 libero 耗时 15.80s→12.65s (1.25× 提速, 92.0% 成功率) | 86.7% 动作零等待启动 agent/harness 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/asyncrua-keep-moving-robot.html">AsyncRUA：消除 VLM 推理等待停顿的异步机器人智能体框架</a></h3>
+          <p class="card-title-en">Keep Moving, Robot</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 NUS 团队开源 SuhZhang/AsyncRUA，无需重训即令 LIBERO 提速 1.25× 并保持 92.0% 成功率</div>
+            <div class="badge-exp">🧪 LIBERO 耗时 15.80s→12.65s (1.25× 提速, 92.0% 成功率) | 86.7% 动作零等待启动</div>
+          </div>
+          <p class="card-tldr">针对原生 VLM 驱动的 Robot-Use Agent（RUA）在每步执行后必须停机等待大模型解码下一条末端指令、导致“走走停停”的痛点，提出无需重训的异步执行框架 AsyncRUA：通过推测预测（Speculative Forecasting）、基于最新观测的指令纠偏（Command Correction）以及无缝运动融合（Motion Blending），使机械臂 86.7% 的动作转换实现零初始等待，在 LIBERO 系列基准保持 92.0% 成功率的同时实现 1.25× 加速。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.35234" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/SuhZhang/AsyncRUA" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-29/asyncrua-keep-moving-robot.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="机械臂操作|具身智能" data-search="equivariance begins at the source: characterizing compatible sources for generative robot policies garlic：揭示源分布兼容性并构建 se(3) 等变流匹配操作策略 keqin wang, tao zhong, yulong yang, christine allen-blanchette 普林斯顿大学 (princeton university) 在理论上证明了流匹配/扩散机器人策略即使网络层本身具备等变性，若初始源分布与观测空间不兼容，仍会以二次方规模继承源分布等变误差；据此提出 se(3) 等变流匹配策略 garlic，将平移源锚定于末端执行器、旋转采自归一化 haar 测度并采用几何代数 transformer（gatr）。在 rlbench 全任务与示教规模下全面领先 dp3、equibot 等基线并成功迁移至 franka 真机。 princeton 理论+实证突破，rlbench 全任务超越 dp3/pfm/equibot 并完成 franka 真机迁移 rlbench 10/50/100 示教全任务领先 | 50 条示教比肩/超越 100 条基线 | franka 真机迁移 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">机械臂操作</span><span class="tag">具身智能</span><span class="tag tag-fig">🖼 3 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/garlic-equivariance-begins-at-source.html">GARLIC：揭示源分布兼容性并构建 SE(3) 等变流匹配操作策略</a></h3>
+          <p class="card-title-en">Equivariance Begins at the Source: Characterizing Compatible Sources for Generative Robot Policies</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 Princeton 理论+实证突破，RLBench 全任务超越 DP3/PFM/EquiBot 并完成 Franka 真机迁移</div>
+            <div class="badge-exp">🧪 RLBench 10/50/100 示教全任务领先 | 50 条示教比肩/超越 100 条基线 | Franka 真机迁移</div>
+          </div>
+          <p class="card-tldr">在理论上证明了流匹配/扩散机器人策略即使网络层本身具备等变性，若初始源分布与观测空间不兼容，仍会以二次方规模继承源分布等变误差；据此提出 SE(3) 等变流匹配策略 GARLIC，将平移源锚定于末端执行器、旋转采自归一化 Haar 测度并采用几何代数 Transformer（GATr）。在 RLBench 全任务与示教规模下全面领先 DP3、EquiBot 等基线并成功迁移至 Franka 真机。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.35371" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-29/garlic-equivariance-begins-at-source.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|VLA/WAM/JEPA" data-search="tacmimic: tactile-aware world model is all you need for dexterous hand-object tracking control tacmimic：训练期引入触觉世界模型的灵巧手零样本高难度追踪控制 zhaoyang liu, shutong ding, panxin tao, yimiao zhou, jingya wang, ye shi 上海科技大学 (shanghaitech university) 针对高接触密度灵巧操作（如连续转笔）中微小指尖动作引发接触突变、导致纯视觉/状态可微世界模型梯度失效的问题，提出基于模型的强化学习框架 tacmimic：训练期在世界模型中编码手掌与手指 21 个区域的局部接触力以精确估计动作灵敏度，部署期则彻底弃用触觉传感器。相比最强 mbrl 基线 supermimic，中心与轴角误差分别降低 52.5% 与 39.9%，并零样本部署至 wuji hand 2 真机完成连续 23 圈转笔。 上科大团队出品，wuji hand 2 真机无触觉传感器零样本连续转笔 23 圈 物体中心误差 -52.5% | 轴角误差 -39.9% vs supermimic | wuji hand 2 真机连续转笔 23 圈 灵巧手 vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">VLA/WAM/JEPA</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/tacmimic-tactile-aware-world-model.html">TacMimic：训练期引入触觉世界模型的灵巧手零样本高难度追踪控制</a></h3>
+          <p class="card-title-en">TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 上科大团队出品，Wuji Hand 2 真机无触觉传感器零样本连续转笔 23 圈</div>
+            <div class="badge-exp">🧪 物体中心误差 -52.5% | 轴角误差 -39.9% vs SuperMimic | Wuji Hand 2 真机连续转笔 23 圈</div>
+          </div>
+          <p class="card-tldr">针对高接触密度灵巧操作（如连续转笔）中微小指尖动作引发接触突变、导致纯视觉/状态可微世界模型梯度失效的问题，提出基于模型的强化学习框架 TacMimic：训练期在世界模型中编码手掌与手指 21 个区域的局部接触力以精确估计动作灵敏度，部署期则彻底弃用触觉传感器。相比最强 MBRL 基线 SuperMimic，中心与轴角误差分别降低 52.5% 与 39.9%，并零样本部署至 Wuji Hand 2 真机完成连续 23 圈转笔。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.30622" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-29/tacmimic-tactile-aware-world-model.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|灵巧手|具身智能" data-search="interharness: agentic synthesis of diverse dexterous humanoid loco-manipulation interharness：基于编码智能体的多样化人形灵巧移动操作数据合成引擎 yufei zhu, runyi yu, yinhuai wang, xingyu chen, tao huang, mengyang li, yushi du, qifeng chen, ping tan, ruoli dai, yuexin ma, lei han 香港科技大学 (hkust) / 港科大(广州) 上海科技大学 上海交通大学 香港大学 (hku) noitom robotics 针对人体动捕重定向至人形机器人极易产生手物穿模、物体悬浮和滑步的问题，构建了由编码智能体与视觉-语言裁判驱动的自动化仿真数据合成引擎 interharness：智能体围绕可扩展技能库编写运动学规划、物理抓取与程序化校验代码，并在 vlm 裁判反馈下无人值守迭代扩展。一周内为 unitree g1 自动合成超 70 小时（7,300+ 次运行）高质量灵巧交互数据，将手物穿模从 30–47% 压低至 &lt;1%。 hkust + 上科大 + 上交大 + hku + noitom 联合开源 70+ 小时 g1 数据集，穿模率从 30-47% 降至 &lt;1% 自主编写 60+ 任务 | unitree g1 70+ 小时 (7,300+ 轨迹) | 穿模 30-47%→&lt;1% | 漂浮 10-35%→≤1% agent/harness 灵巧手 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">灵巧手</span><span class="tag">具身智能</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/interharness-agentic-humanoid-loco-manipulation.html">InterHarness：基于编码智能体的多样化人形灵巧移动操作数据合成引擎</a></h3>
+          <p class="card-title-en">InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 HKUST + 上科大 + 上交大 + HKU + Noitom 联合开源 70+ 小时 G1 数据集，穿模率从 30-47% 降至 &lt;1%</div>
+            <div class="badge-exp">🧪 自主编写 60+ 任务 | Unitree G1 70+ 小时 (7,300+ 轨迹) | 穿模 30-47%→&lt;1% | 漂浮 10-35%→≤1%</div>
+          </div>
+          <p class="card-tldr">针对人体动捕重定向至人形机器人极易产生手物穿模、物体悬浮和滑步的问题，构建了由编码智能体与视觉-语言裁判驱动的自动化仿真数据合成引擎 InterHarness：智能体围绕可扩展技能库编写运动学规划、物理抓取与程序化校验代码，并在 VLM 裁判反馈下无人值守迭代扩展。一周内为 Unitree G1 自动合成超 70 小时（7,300+ 次运行）高质量灵巧交互数据，将手物穿模从 30–47% 压低至 &lt;1%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.29980" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-29/interharness-agentic-humanoid-loco-manipulation.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|Agent/Harness" data-search="reveal: agentic in-hand manipulation for visual exploration reveal：面向视觉主动探索的 agentic 手内灵巧操作框架 jiaju yin, ke zhang, zhenhui zhang, lixin xu, heng zhang, jie tan, xiyue dong, menghao yin, renjing xu 香港科技大学(广州) [hkust(gz)] brainco 卡内基梅隆大学 (cmu) 针对自然语言指定的目标面/符号初始被手掌或手指遮挡的在手视觉探索难题，提出双层 agentic 在手操作框架 reveal：上层多模态智能体根据当前视觉线索主动决策旋转方向与持续时间以寻找隐藏目标，下层由抗遮挡位姿估计器驱动的低层策略在推理延迟期间稳定维持手内持物平衡。在 6 类仿真物体达到 70.4%（基线 44.2%），并在 brainco revo3 真实灵巧手上取得 87.5% 成功率。 hkust(gz) + brainco + cmu 联合出品，revo3 灵巧手真机实现 87.5% 目标探索呈现成功率 6 仿真物体 70.4% vs 44.2% | revo3 灵巧手真机 4 物体 87.5% vs 66.25% 灵巧手 agent/harness">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">Agent/Harness</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/reveal-agentic-in-hand-visual-exploration.html">REVEAL：面向视觉主动探索的 Agentic 手内灵巧操作框架</a></h3>
+          <p class="card-title-en">REVEAL: Agentic In-Hand Manipulation for Visual Exploration</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 HKUST(GZ) + BrainCo + CMU 联合出品，Revo3 灵巧手真机实现 87.5% 目标探索呈现成功率</div>
+            <div class="badge-exp">🧪 6 仿真物体 70.4% vs 44.2% | Revo3 灵巧手真机 4 物体 87.5% vs 66.25%</div>
+          </div>
+          <p class="card-tldr">针对自然语言指定的目标面/符号初始被手掌或手指遮挡的在手视觉探索难题，提出双层 Agentic 在手操作框架 REVEAL：上层多模态智能体根据当前视觉线索主动决策旋转方向与持续时间以寻找隐藏目标，下层由抗遮挡位姿估计器驱动的低层策略在推理延迟期间稳定维持手内持物平衡。在 6 类仿真物体达到 70.4%（基线 44.2%），并在 BrainCo Revo3 真实灵巧手上取得 87.5% 成功率。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.16866" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-29/reveal-agentic-in-hand-visual-exploration.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="jam: a joint-embedding predictive action model for visual robot control jam：融合世界模型与策略的极速联合嵌入预测动作模型 yanxu meng, yibin yan, ya zhang, weidi xie 上海交通大学 (sjtu) 提出端到端联合嵌入预测动作模型 jam，将多视角 rgb 观测经 dinov3 与聚合器压缩为单步单一紧凑场景 token，再由共享的因果 transformer 在统一潜空间中同时充当世界模型（预测潜状态转移）与控制策略（生成动作块）。无需本体感觉输入、像素重建或耗时的 cem 采样规划，0.09b 参数版本在 libero 取得 98.4% 平均成功率，推理仅 25.7ms/chunk（比 π0.5 快 10.1×、比 fast-wam 快 20.1×），0.37b 版本在 robotwin 2.0 达 84.64%。 上海交大开源代码与 hf 权重，0.09b 轻量模型 libero 98.4% 且比 π0.5 快 10.1× libero 98.4% (25.7ms/chunk, 比 π0.5 快 10.1×, 比 fast-wam 快 20.1×) | robotwin 2.0 84.64% vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/jam-joint-embedding-predictive-action-model.html">JAM：融合世界模型与策略的极速联合嵌入预测动作模型</a></h3>
+          <p class="card-title-en">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 上海交大开源代码与 HF 权重，0.09B 轻量模型 LIBERO 98.4% 且比 π0.5 快 10.1×</div>
+            <div class="badge-exp">🧪 LIBERO 98.4% (25.7ms/chunk, 比 π0.5 快 10.1×, 比 Fast-WAM 快 20.1×) | RoboTwin 2.0 84.64%</div>
+          </div>
+          <p class="card-tldr">提出端到端联合嵌入预测动作模型 JAM，将多视角 RGB 观测经 DINOv3 与聚合器压缩为单步单一紧凑场景 token，再由共享的因果 Transformer 在统一潜空间中同时充当世界模型（预测潜状态转移）与控制策略（生成动作块）。无需本体感觉输入、像素重建或耗时的 CEM 采样规划，0.09B 参数版本在 LIBERO 取得 98.4% 平均成功率，推理仅 25.7ms/chunk（比 π0.5 快 10.1×、比 Fast-WAM 快 20.1×），0.37B 版本在 RoboTwin 2.0 达 84.64%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.10944" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/Mengmouxu/JAM" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-29/jam-joint-embedding-predictive-action-model.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="φ-wam: a latent world action model conditioned on control-relevant transitions for vision-language manipulation φ-wam：基于控制相关转移与证据门控的潜世界动作模型 shuaiyang xie, jingyi zhang, yuxi wang, he guan, xiuze xia, mingren jia, junyu dong 中国海洋大学 (ouc) 中国科学技术大学 (ustc) five-ages 指出潜空间世界动作模型若盲目预测包含背景抖动在内的全部未来表征、或无条件信任不准确的未来预测，反而会误导动作生成。提出 φ-wam：借助 7b vlm 骨干专门预测与控制相关的潜空间状态转移，并设计带一致性监督的残差证据门控模块（evidence-calibrated action module），在分布偏移时自动回退以当前真实观测为主导。在 libero 取得 98.5%、libero-plus long 零样本达 55.0%，真机操作达成 75.6%（领先 vla-jepa 20.0 个百分点）。 中国海大 + 中科大开源代码与 hf 权重，libero 98.5% 且真机超越 vla-jepa 20.0 pp libero 98.5% | libero-plus long 零样本 55.0% | 真机多阶段操作 75.6% (+20.0 pp vs vla-jepa) vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag tag-fig">🖼 3 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-29/phi-wam-control-relevant-latent-wam.html">Φ-WAM：基于控制相关转移与证据门控的潜世界动作模型</a></h3>
+          <p class="card-title-en">Φ-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 中国海大 + 中科大开源代码与 HF 权重，LIBERO 98.5% 且真机超越 VLA-JEPA 20.0 pp</div>
+            <div class="badge-exp">🧪 LIBERO 98.5% | LIBERO-Plus Long 零样本 55.0% | 真机多阶段操作 75.6% (+20.0 pp vs VLA-JEPA)</div>
+          </div>
+          <p class="card-tldr">指出潜空间世界动作模型若盲目预测包含背景抖动在内的全部未来表征、或无条件信任不准确的未来预测，反而会误导动作生成。提出 Φ-WAM：借助 7B VLM 骨干专门预测与控制相关的潜空间状态转移，并设计带一致性监督的残差证据门控模块（Evidence-Calibrated Action Module），在分布偏移时自动回退以当前真实观测为主导。在 LIBERO 取得 98.5%、LIBERO-Plus Long 零样本达 55.0%，真机操作达成 75.6%（领先 VLA-JEPA 20.0 个百分点）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.06836" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/xieshuaiyang02/Phi-WAM" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-29/phi-wam-control-relevant-latent-wam.html">进入精读 →</a>
+        </div>
+      </article></div>
+    </section>
     <section class="day-section" data-section-date="2026-12-28">
       <div class="day-header">
         <h2 class="day-title">📅 2026-12-28 精选论文与项目</h2>
@@ -1174,7 +1310,7 @@ a:hover { text-decoration: underline; }
   <script>
     (function() {
       const params = new URLSearchParams(window.location.search);
-      let activeDate = params.get('date') || '2026-12-28';
+      let activeDate = params.get('date') || '2026-12-29';
       let activeTag = 'ALL';
       let query = '';
 
@@ -1185,7 +1321,7 @@ a:hover { text-decoration: underline; }
       const emptyEl = document.getElementById('empty-state');
 
       if (!dateBtns.some(b => b.dataset.date === activeDate)) {
-        activeDate = '2026-12-28';
+        activeDate = '2026-12-29';
       }
 
       function applyFilters() {
