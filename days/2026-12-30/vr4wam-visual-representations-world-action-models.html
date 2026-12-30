@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VR4WAM：世界动作模型视觉表征百模型受控研究与 Feature Forcing 范式 | 具身智能每日精读 (2026-12-30)</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="article-wrap">
+    <div class="back-bar">
+      <a class="back-link" href="../../index.html?date=2026-12-30">← 返回 2026-12-30 每日列表</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </div>
+
+    <header class="article-hero">
+      <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span></div>
+      <h1>VR4WAM：世界动作模型视觉表征百模型受控研究与 Feature Forcing 范式</h1>
+      <p class="en-title">Exploring Visual Representations for World-Action Models</p>
+      <div class="meta-list">
+        <div><strong>arXiv / ID：</strong>2612.12528（发布时间：2026-12-08）</div>
+        <div><strong>作者：</strong>Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu, Jiayi Zhang, Yongkun Wen, Kecheng Zheng, Yinghao Xu</div>
+        <div><strong>机构：</strong>香港科技大学 (HKUST) · 南京大学 · 诺丁汉大学 · 蚂蚁集团 Robbyant</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge-endorse">🏛 背书：HKUST + 南大 + 蚂蚁 Robbyant 开源 robbyant-research/VR4WAM，100+ 从头训练对比 + 2.4 万小时双臂预训练</div>
+        <div class="badge-exp">🧪 实验亮点：RoboTwin 2.0 95.01% (C2R 77.45%) | LIBERO-Plus 87.3% | 6 项真机双臂均值 85.8%</div>
+      </div>
+      <div class="link-bar"><a class="link-chip" href="https://arxiv.org/abs/2612.12528" target="_blank" rel="noopener">📄 arXiv 原文</a><a class="link-chip" href="https://github.com/robbyant-research/VR4WAM" target="_blank" rel="noopener">💻 开源代码</a></div>
+    </header>
+
+    <section class="section-card">
+      <h2>一句话总结（TL;DR）</h2>
+      <p>针对世界动作模型（WAM）究竟应使用“视频重建隐空间（VAE）”还是“预训练语义/几何表征空间（DINOv3 / SigLIP 2 / V-JEPA 2.1 / VGGT-Ω）”的根本争议，在统一架构下从头训练超过 100 个 WAM 开展严格受控实验并开源；得出“表征隐空间在分布外泛化上显著优于像素重建隐空间”的核心结论，进而提出将辅助表征作为训练监督目标的 Feature Forcing / Foresight Forcing 范式，并基于约 24,000 小时双臂数据预训练规模化验证，在 RoboTwin 2.0 达 95.01%、LIBERO-Plus 74.7%→87.3%，6 项真机双臂任务均分达 85.8%。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 核心问题与动机</h2>
+      <p>现有世界动作模型流派众多，有的直接预测像素扩散 VAE 隐变量（如 Wan2.2 VAE、FLUX.2 AE），有的基于语义或时空表征（DINOv3、SigLIP 2、V-JEPA 2.1），但此前缺乏在完全相同骨干与训练预算下的横向对照，导致行业对 WAM 视觉状态空间选型缺乏共识。</p>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.12528/fig_1.jpg', '六类视觉状态空间的系统受控基准对比（左：预训练动作损失随算力演化；右：RoboTwin C2C、随机化迁移 C2R 与 LIBERO-Plus 成功率）：两类像素重建隐空间（Wan VAE 与 FLUX.2 AE）在分布外 C2R 均跌至仅 1.0%，而四类预训练表征空间（SigLIP 2 / DINOv3 / VGGT-Ω / V-JEPA 2.1）显著抗干扰（6.1%–22.2%），揭示表征优于重建的核心动机。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.12528/fig_1.jpg" alt="VR4WAM 六类视觉空间动作损失与分布外泛化对比图" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>六类视觉状态空间的系统受控基准对比（左：预训练动作损失随算力演化；右：RoboTwin C2C、随机化迁移 C2R 与 LIBERO-Plus 成功率）：两类像素重建隐空间（Wan VAE 与 FLUX.2 AE）在分布外 C2R 均跌至仅 1.0%，而四类预训练表征空间（SigLIP 2 / DINOv3 / VGGT-Ω / V-JEPA 2.1）显著抗干扰（6.1%–22.2%），揭示表征优于重建的核心动机。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>2. 方法架构与关键创新</h2>
+      <ul><li>100+ 模型全控制变量对比实验：在同一 WAM 架构下系统评测两大单空间阵营——重建隐空间（Wan2.2 VAE, FLUX.2 AE）与预训练表征空间（DINOv3, SigLIP 2, V-JEPA 2.1, VGGT-Ω），以及双空间耦合策略（输入融合、联合注意力、多专家、REPA 与 Feature Forcing）。</li><li>表征优于重建 &amp; Feature Forcing 范式：发现将第二视觉表征（如 DINOv3 / 时空几何表征）作为辅助预测对齐目标（Feature Forcing / Foresight Forcing），显著优于将其直接拼接为输入特征。</li><li>24,000 小时大规模双臂预训练（R²-WAM / F²）：依托 AgiBot World 等海量双臂机器人数据进行规模化预训练，验证配方在跨任务与真机上的上限。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.12528/fig_3.jpg', '双视觉空间耦合范式分类与超参调优：(上) 将五种耦合策略按第二空间角色划分为“训练对齐目标（REPA、Feature Forcing）”与“条件输入（Fusion、Joint Attention、Multi-expert）”；(下) Wan VAE + DINOv3 的 2 万步调参消融筛选出最优 Feature Forcing 配置。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.12528/fig_3.jpg" alt="VR4WAM 五类双视觉空间耦合机制与超参消融图" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>双视觉空间耦合范式分类与超参调优：(上) 将五种耦合策略按第二空间角色划分为“训练对齐目标（REPA、Feature Forcing）”与“条件输入（Fusion、Joint Attention、Multi-expert）”；(下) Wan VAE + DINOv3 的 2 万步调参消融筛选出最优 Feature Forcing 配置。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 实验设置与核心定量结果</h2>
+      <ul><li>RoboTwin 2.0 双臂操作基准：Foresight Forcing（F²）在 RoboTwin 2.0 Full 取得 95.01% 平均成功率，在 Clean-to-Random（C2R）跨随机化迁移测试达到 77.45%；R²-WAM 配方亦达到 92.8%（超越纯 VAE 基线 +2.2 pp）。</li><li>LIBERO-Plus 与 RoboCasa-GR1：在 LIBERO-Plus 单因子扰动测试中，将纯 VAE 基线的 74.7% 一路提升至 87.3%；在 RoboCasa-GR1 Tabletop 达到 84.7%（超越纯 VAE 基线 +5.9 pp）。</li><li>真实双臂硬件评测：在 6 项高难度真机双臂操作任务中取得 85.8% 平均成功率，全面领先 π0.5 与 ImageWAM 等代表性基线。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.12528/fig_2.jpg', '不同耦合机制在五类第二视觉空间（Wan VAE、DINOv3、SigLIP 2、VGGT-Ω 及 V-JEPA 2.1 自配对）上的 RoboTwin C2C 与 C2R 成功率对比：Feature Forcing 在所有列的分布外 C2R 测试中均取得最高分（33.0 / 35.8 / 34.3 / 35.3 / 31.1）。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.12528/fig_2.jpg" alt="VR4WAM 各双空间耦合策略在 RoboTwin C2C 与 C2R 上的全面评测对比" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>不同耦合机制在五类第二视觉空间（Wan VAE、DINOv3、SigLIP 2、VGGT-Ω 及 V-JEPA 2.1 自配对）上的 RoboTwin C2C 与 C2R 成功率对比：Feature Forcing 在所有列的分布外 C2R 测试中均取得最高分（33.0 / 35.8 / 34.3 / 35.3 / 31.1）。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 开源代码与复现要点</h2>
+      <p>已全面开源代码与模型配置于 github.com/robbyant-research/VR4WAM，提供了从 100+ 受控消融到大规模 WAM 预训练的完整工程参考。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>5. 局限性与研究启发</h2>
+      <ul><li>启发 1：做 WAM 不必执着于重建高保真像素视频——用 DINOv3/V-JEPA 等高层表征空间配合 Feature Forcing 对齐监督，既抗视觉背景扰动又能直接拉高真机成功率。</li><li>启发 2：该百模型受控评测结论可作为当前构建下一代 VLA/WAM 视觉编码器的权威选型手册。</li></ul>
+    </section>
+
+    <nav class="pager">
+      <a href="tact-tactile-adaptive-control-generative-noise.html">← 上一篇：TACT：通过闭环调节生成式初始噪声实现灵巧手触觉力控自适应</a>
+      <span></span>
+    </nav>
+  </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

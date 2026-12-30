@@ -1,0 +1,481 @@
+{
+  "date": "2026-12-30",
+  "daily_summary": "本日精选 8 篇兼具严谨基准/真机实验支撑与顶尖高校/产业实验室背书的具身智能前沿论文与开源工作，全面覆盖五大方向：台大与 NVIDIA 开源的多机协同“共享预测大脑 + 本地动作专家”框架（Look Ahead Together, Act Locally，RoboFactory 86.8% vs 37.7%）；Dexmate 与 NUS 在 ICRA 2027 PhyRC 第一阶段夺冠的开发期递归自改进智能体（LoopRUA，全隐藏布局满分 50/50）；Texas A&M 提出的双层无标定真机主板拆解自改进 Agent 系统（STARS*，UR5e 源主板 100% / 未见主板 64.6%）；TUM 与 DLR 联合出品的无视觉纯触觉未知初始位姿在手重定向（Belief in Hand，DLR-Hand II 零样本真机 76%–95%）；SNU 开源的零目标示教自适应 VLA 框架（ProBE，UR10e 真机 54.2%→92.4%）；优必选开源的人形双闭环自改进 Harness（Thinker-RSI，Walker C1 真机 ~6%→44%）；Sharpa 与 NTU 联合提出通过调整生成噪声实现灵巧手触觉力控自适应的 TACT（22-DoF 真机 81.3% vs 51.3%）；以及 HKUST、南大与蚂蚁集团 Robbyant 开源的百余模型受控研究与 2.4 万小时双臂预训练世界动作模型（VR4WAM，RoboTwin 2.0 最高 95.01%、6 项真机双臂均值 85.8%）。",
+  "papers": [
+    {
+      "id": "2612.45387",
+      "slug": "look-ahead-together-shared-predictive-brain",
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "short_title": "Look Ahead Together：面向多机协同操作的共享预测大脑与本地动作专家",
+      "published": "2026-12-28",
+      "authors": "Yu-Yang Sheng, Chang-Hsun Wu, Kuei-Chun Wang, Hung-Kai Chung, Sheng-Yu Huang, Chi-Pin Huang, Yu-Chiang Frank Wang",
+      "institutions": [
+        "台湾大学 (NTU)",
+        "NVIDIA"
+      ],
+      "tags": [
+        "具身智能",
+        "机械臂操作",
+        "VLA/WAM/JEPA"
+      ],
+      "endorsement": "NTU + NVIDIA 联合开源，RoboFactory 多机协同 86.8% (±3.0%) 领先基线近 50 个百分点",
+      "experiment_badge": "RoboFactory 86.8% vs CLS-DP 37.7% | RoboTwin 2.0 双臂 73.5% vs 55.0%",
+      "tldr": "针对多机协同操作中分散式策略缺乏全局协调、集中式策略又将团队协同与单机动作紧耦合的矛盾，提出“共同前瞻、本地执行”模块化框架：由共享预测大脑（Qwen2.5-0.5B + DINOv2/SigLIP）融合各机多视角观测并预测协同未来三维表征，随后冻结大脑并由各机器人独立的本地动作专家执行控制，支持单机控制器即插即换。在 RoboFactory 取得 86.8% 成功率（超越最强分散式基线 CLS-DP 的 37.7%），在 RoboTwin 2.0 双臂任务达 73.5%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.45387",
+        "project": "https://look-ahead-together.github.io",
+        "code": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally"
+      },
+      "deep_read": {
+        "motivation": "在多机器人或双臂协同操作任务中，纯分散式策略（Decentralized Policies）受限于局部视野难以避免碰撞与时机错配，而传统集中式策略将所有机器人的联合动作空间与协调逻辑硬编码在一起，导致泛化性差且单个机器人控制器无法独立升级替换。",
+        "method": [
+          "共享预测大脑（Shared Predictive Brain）：基于紧凑型视觉语言模型（Qwen2.5-0.5B 搭配冻结 DINOv2/SigLIP 视觉编码器与每机器人可学习查询向量），输入全体机器人的多视角观测与语言指令，联合预测面向未来的协同多视角 3D 特征演化表征。",
+          "本地解耦动作专家（Local Action Experts）：各机器人的单臂策略（如基于 ResNet-18 的本地控制模块）仅依据各自局部观测并接收来自共享大脑的任务级前瞻条件引导，独立输出本地连续动作。",
+          "模块化热插拔能力：联合训练完成后可冻结共享大脑，后续对单个机器人的本地动作专家进行独立更换或微调升级时，无需重新训练整支机器人团队或中央协调器。"
+        ],
+        "experiments": [
+          "RoboFactory 多机器人协同基准（覆盖 2 至 4 台机器人协同的 6 项高难度任务）：取得 86.8% (±3.0%) 平均成功率，大幅超越最强分散式基线 CLS-DP（37.7%）。",
+          "RoboTwin 2.0 双臂操作基准（4 项双臂任务，每项评测 100 回合）：取得 73.5% 平均成功率，在全部任务上一致领先 Decentralized-DP（55.0%）与 GauDP（53.0%）。"
+        ],
+        "reproducibility": "已同步公开项目主页（look-ahead-together.github.io）与官方 GitHub 代码仓库（github.com/y-y-sheng/Look-Ahead-Together-Act-Locally），共享大脑采用 0.5B 级轻量主干，单机专家可独立训练与复现。",
+        "limitations_and_takeaways": [
+          "启发 1：将“多机团队级前瞻世界预测”与“单机本地高频动作生成”在特征表征层面解耦，兼顾了全局协作一致性与工程模块化可维护性。",
+          "局限性：目前主要在 RoboFactory 与 RoboTwin 2.0 等标准双臂/多机仿真基准上验证了系统优势，真机多机异步通信延迟与外参漂移下的鲁棒性仍待进一步实测。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.45387/fig_1.jpg",
+              "caption": "方法总览：(a) 共享预测大脑读入当前多视角观测与指令，在训练阶段对齐冻结 3D 教师（VGGT）提取的未来多深度三维特征；(b) 部署与微调阶段冻结共享大脑，通过残差引导适配器（Residual Guidance Adapter）将跨机前瞻引导分别注入独立的本地动作专家（DiT/U-Net）。",
+              "alt": "Look Ahead Together 共享预测大脑与本地动作专家两阶段架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.45387/fig_2.jpg",
+              "caption": "关键模块消融实验对比：移除未来 3D 特征对齐（H=0）后，两项堆叠任务成功率分别暴跌至 10% 与 53%，远低于完整方法的 80.8% 与 85.4%（预训练分散式控制平均 62.0 ± 0.8）。",
+              "alt": "Look Ahead Together 未来对齐视野与控制策略消融实验表"
+            },
+            {
+              "src": "assets/figures/2612.45387/fig_3.jpg",
+              "caption": "本地动作专家模块化热升级示例：在 Take Photo 任务中基础团队的相机抓取发生滑落，仅将持相机两臂的本地专家单独替换为 GR00T 后即可稳健双臂举起并完成拍摄，测试成功率从 72.0% 提升至 78.0%。",
+              "alt": "Look Ahead Together 本地动作专家无缝升级 GR00T 对比图"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.40549",
+      "slug": "looprua-self-improving-robot-use-agent",
+      "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+      "short_title": "LoopRUA：开发期递归自改进并夺冠 ICRA 2027 PhyRC 的机器人智能体",
+      "published": "2026-12-24",
+      "authors": "Jiaming Wang",
+      "institutions": [
+        "Dexmate",
+        "新加坡国立大学 (NUS)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "具身智能",
+        "机械臂操作"
+      ],
+      "endorsement": "Dexmate + NUS 团队，ICRA 2027 PhyRC 第一阶段 35 支队伍第一名（隐藏布局全满分 50/50）",
+      "experiment_badge": "ICRA 2027 PhyRC Phase 1 冠军 (35 队第 1) | 全隐藏布局 50/50 满分 | ~0.39 pts/s",
+      "tldr": "针对在线调用 VLM 的 Robot-Use Agent 在长程柔性体操作中延迟高、易受分布外状态干扰的瓶颈，提出开发期递归自改进智能体 LoopRUA：由编码智能体在仿真环境中提出假设、编写/修改 20 Hz 视觉-本体感受闭环控制程序、构建工具与经验记忆，并在未见重置布局上通过严格门控验证后固化为默认策略。最终在 ICRA 2027 PhyRC Phase 1（双 Stretch 4 移动操作机器人协同穿衣任务）中击败 35 支队伍夺得第一，在所有隐藏评估布局均获满分 50/50。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40549"
+      },
+      "deep_read": {
+        "motivation": "在护理穿衣等长程、高形变柔性物体操作任务中，直接将大模型放入实时控制环不仅推理耗时巨大，且在线随机试错容易破坏动作连续性；如何让智能体像资深机器人工程师一样在开发期自主迭代出高可靠、零运行期大模型开销的策略程序是关键。",
+        "method": [
+          "开发期递归自改进闭环（Development-Time RSI）：由编码智能体基于仿真失败回放日志提出工程假设、编写控制脚本与辅助视觉工具，并在物理仿真中开展受控对比实验。",
+          "严格未见布局门控验证（Strict Verification Gating）：任何代码或参数修改必须先在未参与调试的独立重置布局集上通过自动化评测门槛，达标后才合入默认主干与经验记忆库，防止过拟合。",
+          "零运行期 VLM 开销部署：最终沉淀的程序直接读取 5 路 RGB-D 相机与本体感受信号以 20 Hz 频率实时运行，完全脱离大模型推理延迟瓶颈。"
+        ],
+        "experiments": [
+          "ICRA 2027 Physical Robot Caregiving (PhyRC) 挑战赛 Phase 1（Isaac Sim 中双 Hello Robot Stretch 4 移动操作机器人协同为坐姿假人穿 V 领 T 恤）：在 35 支参赛队伍中夺得总分第一名。",
+          "隐藏布局泛化与效率：在全部未见隐藏评估布局上均斩获满分 50/50，任务执行效率稳定达到约 0.39 分/秒。"
+        ],
+        "reproducibility": "论文详述了基于 Claude Code 风格的假设-实验-验证门控工作流、工具链沉淀模式及 20 Hz 双移动臂控制状态机设计，竞赛环境基于开源 Isaac Sim / Stretch 4 栈。",
+        "limitations_and_takeaways": [
+          "启发 1：并不是所有场景都需要“部署期 VLM 在环”；让编码智能体在开发期通过严格回归门控把经验编译为确定性高频感知控制代码，在工程竞赛与工业场景往往兼具极致速度与满分可靠性。",
+          "局限性：目前主要面向仿真竞赛阶段（PhyRC Phase 1），Sim-to-Real 迁移到真实 Stretch 4 物理柔性衣物摩擦与形变差异需待 Phase 2 物理赛段验证。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.40549/fig_1.jpg",
+              "caption": "LoopRUA 开发期-运行期解耦架构：上方开发期由编码智能体提出配置假设、开展回放/搜索/重置仿真实验，在全新布局通过统计检验门控后写入 RSI 记忆；下方运行期无需调用任何 VLM，直接融合 5 路 RGB-D 观测、衣物状态估计与监管状态机输出 20 Hz 速度控制指令。",
+              "alt": "LoopRUA 开发期递归自改进闭环与无 VLM 运行期程序架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.40549/fig_2.jpg",
+              "caption": "ICRA 2027 PhyRC 第一阶段官方榜单头部对比：LoopRUA 在全部 3 套未见隐藏布局上斩获满分 50.00 分（3/3 完成），并以 0.393 分/秒的执行效率大幅领先并列满分的第二名（0.163 分/秒），在 35 支队伍中夺冠。",
+              "alt": "LoopRUA 在 PhyRC 2027 Phase 1 官方榜单得分与执行效率对比"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.40330",
+      "slug": "stars-staged-agentic-robotic-disassembly",
+      "title": "STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model",
+      "short_title": "STARS*：基于前沿模型自改进的分阶段工业拆解具身智能体",
+      "published": "2026-12-24",
+      "authors": "Chang Liu, Sibo Tian, Jiuzhou Lei, Xiao Liang, Minghui Zheng",
+      "institutions": [
+        "德州农工大学 (Texas A&M University)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "机械臂操作"
+      ],
+      "endorsement": "Texas A&M 大学真机工业级验证，UR5e 无标定双 RGB 拆解 5 块未见主板达 64.6% (vs 3.2%–18%)",
+      "experiment_badge": "UR5e 源主板接近 100% | 5 块未见主板 64.6% (vs 基线 3.2%–18%) | Token 节省 ~50%",
+      "tldr": "面向报废桌面电脑主板拆解等毫米级精度、强接触工业场景，提出两阶段自改进智能体系统 STARS*：在逼近阶段由前沿 VLM 仅凭未标定双 RGB 相机在 ≤3 步决策内将夹爪引导至毫米级起始容差位姿；随后交由单条人工示教提炼的确定性路标点代码技能完成接触拆解；模型还通过 CALIPER 自写空间测量笔记/脚本并经独立审计模型审查防过拟合。UR5e 真机测试在源主板达成 100% 接近成功率，跨 5 块全新主板布局泛化达 64.6%（直接控制基线仅 3.2%–18%），同时节省约 50% Token。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.40330",
+        "project": "https://stars-disassembly.github.io"
+      },
+      "deep_read": {
+        "motivation": "工业电子垃圾主板拆解要求毫米级对准精度与大接触力拔插，直接端到端调用大模型控制不仅延迟高、对未见主板布局泛化极差，且无需仿真环境、仅靠未标定 RGB 相机快速迁移的新方案极度稀缺。",
+        "method": [
+          "“智能体逼近 + 代码技能执行”两阶段解耦：Phase 1 由前沿 VLM 在未标定双 RGB 视角下（无需深度相机与手眼标定）用 ≤3 次决策完成宏观视觉伺服逼近；Phase 2 一旦落入起始容差区，即切换为从单条人类示教抽离的确定性接触拔插脚本。",
+          "CALIPER 递归自改进知识库：前沿模型（GPT-6.2 Astra）在单块源主板上反复试错，自主撰写并迭代关于无标定双目距离估计、空间量测辅助代码与视觉定位策略的文本/代码笔记。",
+          "双模型安全防泄漏审计协议：引入独立审计模型（Claude Fable 5.2）对每轮自改进生成的 CALIPER 笔记与脚本进行合规与泛化审查，防止笔记死记硬背源主板特征，审计通过后方冻结部署。"
+        ],
+        "experiments": [
+          "真实 UR5e 机械臂硬件评测（无深度传感器、无外参手眼标定，仅双 RGB + 机器人状态）：在源主板上达到 100% 起始位姿容差逼近成功率。",
+          "跨 5 块全新未见主板布局零样本泛化：平均起始位姿逼近成功率达 64.6%，大幅碾压直接由前沿模型闭环控制的基线（3.2%–18%），且单次成功任务 Token 开销降低约 50%。",
+          "失效边界分析：指出超薄且视觉边界模糊的精密插槽部件（如细长内存条）仍是跨布局视觉定位的主要瓶颈。"
+        ],
+        "reproducibility": "已上线项目主页（stars-disassembly.github.io）展示真机拆解全流程视频与实验数据，架构不依赖特定专有传感器或高成本数字孪生仿真器。",
+        "limitations_and_takeaways": [
+          "启发 1：在精密工业场景中，把大模型限制在“≤3 步的低频视觉粗定位 + 空间测量笔记/工具自改进”，把强接触微动作交给“单示教确定的代码技能”，是极佳的精度-成本折中。",
+          "启发 2：在 RSI 闭环中增设第二个独立前沿模型做“笔记防过拟合审计”，为文本记忆型自改进系统提供了有效的质量门控思路。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.40330/fig_1.jpg",
+              "caption": "STARS* 全流程架构：先将单条示教提炼为无需模型调用的确定性代码技能；随后在单块源主板上基于位姿误差反馈练习初始逼近并迭代 CALIPER 笔记（≤3 步决策限制），每轮均由独立模型 Claude Fable 审计防过拟合，最终冻结并搭配核心编排智能体完成真机拆解。",
+              "alt": "STARS* 示教转代码技能、受审计 CALIPER 自改进与拆解部署流程"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.40330/fig_2.jpg",
+              "caption": "未见主板 E 的三步逼近对数距离收敛曲线与跨主板逼近成功率对比：(a) 双方均从 343 mm 出发，经 3 次决策后 STARS* 逐步收敛至 132 / 53.7 / 5.9 mm，显著优于直接控制基线的 260 / 132 / 20.6 mm；(b) 分主板逼近成功率全面领先。",
+              "alt": "STARS* 与直接控制基线在未见主板上的逼近距离误差与成功率对比"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.39744",
+      "slug": "belief-in-hand-purely-tactile-reorientation",
+      "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+      "short_title": "Belief in Hand：未知初始位姿下的无视觉纯触觉灵巧手在手重定向",
+      "published": "2026-12-23",
+      "authors": "Lennart Röstel, Johannes Pitz, Leon Sievers, Berthold Bäuml",
+      "institutions": [
+        "慕尼黑工业大学 (TUM)",
+        "德国航空航天中心 (DLR)"
+      ],
+      "tags": [
+        "灵巧手",
+        "具身智能"
+      ],
+      "endorsement": "TUM + DLR 权威触觉灵巧手团队，零视觉零初始先验零样本迁移至 12-DoF DLR-Hand II 真机 (76%–95%)",
+      "experiment_badge": "仿真成功率 92% | DLR-Hand II 真机零样本 76%–95% (完全无视觉无初始位姿)",
+      "tldr": "研究极具挑战性的无视觉、未知初始物体位姿纯触觉在手目标重定向任务：仅依靠关节位置与力矩测量（甚至无需电子触觉皮肤），将学习型流匹配去噪粒子滤波状态估计器（Particle Filter）与基于全粒子信念的条件强化学习策略联合训练；在解耦串联 Q 学习（DTQ）驱动下，手部无需模仿学习项即可自发涌现“主动试探接触以消除位姿歧义”的信息搜寻行为。仿真成功率达 92%，并零样本迁移至 12 自由度扭矩控制真机 DLR-Hand II，对未知初始投放物体实现 76%–95% 的重定向成功率。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.39744",
+        "project": "https://aidx-lab.org/belief-in-hand"
+      },
+      "deep_read": {
+        "motivation": "已有纯触觉在手操作工作通常假设已知物体的精确初始位姿，然而真实抓取投放存在巨大位姿不确定性，初始接触反馈往往同时对应多个候选位姿，要求灵巧手在防掉落的同时主动拨动以辨识物体朝向。",
+        "method": [
+          "流匹配去噪粒子滤波估计器（Flow-Matching Denoising Particle Filter）：结合学到的动力学模型与单步本体触觉观测，在连续 SE(3) 空间实时维护物体位姿的后验粒子信念分布，采用单步目标即可高效训练。",
+          "全信念条件强化学习与解耦串联 Q 学习（DTQ）：策略网络直接以完整粒子信念分布为输入，通过可扩展的离线策略 Actor-Critic 变体利用仿真特权状态联合训练评价网络，部署目标中不含模仿惩罚项。",
+          "信息搜寻行为自发涌现：仅凭最终目标重定向奖励，策略在粒子分布发散时自动学会先执行试探性拨触以收敛信念不确定性，随后再稳健旋转至目标位姿。"
+        ],
+        "experiments": [
+          "大规模并行物理仿真评测（基于 Newton 仿真器与 MuJoCo Warp 求解器）：在未知初始物体位姿设定下实现 92% 的整体重定向成功率。",
+          "真机零样本 Sim-to-Real 部署（12 自由度全扭矩控制 DLR-Hand II 类人手，无额外指尖触觉皮肤）：在随机未知初始投放条件下，完成多类复杂几何物体重定向，真机实测成功率稳定在 76%–95%。"
+        ],
+        "reproducibility": "已上线慕尼黑工大 AIDX Lab 专题页面（aidx-lab.org/belief-in-hand），算法仅依赖通用关节位置与力矩反馈，降低了对昂贵易损电子皮肤的硬件依赖。",
+        "limitations_and_takeaways": [
+          "启发 1：当感知存在部分可观测与多峰歧义时，显式维护“粒子信念分布”并将其直接喂给 RL 策略，比单点状态估计或盲目 RNN 记忆更能催生出“主动触觉探索”行为。",
+          "局限性：方法目前针对已知几何形状的特定刚体对象训练与迁移，对于全新未见形状或软体目标的泛化仍需结合未知形状先验。"
+        ],
+        "figures": {
+          "experiments": [
+            {
+              "src": "assets/figures/2612.39744/fig_1.jpg",
+              "caption": "24 小时训练墙钟时间内的评估成功率与连续成功次数收敛曲线：基于全粒子信念条件与 DTQ 训练的本方法显著超越收敛更慢的 ECRL 以及停留在低位水平的循环记忆基线。",
+              "alt": "Belief in Hand 与对比基线的训练收敛曲线"
+            },
+            {
+              "src": "assets/figures/2612.39744/fig_2.jpg",
+              "caption": "仿真（红）与 DLR-Hand II 真机零样本部署（蓝）各物体重定向成功率及 95% Wilson 置信区间对比，由上至下依次为 R 形块、松鼠模型、旅行转换插头与双立方体组合物体，真机稳定达成 76%–95%。",
+              "alt": "Belief in Hand 在四类几何物体上的仿真与真机零样本成功率对比"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.25949",
+      "slug": "probe-demonstration-free-vla-adaptation",
+      "title": "Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing",
+      "short_title": "ProBE：基于任务无关主动探测逆动力学的零示教 VLA 环境自适应",
+      "published": "2026-12-16",
+      "authors": "Donghyun Shin, Jimin Ryu, Byeonghwi Kim, Yejun Kim, Seongwon Cho, Jonghyun Choi",
+      "institutions": [
+        "首尔国立大学 (SNU)",
+        "成均馆大学 (SKKU)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
+      "endorsement": "SNU MPR Lab 开源 snumprlab/ProBE，零目标任务示教将 UR10e 真机从 54.2% 拉升至 92.4%",
+      "experiment_badge": "LIBERO 六类配置偏移 54.0%→87.7% | 真机 UR10e 零示教 54.2%→92.4%",
+      "tldr": "针对 VLA 模型在相机重摆、底座旋转等部署配置变化后性能骤降且重采示教昂贵的痛点，提出无需任何目标任务示教的环境自适应框架 ProBE：让机器人在新环境中执行几组任务无关的随机简单探测动作并记录“观测-动作对”，利用 VLA 自身的动作专家从观测对反推所执行动作以学习逆动力学（IDM），同时依据任务执行与逆动力学间的神经元激活重叠度对网络层施以差异化正则以防止操作技能遗忘。在零新增示教条件下，LIBERO 6 类配置变化平均成功率从 54.0% 跃升至 87.7%，真机 UR10e 从 54.2% 飙升至 92.4%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.25949",
+        "code": "https://github.com/snumprlab/ProBE"
+      },
+      "deep_read": {
+        "motivation": "即便任务语义完全不变，真实部署现场只要移动了第三方相机机位或调整了机械臂安装底座朝向，已微调好的 VLA 成功率就会大幅跳水；而在每次现场微调部署时重新收集人类遥操作示教既耗时又违背通用基座模型初衷。",
+        "method": [
+          "任务无关探测与策略内逆动力学学习（Policy-Based IDM）：机器人在新部署位姿下无需完成任何任务，只需随机采集简单探索运动轨迹记录前后观测对与执行动作，随后直接复用 VLA 原生动作专家根据相邻观测对反推执行动作，实现零标注物理坐标对齐。",
+          "共享引导层级正则化（Sharing-Guided Layer Regularization）：计算各层神经元在“原有操作技能”与“逆动力学反推”上的激活重叠率，允许高共享层自由适应新相机/底座坐标系，同时强力约束非共享层参数以防灾难性遗忘原有操作能力。"
+        ],
+        "experiments": [
+          "LIBERO 仿真配置偏移评测（覆盖 6 种相机视角偏移与基座旋转变换）：在不收集任何新任务示教的前提下，平均任务成功率由 54.0% 大幅提升至 87.7%（+33.7 pp）。",
+          "真实 UR10e 机械臂桌面操作部署：面对物理相机机位与底座朝向变更，ProBE 将平均成功率从 54.2% 提升至 92.4%（+38.2 pp），显著超越仅微调外部视觉适配器等零示教基线。"
+        ],
+        "reproducibility": "官方代码完整开源于 github.com/snumprlab/ProBE，算法无需额外辅助网络分支，仅通过短时随机运动探测即可完成测试前快速现场标定适配。",
+        "limitations_and_takeaways": [
+          "启发 1：让机器人“自己随便动几下并用自带动作专家做逆动力学自校准”，巧妙地把测试时空间标定转化为了模型内部可微表征对齐，工程落地价值极高。",
+          "局限性：对于剧烈视觉外观变化（如全新物体材质或完全遮挡原有工作空间）导致的语义迁移，单纯运动学探测仍需配合视觉层微调。"
+        ],
+        "figures": {
+          "motivation": [
+            {
+              "src": "assets/figures/2612.25949/fig_1.jpg",
+              "caption": "问题动机与 ProBE 思路总览：(a) 相机重摆与底座旋转导致预训练 VLA 成功率从 97% 骤降至 17%；(b) 无需任何目标任务示教，仅通过简单随机探测轨迹结合策略内置逆动力学损失（IDM Loss）即可将测试成功率从 16.5% / 57.5% 拉升至 82.5%。",
+              "alt": "ProBE 配置偏移失效问题动机与无示教探测逆动力学自适配总览"
+            }
+          ],
+          "method": [
+            {
+              "src": "assets/figures/2612.25949/fig_3.jpg",
+              "caption": "ProBE 双目标训练与共享引导层级正则化机制：(a) 在源探测转移与专家示教上计算逆动力学与策略损失；(b) 统计双数据集前向激活重合度得到各层共享比例，放开高共享层适应新坐标系同时约束非共享层防止遗忘。",
+              "alt": "ProBE 逆动力学微调与神经元共享引导层级正则化机制图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.25949/fig_2.jpg",
+              "caption": "典型代表性轨迹对比（30° 动作坐标系旋转下的“黄油→篮筐”与大视角偏移下的“碗→炉灶”）：基线路径（红）出现明显偏航并抓错或探空，ProBE（蓝）精准收敛至目标完成任务。",
+              "alt": "ProBE 与基线在视角和动作坐标系偏移下的典型执行轨迹对比"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.18668",
+      "slug": "thinker-rsi-humanoid-agentic-harness",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "short_title": "Thinker-RSI：面向人形机器人的三系统双闭环自改进具身 Harness",
+      "published": "2026-12-11",
+      "authors": "Thinker Team (Peng Gao, Jichao Jiao, Wenhao Li, Chen Liao, Daqin Luo, Zihao Mao, Baiyu Pan, Xiao Ren, Jiyuan Wang, Yiming Wang, Xiongwei Zhao, Yu Zheng)",
+      "institutions": [
+        "优必选科技 (UBTECH Robotics)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "具身智能"
+      ],
+      "endorsement": "优必选开源 UBTECH-Robot/Thinker-RSI，Walker C1 人形真机操作 ~6%→44% 及三大基准全面跃升",
+      "experiment_badge": "RoboColiseum 14%→32% | DexJoCo 55%→65% | Walker C1 真机 ~6%→44%",
+      "tldr": "优必选团队提出并开源面向人形机器人桌面操作与全身移动操作的自改进具身 Harness——Thinker-RSI：采用 S2（高阶推理与多模态历史记忆/前瞻校验）、S1（融合 VLA、世界动作模型 Thinker-WM 与全身运动生成器的异构技能库）与 S0（实时逆解与底层控制）三系统协同架构，并构建“Harness RSI（优化策略编排与恢复策略）+ Policy RSI（利用执行反馈反哺底层模型）”的双闭环递归自改进机制。在 RoboDojo、RoboColiseum、DexJoCo 全面提分，并在优必选 Walker C1 人形真机将复杂抓放任务成功率从 ~6% 拉升至 44%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.18668",
+        "project": "https://thinkercosmos.ubtrobot.com/thinker-rsi/",
+        "code": "https://github.com/UBTECH-Robot/Thinker-RSI"
+      },
+      "deep_read": {
+        "motivation": "真实人形机器人既需要高频稳定的全身平衡与局部动作控制，又需要长程规划与异常恢复能力；现有系统往往只打磨单一 VLA 权重或静态工作流，缺乏“上层编排经验迭代”与“底层策略权重进化”的协同闭环。",
+        "method": [
+          "S2-S1-S0 三层异构控制架构：S2 推理智能体负责任务分解、多模态记忆检索与预测动作校验；S1 统一调度 VLA、世界动作模型 Thinker-WM、几何条件动作生成与全身控制器；S0 执行高速实时逆运动学与底层关节环。",
+          "Harness RSI（外环系统自改进）：从物理试错与失败日志中总结任务策略、技能组合时序及失败恢复脚本，直接优化 Harness 编排与工具库。",
+          "Policy RSI（内环策略自改进）：收集真实执行成功轨迹与在线纠偏反馈数据，定期反哺训练更新 S1 层底层 VLA 与世界动作模型参数。"
+        ],
+        "experiments": [
+          "三大仿真基准验证：RoboDojo 成功率由 29% 升至 33%（加入深度预测进一步达 45%）；RoboColiseum 从 14% 翻倍提升至 32%；DexJoCo 灵巧操作基准从 55% 提升至 65%。",
+          "优必选 Walker C1 人形机器人真机测试：覆盖桌面抓放、叠碗与拨球等全身移动操作任务，依托 S2 调度与在线视觉纠错闭环，复杂真机抓放任务成功率从基线 ~6% 跃升至 44%。"
+        ],
+        "reproducibility": "已正式开放项目主页（thinkercosmos.ubtrobot.com/thinker-rsi/）与 GitHub 开源仓库（github.com/UBTECH-Robot/Thinker-RSI），提供完整的三层框架接口与人形技能封装范式。",
+        "limitations_and_takeaways": [
+          "启发 1：在工程化人形系统中，Harness 层的经验积累（Harness RSI）见效快，与策略权重迭代（Policy RSI）结合形成“快慢双循环”，比单靠其中任何一条路线更具持续演化潜力。",
+          "局限性：涉及多模型（VLM + VLA + WAM + 全身控制器）协同，端侧机载算力预算与跨模块通讯延迟控制是实际部署的主要工程挑战。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.18668/fig_1.jpg",
+              "caption": "Thinker-RSI 双闭环自改进流程（以 RoboDojo 叠碗任务为例）：失败续接与定向恢复记录同时驱动两条演化回路——A 环 Harness RSI 将记录沉淀为 S2 历史校验经验与成功片段索引；B 环 Policy RSI 则筛选高质子任务片段与时序对齐 RGB-D 数据反哺更新 S1 层 VLA 与 WAM 权重。",
+              "alt": "Thinker-RSI 的 Harness RSI 与 Policy RSI 双闭环协同演进架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.18668/fig_2.jpg",
+              "caption": "真实人形机器人四阶段长程全身操作演示序列：依次完成桌面抓放、转身面向收纳篮、下蹲抬篮以及返回清扫桌面，展示 S2-S1-S0 跨模块衔接能力。",
+              "alt": "Thinker-RSI 真机四阶段全身移动操作实验快照"
+            },
+            {
+              "src": "assets/figures/2612.18668/fig_3.jpg",
+              "caption": "多配置消融实验量化表（叠碗与倒球入瓶任务）：综合成功率从单 VLA 基线（S1+S0）的 5/20（25%）经引入 WAM RGB-D 校验升至 12/20（60%）、叠加 Harness RSI 达 16/20（80%），开启完整双闭环 RSI 后最终跃升至 18/20（90%）且 S2 Token 消耗降至 0.58M。",
+              "alt": "Thinker-RSI 各模块及双闭环 RSI 消融实验成功率与 Token 开销表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.14276",
+      "slug": "tact-tactile-adaptive-control-generative-noise",
+      "title": "TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands",
+      "short_title": "TACT：通过闭环调节生成式初始噪声实现灵巧手触觉力控自适应",
+      "published": "2026-12-08",
+      "authors": "Jingliang Li, Jindou Jia, Yuman Gao, Jiahua Dong, Yuxuan Hu, Tuo An, Jinpeng Liu, Daoyuan Zhu, Bofan Lyu, Jiayi Li, Jianfei Yang",
+      "institutions": [
+        "Sharpa Robotics",
+        "南洋理工大学 (NTU)"
+      ],
+      "tags": [
+        "灵巧手",
+        "机械臂操作"
+      ],
+      "endorsement": "Sharpa + NTU 联合出品，22-DoF 灵巧手未知载荷真机 80 次实测 81.3% (对比基线最高 51.3%)",
+      "experiment_badge": "未知载荷/摩擦/易碎物仿真 85.7% (vs 57.3%–73.0%) | 22-DoF 真机 81.3% vs 51.3%",
+      "tldr": "针对流匹配灵巧手策略在面对未知物重、表面摩擦或易碎度变化时即使接入触觉传感器也难以动态调力的难题，提出无需显式重训力控环的 TACT 框架：训练期在生成模型初始噪声空间建立正交“力轴”并按标准正态分位数映射至示教握力；部署期基于实时指尖触觉反馈（法向力、滑移与安全裕度）动态调节初始噪声沿该力轴的坐标，并配合异步动作块插值实现快速闭环力自适应。仿真稳抓成功率达 85.7%，22-DoF 灵巧手 80 次未知载荷真机实验取得 81.3% 成功率（最强基线 51.3%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.14276",
+        "project": "https://jingliangli.com/TACT/"
+      },
+      "deep_read": {
+        "motivation": "模仿学习训练的流匹配灵巧手策略习惯复现示教中的固定轨迹与握持力度，当实际抓取对象的质量突增（如倾倒钢珠）、表面打滑或极度易碎时，单纯把触觉图像作为观测输入仍无法泛化出超出示教分布的实时加减力调节。",
+        "method": [
+          "力索引噪声耦合训练（Force-Indexed Noise）：在流匹配初始高斯噪声空间中指定一个固定方向“力轴”，通过标准正态分位数变换将示教中的握力大小单调映射至该噪声轴标量坐标上。",
+          "触觉驱动在线噪声引导（Closed-Loop Tactile Steering）：执行阶段依据指尖触觉实时测得的法向力、切向滑移信号与安全裕度，直接增减初始噪声向量在力轴上的坐标值，实现无梯度、毫秒级抓握松紧度自适应。",
+          "异步动作块实时插值：由周期性或滑移事件触发异步生成新动作块，并在相邻推理窗口间按最新噪声坐标平滑插值，避免等待全步长采样造成丢物。"
+        ],
+        "experiments": [
+          "未知物理属性仿真基准（覆盖未知载荷、未知摩擦系数与易碎目标 4 项任务）：TACT 稳抓与任务完成率达到 85.7%，显著超越标准流匹配、触觉输入流匹配及显式力条件策略等基线（57.3%–73.0%）。",
+          "22 自由度触觉灵巧手真机评测（包含钢珠倾倒变重与盲抓不同重量杯具，共 80 次物理测试）：TACT 取得 81.3% 的成功率，大幅领先全部对比基线（最高仅 51.3%）。"
+        ],
+        "reproducibility": "已上线作者专题主页（jingliangli.com/TACT/），核心机制仅在标准 Flow Matching 策略的噪声采样空间引入单维可解释力轴，无需重构复杂底层控制器。",
+        "limitations_and_takeaways": [
+          "启发 1：在生成式策略的“初始噪声潜空间”中预埋具有物理意义的显式控制轴（如握力轴），为触觉/力矩闭环反馈提供了一条无需重新微调网络权重的零延迟干预通道。",
+          "局限性：方法依赖配备指尖力/滑移感知能力的触觉灵巧手硬件，且目前将力自适应简化为一维整体握力尺度调节。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.14276/fig_1.jpg",
+              "caption": "TACT 核心原理示意：(a) 训练期在二指/三指抓握模式内按实际握力排序，并通过正态分位数变换映射到初始高斯噪声的固定力轴坐标；(b) 部署期由实时指尖触觉法向力与所需握力误差闭环调节力轴坐标，无需重训即可在线增减握力。",
+              "alt": "TACT 力索引噪声耦合训练与在线触觉力自适应原理图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.14276/fig_2.jpg",
+              "caption": "6 N 稳态加载实验的接触力演化与抓取稳定性对比：(a) 在承受 6 N 外载期间，强对比基线出现剧烈滑移与物体偏转（21°），TACT 仅保持 7°–8° 稳态偏转且指腹接触力更温和稳定；(b) TACT 将接触点切换率从 33.1% 降至 0.0%，超 15° 旋转比例从 53.3% 降至 7.1%。",
+              "alt": "TACT 与基线在 6 N 负载下的手-物接触稳定性及力分布对比"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.12528",
+      "slug": "vr4wam-visual-representations-world-action-models",
+      "title": "Exploring Visual Representations for World-Action Models",
+      "short_title": "VR4WAM：世界动作模型视觉表征百模型受控研究与 Feature Forcing 范式",
+      "published": "2026-12-08",
+      "authors": "Jiacheng Dong, Lin-Zhuo Chen, Fangyi Xu, Jiayi Zhang, Yongkun Wen, Kecheng Zheng, Yinghao Xu",
+      "institutions": [
+        "香港科技大学 (HKUST)",
+        "南京大学",
+        "诺丁汉大学",
+        "蚂蚁集团 Robbyant"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作",
+        "具身智能"
+      ],
+      "endorsement": "HKUST + 南大 + 蚂蚁 Robbyant 开源 robbyant-research/VR4WAM，100+ 从头训练对比 + 2.4 万小时双臂预训练",
+      "experiment_badge": "RoboTwin 2.0 95.01% (C2R 77.45%) | LIBERO-Plus 87.3% | 6 项真机双臂均值 85.8%",
+      "tldr": "针对世界动作模型（WAM）究竟应使用“视频重建隐空间（VAE）”还是“预训练语义/几何表征空间（DINOv3 / SigLIP 2 / V-JEPA 2.1 / VGGT-Ω）”的根本争议，在统一架构下从头训练超过 100 个 WAM 开展严格受控实验并开源；得出“表征隐空间在分布外泛化上显著优于像素重建隐空间”的核心结论，进而提出将辅助表征作为训练监督目标的 Feature Forcing / Foresight Forcing 范式，并基于约 24,000 小时双臂数据预训练规模化验证，在 RoboTwin 2.0 达 95.01%、LIBERO-Plus 74.7%→87.3%，6 项真机双臂任务均分达 85.8%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.12528",
+        "code": "https://github.com/robbyant-research/VR4WAM"
+      },
+      "deep_read": {
+        "motivation": "现有世界动作模型流派众多，有的直接预测像素扩散 VAE 隐变量（如 Wan2.2 VAE、FLUX.2 AE），有的基于语义或时空表征（DINOv3、SigLIP 2、V-JEPA 2.1），但此前缺乏在完全相同骨干与训练预算下的横向对照，导致行业对 WAM 视觉状态空间选型缺乏共识。",
+        "method": [
+          "100+ 模型全控制变量对比实验：在同一 WAM 架构下系统评测两大单空间阵营——重建隐空间（Wan2.2 VAE, FLUX.2 AE）与预训练表征空间（DINOv3, SigLIP 2, V-JEPA 2.1, VGGT-Ω），以及双空间耦合策略（输入融合、联合注意力、多专家、REPA 与 Feature Forcing）。",
+          "表征优于重建 & Feature Forcing 范式：发现将第二视觉表征（如 DINOv3 / 时空几何表征）作为辅助预测对齐目标（Feature Forcing / Foresight Forcing），显著优于将其直接拼接为输入特征。",
+          "24,000 小时大规模双臂预训练（R²-WAM / F²）：依托 AgiBot World 等海量双臂机器人数据进行规模化预训练，验证配方在跨任务与真机上的上限。"
+        ],
+        "experiments": [
+          "RoboTwin 2.0 双臂操作基准：Foresight Forcing（F²）在 RoboTwin 2.0 Full 取得 95.01% 平均成功率，在 Clean-to-Random（C2R）跨随机化迁移测试达到 77.45%；R²-WAM 配方亦达到 92.8%（超越纯 VAE 基线 +2.2 pp）。",
+          "LIBERO-Plus 与 RoboCasa-GR1：在 LIBERO-Plus 单因子扰动测试中，将纯 VAE 基线的 74.7% 一路提升至 87.3%；在 RoboCasa-GR1 Tabletop 达到 84.7%（超越纯 VAE 基线 +5.9 pp）。",
+          "真实双臂硬件评测：在 6 项高难度真机双臂操作任务中取得 85.8% 平均成功率，全面领先 π0.5 与 ImageWAM 等代表性基线。"
+        ],
+        "reproducibility": "已全面开源代码与模型配置于 github.com/robbyant-research/VR4WAM，提供了从 100+ 受控消融到大规模 WAM 预训练的完整工程参考。",
+        "limitations_and_takeaways": [
+          "启发 1：做 WAM 不必执着于重建高保真像素视频——用 DINOv3/V-JEPA 等高层表征空间配合 Feature Forcing 对齐监督，既抗视觉背景扰动又能直接拉高真机成功率。",
+          "启发 2：该百模型受控评测结论可作为当前构建下一代 VLA/WAM 视觉编码器的权威选型手册。"
+        ],
+        "figures": {
+          "motivation": [
+            {
+              "src": "assets/figures/2612.12528/fig_1.jpg",
+              "caption": "六类视觉状态空间的系统受控基准对比（左：预训练动作损失随算力演化；右：RoboTwin C2C、随机化迁移 C2R 与 LIBERO-Plus 成功率）：两类像素重建隐空间（Wan VAE 与 FLUX.2 AE）在分布外 C2R 均跌至仅 1.0%，而四类预训练表征空间（SigLIP 2 / DINOv3 / VGGT-Ω / V-JEPA 2.1）显著抗干扰（6.1%–22.2%），揭示表征优于重建的核心动机。",
+              "alt": "VR4WAM 六类视觉空间动作损失与分布外泛化对比图"
+            }
+          ],
+          "method": [
+            {
+              "src": "assets/figures/2612.12528/fig_3.jpg",
+              "caption": "双视觉空间耦合范式分类与超参调优：(上) 将五种耦合策略按第二空间角色划分为“训练对齐目标（REPA、Feature Forcing）”与“条件输入（Fusion、Joint Attention、Multi-expert）”；(下) Wan VAE + DINOv3 的 2 万步调参消融筛选出最优 Feature Forcing 配置。",
+              "alt": "VR4WAM 五类双视觉空间耦合机制与超参消融图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.12528/fig_2.jpg",
+              "caption": "不同耦合机制在五类第二视觉空间（Wan VAE、DINOv3、SigLIP 2、VGGT-Ω 及 V-JEPA 2.1 自配对）上的 RoboTwin C2C 与 C2R 成功率对比：Feature Forcing 在所有列的分布外 C2R 测试中均取得最高分（33.0 / 35.8 / 34.3 / 35.3 / 31.1）。",
+              "alt": "VR4WAM 各双空间耦合策略在 RoboTwin C2C 与 C2R 上的全面评测对比"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

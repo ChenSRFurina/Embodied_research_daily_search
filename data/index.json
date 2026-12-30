@@ -1,5 +1,6 @@
 {
   "days": [
+    "2026-12-30",
     "2026-12-29",
     "2026-12-28",
     "2026-12-27",
@@ -7,6 +8,54 @@
     "2026-12-25"
   ],
   "papers": [
+    {
+      "id": "2612.45387",
+      "slug": "look-ahead-together-shared-predictive-brain",
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.40549",
+      "slug": "looprua-self-improving-robot-use-agent",
+      "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.40330",
+      "slug": "stars-staged-agentic-robotic-disassembly",
+      "title": "STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.39744",
+      "slug": "belief-in-hand-purely-tactile-reorientation",
+      "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.25949",
+      "slug": "probe-demonstration-free-vla-adaptation",
+      "title": "Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.18668",
+      "slug": "thinker-rsi-humanoid-agentic-harness",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.14276",
+      "slug": "tact-tactile-adaptive-control-generative-noise",
+      "title": "TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "2612.12528",
+      "slug": "vr4wam-visual-representations-world-action-models",
+      "title": "Exploring Visual Representations for World-Action Models",
+      "date": "2026-12-30"
+    },
     {
       "id": "2612.35514",
       "slug": "simon-agentic-self-improving-humanoid-motion",

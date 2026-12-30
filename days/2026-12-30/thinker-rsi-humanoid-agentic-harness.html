@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thinker-RSI：面向人形机器人的三系统双闭环自改进具身 Harness | 具身智能每日精读 (2026-12-30)</title>
+  <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f3f9;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18233d;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #243252;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+.brand p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.theme-btn:hover { border-color: var(--accent); }
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--accent); background: var(--surface); }
+
+.day-section { margin-bottom: 34px; }
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.day-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin: 0;
+}
+.day-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.day-summary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-border);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card-title-cn {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title-cn a { color: var(--text); }
+.card-title-cn a:hover { color: var(--accent); text-decoration: none; }
+.card-title-en {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge-endorse {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 500;
+}
+.badge-exp {
+  font-size: 0.8rem;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.card-tldr {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.ext-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+}
+.read-btn:hover { opacity: 0.92; text-decoration: none; }
+
+/* Deep-read article page */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.article-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.article-hero h1 {
+  margin: 10px 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+.article-hero .en-title {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meta-list {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.meta-list strong { color: var(--text); }
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.link-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.section-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+}
+.section-card p { margin: 0; }
+.section-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.section-card li { margin-bottom: 8px; }
+.section-card li:last-child { margin-bottom: 0; }
+
+/* Embedded paper figures & lightbox */
+.figure-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.figure-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.figure-stage {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-in;
+}
+.figure-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.figure-caption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+}
+.figure-caption strong { color: var(--text); }
+.tag-fig {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.88);
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 94vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  max-width: 900px;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+.pager a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .article-hero, .section-card { padding: 18px; }
+}
+</style>
+  <script>
+(function() {
+  const saved = localStorage.getItem('embodied-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    localStorage.setItem('embodied-theme', cur);
+  };
+})();
+</script>
+</head>
+<body>
+  <div class="article-wrap">
+    <div class="back-bar">
+      <a class="back-link" href="../../index.html?date=2026-12-30">← 返回 2026-12-30 每日列表</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
+    </div>
+
+    <header class="article-hero">
+      <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span></div>
+      <h1>Thinker-RSI：面向人形机器人的三系统双闭环自改进具身 Harness</h1>
+      <p class="en-title">Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot</p>
+      <div class="meta-list">
+        <div><strong>arXiv / ID：</strong>2612.18668（发布时间：2026-12-11）</div>
+        <div><strong>作者：</strong>Thinker Team (Peng Gao, Jichao Jiao, Wenhao Li, Chen Liao, Daqin Luo, Zihao Mao, Baiyu Pan, Xiao Ren, Jiyuan Wang, Yiming Wang, Xiongwei Zhao, Yu Zheng)</div>
+        <div><strong>机构：</strong>优必选科技 (UBTECH Robotics)</div>
+      </div>
+      <div class="badge-row">
+        <div class="badge-endorse">🏛 背书：优必选开源 UBTECH-Robot/Thinker-RSI，Walker C1 人形真机操作 ~6%→44% 及三大基准全面跃升</div>
+        <div class="badge-exp">🧪 实验亮点：RoboColiseum 14%→32% | DexJoCo 55%→65% | Walker C1 真机 ~6%→44%</div>
+      </div>
+      <div class="link-bar"><a class="link-chip" href="https://arxiv.org/abs/2612.18668" target="_blank" rel="noopener">📄 arXiv 原文</a><a class="link-chip" href="https://thinkercosmos.ubtrobot.com/thinker-rsi/" target="_blank" rel="noopener">🌐 项目主页</a><a class="link-chip" href="https://github.com/UBTECH-Robot/Thinker-RSI" target="_blank" rel="noopener">💻 开源代码</a></div>
+    </header>
+
+    <section class="section-card">
+      <h2>一句话总结（TL;DR）</h2>
+      <p>优必选团队提出并开源面向人形机器人桌面操作与全身移动操作的自改进具身 Harness——Thinker-RSI：采用 S2（高阶推理与多模态历史记忆/前瞻校验）、S1（融合 VLA、世界动作模型 Thinker-WM 与全身运动生成器的异构技能库）与 S0（实时逆解与底层控制）三系统协同架构，并构建“Harness RSI（优化策略编排与恢复策略）+ Policy RSI（利用执行反馈反哺底层模型）”的双闭环递归自改进机制。在 RoboDojo、RoboColiseum、DexJoCo 全面提分，并在优必选 Walker C1 人形真机将复杂抓放任务成功率从 ~6% 拉升至 44%。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>1. 核心问题与动机</h2>
+      <p>真实人形机器人既需要高频稳定的全身平衡与局部动作控制，又需要长程规划与异常恢复能力；现有系统往往只打磨单一 VLA 权重或静态工作流，缺乏“上层编排经验迭代”与“底层策略权重进化”的协同闭环。</p>
+      
+    </section>
+
+    <section class="section-card">
+      <h2>2. 方法架构与关键创新</h2>
+      <ul><li>S2-S1-S0 三层异构控制架构：S2 推理智能体负责任务分解、多模态记忆检索与预测动作校验；S1 统一调度 VLA、世界动作模型 Thinker-WM、几何条件动作生成与全身控制器；S0 执行高速实时逆运动学与底层关节环。</li><li>Harness RSI（外环系统自改进）：从物理试错与失败日志中总结任务策略、技能组合时序及失败恢复脚本，直接优化 Harness 编排与工具库。</li><li>Policy RSI（内环策略自改进）：收集真实执行成功轨迹与在线纠偏反馈数据，定期反哺训练更新 S1 层底层 VLA 与世界动作模型参数。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.18668/fig_1.jpg', 'Thinker-RSI 双闭环自改进流程（以 RoboDojo 叠碗任务为例）：失败续接与定向恢复记录同时驱动两条演化回路——A 环 Harness RSI 将记录沉淀为 S2 历史校验经验与成功片段索引；B 环 Policy RSI 则筛选高质子任务片段与时序对齐 RGB-D 数据反哺更新 S1 层 VLA 与 WAM 权重。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.18668/fig_1.jpg" alt="Thinker-RSI 的 Harness RSI 与 Policy RSI 双闭环协同演进架构图" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>Thinker-RSI 双闭环自改进流程（以 RoboDojo 叠碗任务为例）：失败续接与定向恢复记录同时驱动两条演化回路——A 环 Harness RSI 将记录沉淀为 S2 历史校验经验与成功片段索引；B 环 Policy RSI 则筛选高质子任务片段与时序对齐 RGB-D 数据反哺更新 S1 层 VLA 与 WAM 权重。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>3. 实验设置与核心定量结果</h2>
+      <ul><li>三大仿真基准验证：RoboDojo 成功率由 29% 升至 33%（加入深度预测进一步达 45%）；RoboColiseum 从 14% 翻倍提升至 32%；DexJoCo 灵巧操作基准从 55% 提升至 65%。</li><li>优必选 Walker C1 人形机器人真机测试：覆盖桌面抓放、叠碗与拨球等全身移动操作任务，依托 S2 调度与在线视觉纠错闭环，复杂真机抓放任务成功率从基线 ~6% 跃升至 44%。</li></ul>
+      <div class="figure-list">
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.18668/fig_2.jpg', '真实人形机器人四阶段长程全身操作演示序列：依次完成桌面抓放、转身面向收纳篮、下蹲抬篮以及返回清扫桌面，展示 S2-S1-S0 跨模块衔接能力。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.18668/fig_2.jpg" alt="Thinker-RSI 真机四阶段全身移动操作实验快照" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>真实人形机器人四阶段长程全身操作演示序列：依次完成桌面抓放、转身面向收纳篮、下蹲抬篮以及返回清扫桌面，展示 S2-S1-S0 跨模块衔接能力。</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <div class="figure-stage" onclick="openLightbox('../../assets/figures/2612.18668/fig_3.jpg', '多配置消融实验量化表（叠碗与倒球入瓶任务）：综合成功率从单 VLA 基线（S1+S0）的 5/20（25%）经引入 WAM RGB-D 校验升至 12/20（60%）、叠加 Harness RSI 达 16/20（80%），开启完整双闭环 RSI 后最终跃升至 18/20（90%）且 S2 Token 消耗降至 0.58M。')" title="点击放大查看">
+            <img src="../../assets/figures/2612.18668/fig_3.jpg" alt="Thinker-RSI 各模块及双闭环 RSI 消融实验成功率与 Token 开销表" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption"><strong>图注：</strong>多配置消融实验量化表（叠碗与倒球入瓶任务）：综合成功率从单 VLA 基线（S1+S0）的 5/20（25%）经引入 WAM RGB-D 校验升至 12/20（60%）、叠加 Harness RSI 达 16/20（80%），开启完整双闭环 RSI 后最终跃升至 18/20（90%）且 S2 Token 消耗降至 0.58M。</figcaption>
+        </figure></div>
+    </section>
+
+    <section class="section-card">
+      <h2>4. 开源代码与复现要点</h2>
+      <p>已正式开放项目主页（thinkercosmos.ubtrobot.com/thinker-rsi/）与 GitHub 开源仓库（github.com/UBTECH-Robot/Thinker-RSI），提供完整的三层框架接口与人形技能封装范式。</p>
+    </section>
+
+    <section class="section-card">
+      <h2>5. 局限性与研究启发</h2>
+      <ul><li>启发 1：在工程化人形系统中，Harness 层的经验积累（Harness RSI）见效快，与策略权重迭代（Policy RSI）结合形成“快慢双循环”，比单靠其中任何一条路线更具持续演化潜力。</li><li>局限性：涉及多模型（VLM + VLA + WAM + 全身控制器）协同，端侧机载算力预算与跨模块通讯延迟控制是实际部署的主要工程挑战。</li></ul>
+    </section>
+
+    <nav class="pager">
+      <a href="probe-demonstration-free-vla-adaptation.html">← 上一篇：ProBE：基于任务无关主动探测逆动力学的零示教 VLA 环境自适应</a>
+      <a href="tact-tactile-adaptive-control-generative-noise.html">下一篇：TACT：通过闭环调节生成式初始噪声实现灵巧手触觉力控自适应 →</a>
+    </nav>
+  </div>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged figure" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+  <script>
+    function openLightbox(src, cap) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = cap || '';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
