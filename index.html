@@ -490,7 +490,7 @@ a:hover { text-decoration: underline; }
     <header class="topbar">
       <div class="brand">
         <h1>🤖 具身智能每日精选 · Embodied AI Daily</h1>
-        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 6 天 · 55 篇）</p>
+        <p>每日追踪有实验支撑、有强背书的具身智能 / 机械臂操作 / 灵巧手 / Embodied Agent &amp; Harness / VLA·WAM·JEPA 前沿论文与项目（已收录 7 天 · 63 篇）</p>
       </div>
       <button class="theme-btn" onclick="toggleTheme()">🌓 切换主题</button>
     </header>
@@ -498,7 +498,7 @@ a:hover { text-decoration: underline; }
     <section class="controls">
       <div class="control-row" id="date-bar">
         <span class="control-label">日期：</span>
-        <button class="pill active" data-date="2026-12-30">2026-12-30 (8)</button><button class="pill" data-date="2026-12-29">2026-12-29 (8)</button><button class="pill" data-date="2026-12-28">2026-12-28 (8)</button><button class="pill" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
+        <button class="pill active" data-date="2026-12-31">2026-12-31 (8)</button><button class="pill" data-date="2026-12-30">2026-12-30 (8)</button><button class="pill" data-date="2026-12-29">2026-12-29 (8)</button><button class="pill" data-date="2026-12-28">2026-12-28 (8)</button><button class="pill" data-date="2026-12-27">2026-12-27 (8)</button><button class="pill" data-date="2026-12-26">2026-12-26 (8)</button><button class="pill" data-date="2026-12-25">2026-12-25 (15)</button><button class="pill" data-date="ALL">全部日期</button>
       </div>
       <div class="control-row" id="tag-bar">
         <span class="control-label">方向：</span>
@@ -511,6 +511,142 @@ a:hover { text-decoration: underline; }
 
     <main id="content">
       
+    <section class="day-section" data-section-date="2026-12-31">
+      <div class="day-header">
+        <h2 class="day-title">📅 2026-12-31 精选论文与项目</h2>
+        <span class="day-count">共 8 篇</span>
+      </div>
+      <div class="day-summary"><strong>今日导读：</strong>本日精选 8 篇兼具真机实验/严谨基准评测与顶尖高校/产业实验室背书的具身智能前沿论文与开源工作，全面覆盖五大方向：上交与港大 OpenDriveLab 联合开源的软体灵巧手在线学习框架（SoftSkill，抓握示教减少 72%，6 个未见环境 180/180 满分）；上交、Worldline Lab 与 BIGAI 联合提出的端到端 VLM 操作脚手架（RoboX，4 大仿真器零样本 75.8%→90.0%、真机 60.0%→88.0%）；哈工大（深圳）与中科大联合开源的机器人智能体历史遗忘与抢占机制（When Should Robot-Use Agents Forget?，Anchor Preemption 滑落闭环成功率 12.1%→64.3%）；UCSD、UT Austin 与 Amazon 联合提出并入选 CoRL 2026 Workshops 的异步推理指导 RL 框架（Agent-Guided RL，400 回合内达纯 RL 6.9× 成功吞吐）；北航与 SynapX 提出的弱视觉航位推算世界模型（DR-JEPA，30M 参数每 50 步 1 帧仍达 75.7%）；CMU、Bosch 与牛津联合提出的语义潜空间世界动作模型微调（SLAP，1/50 训练数据提速 2×+）；UTS 与 CSIRO 开源的动作感知 VLA 表征对齐（ActAlign，UR 真机跨视角 90% vs 50%）；以及 UMass Amherst 与 Analog 提出的意图解码灵巧手共享自主遥操作（SAID，13 项未见物体真机任务 88/130 vs 6/130）。</div>
+      <div class="grid">
+      <article class="card" data-tags="灵巧手|具身智能|机械臂操作" data-search="unlocking reliable dexterous manipulation from real-world online learning through a soft hand softskill：软体灵巧手赋能真机在线强化学习与高可靠灵巧操作 longyan wu, jieji ren, jun jiang, chenghang jiang, xinyu yang, junxi zhou, ziye wang, bangjun wang, ran huang, ningbin zhang, zhenjie yang, hongyang li, guoying gu 上海交通大学 (sjtu) 香港大学 (hku) / opendrivelab 上海创智学院 复旦大学 针对刚性灵巧手真机在线学习易损坏、逐关节控制数据需求庞大且接触适应性差的难题，提出融合软体气动灵巧手机械顺应性、基元化（primitive-based）控制与分阶段真机在线强化学习的 softskill 框架。抓握示教需求较逐关节控制减少 72%，在线适应后在原环境（30/30）及 6 个全新环境（180/180）均取得 100% 真机成功率，并攻克书签翻页（30/30）与水流冲洗食材等高接触动态任务，全面超越微调后的 π0.5。 上交 guoying gu 团队 + hku opendrivelab 联合开源，真机 6 个未见环境 180/180 满分 抓握示教减少 72% | 原/6 新环境真机 30/30 &amp; 180/180 (100%) | 书签翻页 30/30 灵巧手 具身智能 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span><span class="tag tag-fig">🖼 3 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/softskill-soft-hand-online-dexterous-learning.html">SoftSkill：软体灵巧手赋能真机在线强化学习与高可靠灵巧操作</a></h3>
+          <p class="card-title-en">Unlocking reliable dexterous manipulation from real-world online learning through a soft hand</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 上交 Guoying Gu 团队 + HKU OpenDriveLab 联合开源，真机 6 个未见环境 180/180 满分</div>
+            <div class="badge-exp">🧪 抓握示教减少 72% | 原/6 新环境真机 30/30 &amp; 180/180 (100%) | 书签翻页 30/30</div>
+          </div>
+          <p class="card-tldr">针对刚性灵巧手真机在线学习易损坏、逐关节控制数据需求庞大且接触适应性差的难题，提出融合软体气动灵巧手机械顺应性、基元化（Primitive-based）控制与分阶段真机在线强化学习的 SoftSkill 框架。抓握示教需求较逐关节控制减少 72%，在线适应后在原环境（30/30）及 6 个全新环境（180/180）均取得 100% 真机成功率，并攻克书签翻页（30/30）与水流冲洗食材等高接触动态任务，全面超越微调后的 π0.5。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.47051" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/OpenDriveLab/SoftSkill" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-31/softskill-soft-hand-online-dexterous-learning.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|机械臂操作|具身智能" data-search="robox: scaffolding end-to-end training for robot manipulation agents robox：面向机器人操作智能体端到端强化学习的原生脚手架 zixing lei, pei lin, haoyang li, anzhe chen, yichen li, gengze zhou, ye wang, chenxi xiao, ziyuan jiao, weixin li, siheng chen 上海交通大学 (sjtu) worldline lab 北京通用人工智能研究院 (bigai) 上海科技大学 中国人民大学 浙江大学 南京大学 阿德莱德大学 (aiml) 指出 cap-x 等代码策略脚手架将视觉定位外包给独立专家模型导致无法端到端训练，而 codex/claude code 等通用编程脚手架又因代码生成冗余拉长轨迹并阻碍 rl 收敛；为此提出专为端到端 vlm 操作设计的 robox 脚手架，将全部感知-决策收拢至单一可训练 vlm，结合批处理几何工具、反馈驱动技能与交接对齐分段，使 gpt-6-astra 在 4 大仿真器零样本成功率从 75.8% 跃升至 90.0%，真机从 60.0% 提升至 88.0%，端到端 rl 分布内再涨 +21.6 pp。 上交 siheng chen + worldline lab + bigai 等十校院联合出品，4 仿真器零样本 90.0% / 真机 88.0% 4 仿真器零样本 75.8%→90.0% | 真机零样本 60.0%→88.0% | rl 分布内 +21.6 pp agent/harness 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/robox-scaffolding-end-to-end-robot-agents.html">RoboX：面向机器人操作智能体端到端强化学习的原生脚手架</a></h3>
+          <p class="card-title-en">RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 上交 Siheng Chen + Worldline Lab + BIGAI 等十校院联合出品，4 仿真器零样本 90.0% / 真机 88.0%</div>
+            <div class="badge-exp">🧪 4 仿真器零样本 75.8%→90.0% | 真机零样本 60.0%→88.0% | RL 分布内 +21.6 pp</div>
+          </div>
+          <p class="card-tldr">指出 CaP-X 等代码策略脚手架将视觉定位外包给独立专家模型导致无法端到端训练，而 Codex/Claude Code 等通用编程脚手架又因代码生成冗余拉长轨迹并阻碍 RL 收敛；为此提出专为端到端 VLM 操作设计的 RoboX 脚手架，将全部感知-决策收拢至单一可训练 VLM，结合批处理几何工具、反馈驱动技能与交接对齐分段，使 GPT-6-Astra 在 4 大仿真器零样本成功率从 75.8% 跃升至 90.0%，真机从 60.0% 提升至 88.0%，端到端 RL 分布内再涨 +21.6 pp。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.46910" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-31/robox-scaffolding-end-to-end-robot-agents.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|具身智能|机械臂操作" data-search="when should robot-use agents forget? when should robot-use agents forget?：机器人智能体对话历史遗忘机制与视觉锚点抢占 yi zhang, linseng zhang, xiqiao xiong, xiang fan, hongwei du 哈尔滨工业大学（深圳） 中国科学技术大学 (ustc) 系统剖析多步对话历史对 robot-use agent 的双刃剑效应：通过“反事实抓后分支”评测发现，混合滑落与稳握场景下清空历史看似仅带来 +1.15 pp 微弱变化，实则掩盖了“滑落后清空暴涨 +44.3 pp、稳握时清空暴跌 -42.0 pp”的剧烈分化。据此提出零重训的 anchor preemption 在线干预机制，利用冻结视觉特征在异常瞬间暂停动作并清除陈旧对话，将突发滑落闭环成功率从 12.1% 提升至 64.3%。 哈工大（深圳）+ 中科大联合开源 rua-forget 审计工具包，揭示物理-记忆冲突机理 滑落清空历史 +44.3 pp vs 抓稳清空 -42.0 pp | anchor preemption 滑落闭环 12.1%→64.3% agent/harness 具身智能 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">具身智能</span><span class="tag">机械臂操作</span><span class="tag tag-fig">🖼 3 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/when-should-robot-use-agents-forget.html">When Should Robot-Use Agents Forget?：机器人智能体对话历史遗忘机制与视觉锚点抢占</a></h3>
+          <p class="card-title-en">When Should Robot-Use Agents Forget?</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 哈工大（深圳）+ 中科大联合开源 RUA-Forget 审计工具包，揭示物理-记忆冲突机理</div>
+            <div class="badge-exp">🧪 滑落清空历史 +44.3 pp vs 抓稳清空 -42.0 pp | Anchor Preemption 滑落闭环 12.1%→64.3%</div>
+          </div>
+          <p class="card-tldr">系统剖析多步对话历史对 Robot-Use Agent 的双刃剑效应：通过“反事实抓后分支”评测发现，混合滑落与稳握场景下清空历史看似仅带来 +1.15 pp 微弱变化，实则掩盖了“滑落后清空暴涨 +44.3 pp、稳握时清空暴跌 -42.0 pp”的剧烈分化。据此提出零重训的 Anchor Preemption 在线干预机制，利用冻结视觉特征在异常瞬间暂停动作并清除陈旧对话，将突发滑落闭环成功率从 12.1% 提升至 64.3%。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.41181" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/yikise/RUA-Forget" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-31/when-should-robot-use-agents-forget.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="Agent/Harness|机械臂操作|VLA/WAM/JEPA" data-search="agent-guided reinforcement learning for robot policy improvement agent-guided rl：基于异步推理智能体诊断与动作纠偏的高效机器人强化学习 weijun dong, carl qi, mingyuan zhang, manikantan nambi, lillian j. ratliff, jeroen vanbaar, dylan randle, jose barreiros 加州大学圣地亚哥分校 (uc san diego) 得克萨斯大学奥斯汀分校 (ut austin) amazon 东北大学 (northeastern university) 华盛顿大学 (university of washington) 针对通用机器人策略在强化学习微调时因盲目试错导致样本效率极低的痛点，提出将大模型先验转化为异步动作级指导的框架：当在线采样失败时，工具增强的推理智能体在后台异步诊断轨迹、定位可改进状态并生成反事实动作建议，再通过软模仿目标与 rl 损失联合引导探索。在 10 项 libero 操作任务、400 回合紧预算内取得最强纯 rl 基线 6.9× 的归一化成功吞吐量。 ucsd + ut austin + amazon 等联合出品（corl 2026 workshops），400 回合内达纯 rl 6.9× 吞吐 libero 10 任务 400 回合内实现纯 rl 基线 6.9× 归一化成功吞吐 agent/harness 机械臂操作 vla/wam/jepa">
+        <div>
+          <div class="card-meta"><span class="tag">Agent/Harness</span><span class="tag">机械臂操作</span><span class="tag">VLA/WAM/JEPA</span><span class="tag tag-fig">🖼 3 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/agent-guided-rl-robot-policy-improvement.html">Agent-Guided RL：基于异步推理智能体诊断与动作纠偏的高效机器人强化学习</a></h3>
+          <p class="card-title-en">Agent-Guided Reinforcement Learning for Robot Policy Improvement</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UCSD + UT Austin + Amazon 等联合出品（CoRL 2026 Workshops），400 回合内达纯 RL 6.9× 吞吐</div>
+            <div class="badge-exp">🧪 LIBERO 10 任务 400 回合内实现纯 RL 基线 6.9× 归一化成功吞吐</div>
+          </div>
+          <p class="card-tldr">针对通用机器人策略在强化学习微调时因盲目试错导致样本效率极低的痛点，提出将大模型先验转化为异步动作级指导的框架：当在线采样失败时，工具增强的推理智能体在后台异步诊断轨迹、定位可改进状态并生成反事实动作建议，再通过软模仿目标与 RL 损失联合引导探索。在 10 项 LIBERO 操作任务、400 回合紧预算内取得最强纯 RL 基线 6.9× 的归一化成功吞吐量。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.38679" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-31/agent-guided-rl-robot-policy-improvement.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作|具身智能" data-search="dr-jepa: dead reckoning with jepa world models for long-horizon manipulation under unreliable vision dr-jepa：面向不可靠视觉下长程操作的航位推算 jepa 世界模型 yonghao wang, yunpeng zhang, dalong du, shuai shen, yang li 北京航空航天大学 (beihang university) synapx 针对长程机械臂操作在相机丢帧、延迟或画质损坏时极易失效的问题，提出仅 30m 参数的航位推算联合嵌入预测世界模型 dr-jepa：联合学习前向与逆向动力学共享潜空间，在视觉缺失期间利用已执行动作持续前向推算“信念状态（belief state）”并在新帧到达时动态校准。单模型在 libero 40 任务达 85.6%，每 50 步仅看 1 帧仍达 75.7%，在 libero-vpro 陈旧单相机流评测以 58.9% 夺魁。 北航 + synapx 出品，30m 轻量化模型在 libero-vpro 陈旧单视角排名第一 (58.9%) libero 40 任务 85.6% | 每 50 步 1 帧 75.7% | 20 种帧损坏仅降 0.6 pp (83.8%) vla/wam/jepa 机械臂操作 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag">具身智能</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/dr-jepa-dead-reckoning-world-models.html">DR-JEPA：面向不可靠视觉下长程操作的航位推算 JEPA 世界模型</a></h3>
+          <p class="card-title-en">DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 北航 + SynapX 出品，30M 轻量化模型在 LIBERO-VPro 陈旧单视角排名第一 (58.9%)</div>
+            <div class="badge-exp">🧪 LIBERO 40 任务 85.6% | 每 50 步 1 帧 75.7% | 20 种帧损坏仅降 0.6 pp (83.8%)</div>
+          </div>
+          <p class="card-tldr">针对长程机械臂操作在相机丢帧、延迟或画质损坏时极易失效的问题，提出仅 30M 参数的航位推算联合嵌入预测世界模型 DR-JEPA：联合学习前向与逆向动力学共享潜空间，在视觉缺失期间利用已执行动作持续前向推算“信念状态（Belief State）”并在新帧到达时动态校准。单模型在 LIBERO 40 任务达 85.6%，每 50 步仅看 1 帧仍达 75.7%，在 LIBERO-VPro 陈旧单相机流评测以 58.9% 夺魁。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.35193" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-31/dr-jepa-dead-reckoning-world-models.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="predicting semantic latents for robust and efficient world-action models slap：预测语义潜表征实现高鲁棒、低数据高效世界动作模型 yiming gong, peter schaldenbrand, sandeep s. zachariah, kaihua chen, tarasha khurana, deva ramanan 卡内基梅隆大学 (cmu robotics institute) bosch 牛津大学 (university of oxford) 指出像素生成虽适合视频基座预训练，但作为机器人策略后训练目标会令模型过度敏感于光照和背景等无关外观噪声；提出语义潜动作后训练范式 slap，改为单次前向预测未来冻结 dino/siglip 语义潜表征并缓存视频 transformer 中间层 kv 来直接引导动作去噪。仅用 1/50 机器人数据即可在 libero-plus 追平 flex-π 且推理快 2.2×，真机每任务仅 30 条示教在 ood 光照/位姿扰动下超越 π0.5。 cmu deva ramanan 组 + bosch + 牛津联合提出，1/50 训练数据且推理提速 &gt;2× libero-plus 持平 sota 且仅用 2% 数据 (&gt;2× 速度) | 真机每任务 30 示教 ood 超越 π0.5 vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/slap-predicting-semantic-latents-wam.html">SLAP：预测语义潜表征实现高鲁棒、低数据高效世界动作模型</a></h3>
+          <p class="card-title-en">Predicting Semantic Latents for Robust and Efficient World-Action Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 CMU Deva Ramanan 组 + Bosch + 牛津联合提出，1/50 训练数据且推理提速 &gt;2×</div>
+            <div class="badge-exp">🧪 LIBERO-Plus 持平 SOTA 且仅用 2% 数据 (&gt;2× 速度) | 真机每任务 30 示教 OOD 超越 π0.5</div>
+          </div>
+          <p class="card-tldr">指出像素生成虽适合视频基座预训练，但作为机器人策略后训练目标会令模型过度敏感于光照和背景等无关外观噪声；提出语义潜动作后训练范式 SLAP，改为单次前向预测未来冻结 DINO/SigLIP 语义潜表征并缓存视频 Transformer 中间层 KV 来直接引导动作去噪。仅用 1/50 机器人数据即可在 LIBERO-Plus 追平 Flex-π 且推理快 2.2×，真机每任务仅 30 条示教在 OOD 光照/位姿扰动下超越 π0.5。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.24777" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-31/slap-predicting-semantic-latents-wam.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="VLA/WAM/JEPA|机械臂操作" data-search="actalign: action-aware representation alignment for generalizable vision-language-action models actalign：面向强泛化 vla 的动作感知表征对齐框架 yiyuan yang, guodong long, xiangpeng yang, dikai liu, qinghua lu, jing jiang 悉尼科技大学 (uts) 澳大利亚联邦科学与工业研究组织 (csiro) 针对互联网预训练 vlm 主干偏向静态物体语义而模糊细粒度动作动力学表征的问题，提出无需任何额外数据或人工标注的动作感知表征对齐框架 actalign：利用连续动作轨迹作为稠密监督，通过与扩散动作头共享的动作解码器把 vlm 视觉-语言隐层显式对齐到动作空间。libero-plus 域外均值达 78.4%（+4.3%），robotwin 2.0 random 达 91.6%，在 6-dof ur 真机未见相机视角测试中取得 9/10（90%）超越 π0.5（80%）与 qwengr00t（50%）。 uts + csiro 联合开源，ur 真机跨相机视角移位成功率 90% vs qwengr00t 50% libero-plus 78.4% (+4.3%) | robotwin 2.0 random 91.6% | ur 跨视角真机 9/10 (90%) vla/wam/jepa 机械臂操作">
+        <div>
+          <div class="card-meta"><span class="tag">VLA/WAM/JEPA</span><span class="tag">机械臂操作</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/actalign-action-aware-vla-alignment.html">ActAlign：面向强泛化 VLA 的动作感知表征对齐框架</a></h3>
+          <p class="card-title-en">ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UTS + CSIRO 联合开源，UR 真机跨相机视角移位成功率 90% vs QwenGR00T 50%</div>
+            <div class="badge-exp">🧪 LIBERO-Plus 78.4% (+4.3%) | RoboTwin 2.0 Random 91.6% | UR 跨视角真机 9/10 (90%)</div>
+          </div>
+          <p class="card-tldr">针对互联网预训练 VLM 主干偏向静态物体语义而模糊细粒度动作动力学表征的问题，提出无需任何额外数据或人工标注的动作感知表征对齐框架 ActAlign：利用连续动作轨迹作为稠密监督，通过与扩散动作头共享的动作解码器把 VLM 视觉-语言隐层显式对齐到动作空间。LIBERO-Plus 域外均值达 78.4%（+4.3%），RoboTwin 2.0 Random 达 91.6%，在 6-DoF UR 真机未见相机视角测试中取得 9/10（90%）超越 π0.5（80%）与 QwenGR00T（50%）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.21677" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/Lydia-yang/ActAlign" target="_blank" rel="noopener">Code/Project</a></div>
+          <a class="read-btn" href="days/2026-12-31/actalign-action-aware-vla-alignment.html">进入精读 →</a>
+        </div>
+      </article>
+      <article class="card" data-tags="灵巧手|具身智能" data-search="intent-driven shared autonomy enables in-hand manipulation in dexterous teleoperation said：基于操作意图解码的灵巧手共享自主在手遥操作框架 han yang, ziling chen, matteo grimaldi, tong jian, gregory r. freeburn, chuang gan, tao yu, saleh nabi 麻省大学阿默斯特分校 (umass amherst) analog devices dexterous ai group 针对缺少力反馈且人手-机械手构型异构导致传统运动学遥操作极难完成在手旋转/滑动的瓶颈，提出即插即用共享自主框架 said：人类操作员仅通过手势表达高层旋转/平移/保持等“操作意图”及方向速度，由基于数百个程序化物体强化学习并蒸馏至点云学生策略的通用灵巧控制器自主协同多指完成精细接触调控。在 13 项固定与机械臂搭载真机未见物体任务中达成 88/130（67.7%）成功率，碾压传统运动学遥操作的 6/130（4.6%）。 umass amherst（chuang gan 参与）+ analog 联合研究，13 项真机未见物体任务 88/130 vs 6/130 13 项真机未见物体在手操作 88/130 (67.7%) vs 直接运动学遥操作 6/130 (4.6%) 灵巧手 具身智能">
+        <div>
+          <div class="card-meta"><span class="tag">灵巧手</span><span class="tag">具身智能</span><span class="tag tag-fig">🖼 2 图</span></div>
+          <h3 class="card-title-cn"><a href="days/2026-12-31/said-intent-driven-shared-autonomy-dexterous.html">SAID：基于操作意图解码的灵巧手共享自主在手遥操作框架</a></h3>
+          <p class="card-title-en">Intent-Driven Shared Autonomy Enables In-Hand Manipulation in Dexterous Teleoperation</p>
+          <div class="badge-row">
+            <div class="badge-endorse">🏛 UMass Amherst（Chuang Gan 参与）+ Analog 联合研究，13 项真机未见物体任务 88/130 vs 6/130</div>
+            <div class="badge-exp">🧪 13 项真机未见物体在手操作 88/130 (67.7%) vs 直接运动学遥操作 6/130 (4.6%)</div>
+          </div>
+          <p class="card-tldr">针对缺少力反馈且人手-机械手构型异构导致传统运动学遥操作极难完成在手旋转/滑动的瓶颈，提出即插即用共享自主框架 SAID：人类操作员仅通过手势表达高层旋转/平移/保持等“操作意图”及方向速度，由基于数百个程序化物体强化学习并蒸馏至点云学生策略的通用灵巧控制器自主协同多指完成精细接触调控。在 13 项固定与机械臂搭载真机未见物体任务中达成 88/130（67.7%）成功率，碾压传统运动学遥操作的 6/130（4.6%）。</p>
+        </div>
+        <div class="card-footer">
+          <div class="ext-links"><a href="https://arxiv.org/abs/2612.20185" target="_blank" rel="noopener">arXiv</a></div>
+          <a class="read-btn" href="days/2026-12-31/said-intent-driven-shared-autonomy-dexterous.html">进入精读 →</a>
+        </div>
+      </article></div>
+    </section>
     <section class="day-section" data-section-date="2026-12-30">
       <div class="day-header">
         <h2 class="day-title">📅 2026-12-30 精选论文与项目</h2>
@@ -1446,7 +1582,7 @@ a:hover { text-decoration: underline; }
   <script>
     (function() {
       const params = new URLSearchParams(window.location.search);
-      let activeDate = params.get('date') || '2026-12-30';
+      let activeDate = params.get('date') || '2026-12-31';
       let activeTag = 'ALL';
       let query = '';
 
@@ -1457,7 +1593,7 @@ a:hover { text-decoration: underline; }
       const emptyEl = document.getElementById('empty-state');
 
       if (!dateBtns.some(b => b.dataset.date === activeDate)) {
-        activeDate = '2026-12-30';
+        activeDate = '2026-12-31';
       }
 
       function applyFilters() {

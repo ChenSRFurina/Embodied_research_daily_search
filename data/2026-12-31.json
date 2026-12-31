@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-31",
+  "daily_summary": "本日精选 8 篇兼具真机实验/严谨基准评测与顶尖高校/产业实验室背书的具身智能前沿论文与开源工作，全面覆盖五大方向：上交与港大 OpenDriveLab 联合开源的软体灵巧手在线学习框架（SoftSkill，抓握示教减少 72%，6 个未见环境 180/180 满分）；上交、Worldline Lab 与 BIGAI 联合提出的端到端 VLM 操作脚手架（RoboX，4 大仿真器零样本 75.8%→90.0%、真机 60.0%→88.0%）；哈工大（深圳）与中科大联合开源的机器人智能体历史遗忘与抢占机制（When Should Robot-Use Agents Forget?，Anchor Preemption 滑落闭环成功率 12.1%→64.3%）；UCSD、UT Austin 与 Amazon 联合提出并入选 CoRL 2026 Workshops 的异步推理指导 RL 框架（Agent-Guided RL，400 回合内达纯 RL 6.9× 成功吞吐）；北航与 SynapX 提出的弱视觉航位推算世界模型（DR-JEPA，30M 参数每 50 步 1 帧仍达 75.7%）；CMU、Bosch 与牛津联合提出的语义潜空间世界动作模型微调（SLAP，1/50 训练数据提速 2×+）；UTS 与 CSIRO 开源的动作感知 VLA 表征对齐（ActAlign，UR 真机跨视角 90% vs 50%）；以及 UMass Amherst 与 Analog 提出的意图解码灵巧手共享自主遥操作（SAID，13 项未见物体真机任务 88/130 vs 6/130）。",
+  "papers": [
+    {
+      "id": "2612.47051",
+      "slug": "softskill-soft-hand-online-dexterous-learning",
+      "title": "Unlocking reliable dexterous manipulation from real-world online learning through a soft hand",
+      "short_title": "SoftSkill：软体灵巧手赋能真机在线强化学习与高可靠灵巧操作",
+      "published": "2026-12-29",
+      "authors": "Longyan Wu, Jieji Ren, Jun Jiang, Chenghang Jiang, Xinyu Yang, Junxi Zhou, Ziye Wang, Bangjun Wang, Ran Huang, Ningbin Zhang, Zhenjie Yang, Hongyang Li, Guoying Gu",
+      "institutions": [
+        "上海交通大学 (SJTU)",
+        "香港大学 (HKU) / OpenDriveLab",
+        "上海创智学院",
+        "复旦大学"
+      ],
+      "tags": [
+        "灵巧手",
+        "具身智能",
+        "机械臂操作"
+      ],
+      "endorsement": "上交 Guoying Gu 团队 + HKU OpenDriveLab 联合开源，真机 6 个未见环境 180/180 满分",
+      "experiment_badge": "抓握示教减少 72% | 原/6 新环境真机 30/30 & 180/180 (100%) | 书签翻页 30/30",
+      "tldr": "针对刚性灵巧手真机在线学习易损坏、逐关节控制数据需求庞大且接触适应性差的难题，提出融合软体气动灵巧手机械顺应性、基元化（Primitive-based）控制与分阶段真机在线强化学习的 SoftSkill 框架。抓握示教需求较逐关节控制减少 72%，在线适应后在原环境（30/30）及 6 个全新环境（180/180）均取得 100% 真机成功率，并攻克书签翻页（30/30）与水流冲洗食材等高接触动态任务，全面超越微调后的 π0.5。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.47051",
+        "project": "https://opendrivelab.com/SoftSkill",
+        "code": "https://github.com/OpenDriveLab/SoftSkill"
+      },
+      "deep_read": {
+        "motivation": "高自由度刚性灵巧手在真机开展在线强化学习试错时极易因刚性碰撞损坏硬件或打飞物体，而传统逐关节模仿学习不仅需要海量示教数据，面对环境变化与外力扰动时也缺乏物理层面的被动顺应与在线快速自纠偏能力。",
+        "method": [
+          "软体气动灵巧手硬件顺应底座：利用软体手本身的机械柔顺性安全吸收真机探索过程中的高频碰撞与接触冲击，从物理层解锁高安全性的真机在线 RL 试错。",
+          "基元化动作抽象（Primitive-Based Control）：将高维逐关节空间压缩为结构化操作基元，大幅降低动作探索维度，使抓握示教需求直降 72%。",
+          "分阶段真机在线强化学习（Stage-Specific Online RL）：在真机闭环中针对任务关键阶段实施精准在线策略微调，实现抗物理/人为扰动的快速适应。"
+        ],
+        "experiments": [
+          "真机抓握与跨环境鲁棒性：在线适应后在原始测试环境达到 100%（30/30）成功率，在 6 个全新未见环境中同样保持 100%（180/180）零失误表现，稳定抵御物理与人为干扰。",
+          "长程接触密集与动态任务：在书签感知翻页任务取得 30/30 满分，并在水流动态交互的食材冲洗任务中稳定完成操作；在自适应抓握、翻页及冲洗三类任务上均显著优于微调后的 π0.5（SFT）基线。"
+        ],
+        "reproducibility": "已同步上线项目主页（opendrivelab.com/SoftSkill）与官方 GitHub 开源仓库（github.com/OpenDriveLab/SoftSkill），涵盖软体手控制接口、基元策略与在线 RL 训练流程。",
+        "limitations_and_takeaways": [
+          "启发 1：“硬件顺应性 + 基元动作压缩 + 真机在线 RL”形成了极佳的正向飞轮，大幅降低示教采集门槛的同时将真机在线适应推向 100% 可靠性。",
+          "局限性：依赖特定软体气动灵巧手的传感/驱动构型，向高精度刚性工业手迁移时仍需额外力控阻尼与安全约束配合。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.47051/fig_1.jpg",
+              "caption": "SoftSkill 系统总览：(A) 软体手结合基元化控制将逐关节高频精调压缩为面向多尺度的通用操作基元，大幅降低示教需求；(B) 分阶段真机在线强化学习针对开盖、拨书签、翻页等阶段独立精调；(C) 在未见环境、未知物体、书签翻页、食材冲洗及人为干扰下抓取成功率从 50% 提升至 100%。",
+              "alt": "SoftSkill 软体灵巧手基元控制与分阶段真机在线强化学习总览图"
+            },
+            {
+              "src": "assets/figures/2612.47051/fig_3.jpg",
+              "caption": "两阶段训练与推理架构：先以人类示教离线微调 π0.5 VLA 基座并训练带重构解码器的 RL-token 编码器与多阶段预测器；真机在线阶段冻结主干，由阶段预测器按时间步切换并调用各阶段专属 Actor-Critic（πk, Qk）输出修正动作。",
+              "alt": "SoftSkill VLA 基座离线微调与分阶段在线 RL 架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.47051/fig_2.jpg",
+              "caption": "6 种桌面材质与外力扰动真机对比：微调 π0.5（SFT）在六类表面成功率仅为 33%–60%（扰动下 0/30），而 SoftSkill 在线适应后在全部 6 个表面上对已见/未见物体均取得 30/30（100%），在物体人为扰动下仍达 28/30（93.3%）。",
+              "alt": "SoftSkill 与 π0.5 (SFT) 在 6 种表面与扰动条件下的真机成功率对比表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.46910",
+      "slug": "robox-scaffolding-end-to-end-robot-agents",
+      "title": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+      "short_title": "RoboX：面向机器人操作智能体端到端强化学习的原生脚手架",
+      "published": "2026-12-29",
+      "authors": "Zixing Lei, Pei Lin, Haoyang Li, Anzhe Chen, Yichen Li, Gengze Zhou, Ye Wang, Chenxi Xiao, Ziyuan Jiao, Weixin Li, Siheng Chen",
+      "institutions": [
+        "上海交通大学 (SJTU)",
+        "Worldline Lab",
+        "北京通用人工智能研究院 (BIGAI)",
+        "上海科技大学",
+        "中国人民大学",
+        "浙江大学",
+        "南京大学",
+        "阿德莱德大学 (AIML)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "机械臂操作",
+        "具身智能"
+      ],
+      "endorsement": "上交 Siheng Chen + Worldline Lab + BIGAI 等十校院联合出品，4 仿真器零样本 90.0% / 真机 88.0%",
+      "experiment_badge": "4 仿真器零样本 75.8%→90.0% | 真机零样本 60.0%→88.0% | RL 分布内 +21.6 pp",
+      "tldr": "指出 CaP-X 等代码策略脚手架将视觉定位外包给独立专家模型导致无法端到端训练，而 Codex/Claude Code 等通用编程脚手架又因代码生成冗余拉长轨迹并阻碍 RL 收敛；为此提出专为端到端 VLM 操作设计的 RoboX 脚手架，将全部感知-决策收拢至单一可训练 VLM，结合批处理几何工具、反馈驱动技能与交接对齐分段，使 GPT-6-Astra 在 4 大仿真器零样本成功率从 75.8% 跃升至 90.0%，真机从 60.0% 提升至 88.0%，端到端 RL 分布内再涨 +21.6 pp。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.46910"
+      },
+      "deep_read": {
+        "motivation": "前沿 VLM 已具备较强的空间目标选择与末端位姿生成潜力，但现有 Robot-Use Agent 脚手架存在两难：代码策略类脚手架把核心感知接地外包给冻结的外部专家模型，阻断了梯度与 RL 优化；通用数字编程脚手架则因冗长的代码编写与运行超时大幅降低端到端强化学习采样效率。",
+        "method": [
+          "单一可训练 VLM 闭环统一：将目标定位、子目标规划与连续度量末端位姿生成全部保留在同一个可训练 VLM 内部，直接将原始观测映射为连续执行指令，无需外挂冻结视觉专家。",
+          "批处理几何工具与反馈技能（Batched Geometric Tools & Feedback-Driven Skills）：通过并行几何查询缓解 RL 冷启动难题，并借助执行后状态反馈技能加速成功轨迹采样。",
+          "交接对齐分段（Handoff-Aligned Segmentation）：将长程操作轨迹按物理阶段切换边界切分为对齐片段，支撑稳定的长程端到端 RL 信用分配与训练。"
+        ],
+        "experiments": [
+          "跨仿真器零样本评测：相比 Codex 编程脚手架，RoboX 驱动 GPT-6-Astra 在 4 个仿真环境上的平均零样本成功率由 75.8% 提升至 90.0%。",
+          "真机机械臂零样本验证：在物理机械臂多步接触操作测试中，零样本成功率从 60.0% 大幅提升至 88.0%。",
+          "端到端 RL 增益对比：在端到端强化学习阶段，RoboX 带来分布内任务 +21.6 pp、未见物体类别 +7.4 pp 的显著提升，大幅领先 Claude Code 脚手架（+8.5 pp / +2.9 pp）。"
+        ],
+        "reproducibility": "论文给出了完整的动作块输出规范、批处理几何工具接口与交接分段 RL 训练策略，代码仓库尚待作者后续公开。",
+        "limitations_and_takeaways": [
+          "启发 1：Agent Harness 的设计决定了 VLM 能否真正“可训”——剥离非必要的通用代码生成包袱、以交接点对齐轨迹分段，能将端到端 RL 收益放大近 2.5 倍。",
+          "局限性：官方开源代码尚未随预印本同步释放，且闭环性能上限仍部分受制于底层几何工具对强反光/透明物体的深度估计精度。"
+        ],
+        "figures": {
+          "experiments": [
+            {
+              "src": "assets/figures/2612.46910/fig_1.jpg",
+              "caption": "RoboX 关键模块消融对比表：在固定闭环结构下，完整 RoboX 在 Qwen3.8-Max 上取得 44.2% 平均成功率（69 轮、152k 输出 Token），移除技能（41.7%）、精简工具（37.5%）或拆为细粒度工具（25.8%）均导致显著性能滑坡。",
+              "alt": "RoboX 核心组件在 Qwen3.8-Max 与 Flash-Next 上的消融实验表"
+            },
+            {
+              "src": "assets/figures/2612.46910/fig_2.jpg",
+              "caption": "端到端 RL 训练曲线与交互开销：(a) 随着 RL 步数推进，RoboX 在未见类别与已见类别任务上分别获得 +7.4 pp 与 +4.7 pp 提升，显著领先 Claude Code（+2.9 pp / +2.1 pp）；(b) 训练期间交互轮数下降 1.5%，评估阶段交互轮数与输出 Token 分别减少 6.3% 与 8.8%。",
+              "alt": "RoboX 随 RL 步数变化的零样本成功率与交互 Token 开销曲线"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.41181",
+      "slug": "when-should-robot-use-agents-forget",
+      "title": "When Should Robot-Use Agents Forget?",
+      "short_title": "When Should Robot-Use Agents Forget?：机器人智能体对话历史遗忘机制与视觉锚点抢占",
+      "published": "2026-12-24",
+      "authors": "Yi Zhang, Linseng Zhang, Xiqiao Xiong, Xiang Fan, Hongwei Du",
+      "institutions": [
+        "哈尔滨工业大学（深圳）",
+        "中国科学技术大学 (USTC)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "具身智能",
+        "机械臂操作"
+      ],
+      "endorsement": "哈工大（深圳）+ 中科大联合开源 RUA-Forget 审计工具包，揭示物理-记忆冲突机理",
+      "experiment_badge": "滑落清空历史 +44.3 pp vs 抓稳清空 -42.0 pp | Anchor Preemption 滑落闭环 12.1%→64.3%",
+      "tldr": "系统剖析多步对话历史对 Robot-Use Agent 的双刃剑效应：通过“反事实抓后分支”评测发现，混合滑落与稳握场景下清空历史看似仅带来 +1.15 pp 微弱变化，实则掩盖了“滑落后清空暴涨 +44.3 pp、稳握时清空暴跌 -42.0 pp”的剧烈分化。据此提出零重训的 Anchor Preemption 在线干预机制，利用冻结视觉特征在异常瞬间暂停动作并清除陈旧对话，将突发滑落闭环成功率从 12.1% 提升至 64.3%。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.41181",
+        "code": "https://github.com/yikise/RUA-Forget"
+      },
+      "deep_read": {
+        "motivation": "基于 VLM 的机器人智能体依赖长程对话历史记忆追踪任务进度，但当物理世界在动作途中发生意外突变（如物体悄然从夹爪滑落）时，对话记录中仍残留“物体已抓稳”的陈旧断言，直接压制当前视觉证据并导致执行崩溃。",
+        "method": [
+          "反事实抓后分支评测（Counterfactual Post-Grasp Branching）：从完全相同的抓取确认状态出发，分别衍生“保持抓稳”与“物体滑落”两条物理分支，在注入相同实时相机画面的条件下严格对照保留与清空对话历史的策略差异。",
+          "三类记忆致错诊断：明确揭示陈旧对话通过“强迫沿用过期计划”“偏置视觉校验使模型盲信物体仍在手中”以及“延迟遗忘耗尽步数预算”三种路径破坏闭环恢复。",
+          "视觉锚点抢占（Anchor Preemption）：利用冻结视觉编码器特征在线监测运动中的物理状态一致性，一旦触发异常立即抢占中止当前动作并精准清空陈旧对话，Pure-Visual 变体无需重训即可跨模型规模零样本迁移。"
+        ],
+        "experiments": [
+          "反事实分化量化：在核心 4B-RL 策略上，整体均值 +1.15 pp 掩盖了滑落分支 +44.3 pp 的巨大收益与稳握分支 -42.0 pp 的严重损失，证明“何时忘”远比“全留或全忘”关键。",
+          "闭环滑落恢复性能：引入 Anchor Preemption 后，预定滑落场景下的闭环任务成功率从 12.1% 跃升至 64.3%（+52.2 pp），且无需对底层策略做任何参数微调。"
+        ],
+        "reproducibility": "已正式开源审计工具包与实验代码（github.com/yikise/RUA-Forget），可作为独立中间层接入各类多轮 VLM Robot-Use Agent。",
+        "limitations_and_takeaways": [
+          "启发 1：在具身 Agent 评测中仅看总体平均分极易被正负抵消假象误导，针对物理异常状态开展反事实分支审计是诊断 Harness 记忆缺陷的利器。",
+          "局限性：抢占触发依赖冻结视觉编码器对关键持物特征的判别灵敏度，当目标物体极小或被夹爪完全遮挡时仍可能产生漏检。"
+        ],
+        "figures": {
+          "motivation": [
+            {
+              "src": "assets/figures/2612.41181/fig_1.jpg",
+              "caption": "反事实抓后分支示例：共享相同的“确认抓稳”历史对话与实时双视角观测。(a) 物体仍稳握时，保留对话可顺利放入篮中，清空对话则误松爪掉落；(b) 物体悄然滑落桌面后，保留陈旧对话导致空爪前往目标篮失败，及时清空对话方可重新抓取成功。",
+              "alt": "抓稳与悄然滑落两种反事实分支下保留与清空对话历史的对立结果示例"
+            }
+          ],
+          "method": [
+            {
+              "src": "assets/figures/2612.41181/fig_3.jpg",
+              "caption": "滑落恢复失败三大归因（左）与 Anchor Preemption 视觉锚点抢占机制（右）：通过对比确认抓握时刻与运动中轮询的冻结视觉特征差异检测滑落异常，一旦触发立即暂停运动、刷新双视角并清空陈旧对话以触发重规划重抓，全流程无需策略重训。",
+              "alt": "滑落失败诊断与 Anchor Preemption 视觉监控抢占清空机制流程图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.41181/fig_2.jpg",
+              "caption": "4B-RL 策略反事实清空效应（Clear − Retain，N=131）：抓落分支净增 +44.3 pp，稳握分支净降 −42.0 pp，二者正负剧烈分化导致均衡样本总均值仅为 +1.15 pp（置信区间跨越零点），揭示传统汇总指标对物理-记忆冲突的掩盖。",
+              "alt": "不同物理分支下清空对话历史的净成功率变化柱状对比图"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.38679",
+      "slug": "agent-guided-rl-robot-policy-improvement",
+      "title": "Agent-Guided Reinforcement Learning for Robot Policy Improvement",
+      "short_title": "Agent-Guided RL：基于异步推理智能体诊断与动作纠偏的高效机器人强化学习",
+      "published": "2026-12-23",
+      "authors": "Weijun Dong, Carl Qi, Mingyuan Zhang, Manikantan Nambi, Lillian J. Ratliff, Jeroen Vanbaar, Dylan Randle, Jose Barreiros",
+      "institutions": [
+        "加州大学圣地亚哥分校 (UC San Diego)",
+        "得克萨斯大学奥斯汀分校 (UT Austin)",
+        "Amazon",
+        "东北大学 (Northeastern University)",
+        "华盛顿大学 (University of Washington)"
+      ],
+      "tags": [
+        "Agent/Harness",
+        "机械臂操作",
+        "VLA/WAM/JEPA"
+      ],
+      "endorsement": "UCSD + UT Austin + Amazon 等联合出品（CoRL 2026 Workshops），400 回合内达纯 RL 6.9× 吞吐",
+      "experiment_badge": "LIBERO 10 任务 400 回合内实现纯 RL 基线 6.9× 归一化成功吞吐",
+      "tldr": "针对通用机器人策略在强化学习微调时因盲目试错导致样本效率极低的痛点，提出将大模型先验转化为异步动作级指导的框架：当在线采样失败时，工具增强的推理智能体在后台异步诊断轨迹、定位可改进状态并生成反事实动作建议，再通过软模仿目标与 RL 损失联合引导探索。在 10 项 LIBERO 操作任务、400 回合紧预算内取得最强纯 RL 基线 6.9× 的归一化成功吞吐量。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.38679"
+      },
+      "deep_read": {
+        "motivation": "基于通用机器人策略开展在线强化学习往往受困于稀疏奖励下的盲目探索，策略必须耗费大量交互预算才能偶然发现修正路径；与此同时，现代基础模型虽拥有丰富的成败因果与反事实纠偏常识，却缺乏无需阻塞在线采样环的有效注入机制。",
+        "method": [
+          "异步工具增强轨迹诊断（Asynchronous Failure Diagnosis）：每当策略 rollout 失败，后台异步运行的推理智能体借助空间/状态分析工具剖析失败片段，精准定位关键失误状态并提出局部修正动作建议，完全不阻塞前台物理仿真或真机采样吞吐。",
+          "软模仿引导 RL 目标（Soft Imitation + RL Loss）：将推理智能体给出的动作提案作为软模仿正则项融入标准 RL 策略更新，在不锁死探索空间的前提下把后续采样定向牵引至高价值区域。",
+          "容错协同优势：即便推理智能体本身属于较弱模型、直接模仿其建议表现不佳，结合 RL 奖励闭环后仍能筛选并超越单纯模仿智能体或纯 RL。"
+        ],
+        "experiments": [
+          "LIBERO 紧预算样本效率评测：在 10 项 LIBERO 操作任务与 400 回合严格交互预算限制下，该方法取得最强纯 RL 基线 6.9× 的归一化成功吞吐量。",
+          "弱智能体指导消融：实验证明在混合 RL 框架下，策略性能显著高于直接行为克隆/模仿推理智能体的修正动作，验证了软指导与自主强化学习互补的有效性。"
+        ],
+        "reproducibility": "作者团队已于 CoRL 2026 Workshops（R2RL & CSIR）报告框架细节，异步诊断管线可与主流 PPO/SAC 类具身 RL 框架解耦集成。",
+        "limitations_and_takeaways": [
+          "启发 1：让慢速高智商推理 Agent 异步站在 RL 训练环“旁路”当教练（而非塞进实时控制环），既白嫖了大模型反事实纠偏先验，又保留了高频策略的实时性与超越教师的上限。",
+          "局限性：目前核心定量结果集中在 LIBERO 10 项仿真任务上，真机长时间连续在线采集下的安全性与奖励函数工程开销仍需进一步验证。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.38679/fig_1.jpg",
+              "caption": "异步智能体指导强化学习框架（左）与总体对比（右）：在线失败轨迹送入异步工具增强诊断智能体（调用 SAM3、Python 与可视化工具）生成状态-动作纠偏提案并经软模仿注入 RL 更新，整体成功率与归一化成功吞吐量达到 0.88 / 0.96（纯 RL 仅 0.20 / 0.14）。",
+              "alt": "Agent-Guided RL 异步轨迹诊断架构与总成功率/吞吐量对比图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.38679/fig_2.jpg",
+              "caption": "Task 18（将煎锅放上炉灶）失败轨迹诊断实例：推理智能体分阶段定位煎锅与摩卡壶、在点云上通过 PCA 求解锅柄主轴并通过多视角叠加可视化验证抓握点，最终定位碰撞失误时刻并输出 26 条带自然语言解释的动作残差修正提案。",
+              "alt": "Agent-Guided RL 在 Task 18 失败轨迹上的多轮工具诊断与纠偏可视化示例"
+            },
+            {
+              "src": "assets/figures/2612.38679/fig_3.jpg",
+              "caption": "10 项 LIBERO 任务在 400 回合在线交互预算内的归一化成功吞吐量曲线（6 随机种子均值及标准误阴影）：完整方法在平均表现与几乎全部子任务上持续显著领先 DAgger + Agent Proposal、RL Token、DSRL 与基础 π0.5 策略。",
+              "alt": "Agent-Guided RL 与基线在 10 项 LIBERO 任务上的 400 回合样本效率曲线"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.35193",
+      "slug": "dr-jepa-dead-reckoning-world-models",
+      "title": "DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision",
+      "short_title": "DR-JEPA：面向不可靠视觉下长程操作的航位推算 JEPA 世界模型",
+      "published": "2026-12-21",
+      "authors": "Yonghao Wang, Yunpeng Zhang, Dalong Du, Shuai Shen, Yang Li",
+      "institutions": [
+        "北京航空航天大学 (Beihang University)",
+        "SynapX"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作",
+        "具身智能"
+      ],
+      "endorsement": "北航 + SynapX 出品，30M 轻量化模型在 LIBERO-VPro 陈旧单视角排名第一 (58.9%)",
+      "experiment_badge": "LIBERO 40 任务 85.6% | 每 50 步 1 帧 75.7% | 20 种帧损坏仅降 0.6 pp (83.8%)",
+      "tldr": "针对长程机械臂操作在相机丢帧、延迟或画质损坏时极易失效的问题，提出仅 30M 参数的航位推算联合嵌入预测世界模型 DR-JEPA：联合学习前向与逆向动力学共享潜空间，在视觉缺失期间利用已执行动作持续前向推算“信念状态（Belief State）”并在新帧到达时动态校准。单模型在 LIBERO 40 任务达 85.6%，每 50 步仅看 1 帧仍达 75.7%，在 LIBERO-VPro 陈旧单相机流评测以 58.9% 夺魁。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.35193"
+      },
+      "deep_read": {
+        "motivation": "绝大多数现有 VLA 与世界模型强依赖每一步都能获取新鲜、无损的实时图像观测；一旦遭遇无线传输丢帧、遮挡、画面冻结或高延迟，策略动作会迅速发散或原地停滞。",
+        "method": [
+          "前向-逆向联合潜空间（Joint Forward & Inverse Dynamics）：构建 30M 参数轻量化 JEPA 潜空间，在无需在线树搜索或专家动作模仿的前提下分解长程子目标并直接经逆向动力学生成动作。",
+          "潜空间航位推算（Latent Dead Reckoning）：当新鲜视觉观测缺席或延迟时，前向动力学预测器依据实际执行的动作序列持续推演内部信念状态；一旦新图像到达，即刻融合新观测消除累积漂移。",
+          "信念误差可解释性保障：线性探针分析证实模型能在长达 15–19 个动作块盲区中维持厘米级末端与物体位置信念。"
+        ],
+        "experiments": [
+          "LIBERO 4 套件全任务评测：单个 30M 模型覆盖 40 项任务取得 85.6% 平均成功率；在极端稀疏视觉（每 50 步仅提供 1 帧，相当于子目标视野的 2 倍）下仍保持 75.7% 成功率。",
+          "LIBERO-VPro 不可靠视觉基准：在仅使用单一第三人称延迟/陈旧相机流时取得 58.9% 第一名（超越 LingBot-VA 的 55.8% 与 LaWAM 的 10.0%）；面对 20 种临时帧损坏测试，成功率仅微降 0.6 pp（83.8%），而对比模型普遍暴跌 12.5–29.1 pp。",
+          "信念漂移探针量化：经历 15–19 个无视觉动作块后，DR-JEPA 末端位置线性探针误差仅从 4.7 cm 缓慢增至 7.2 cm（Hold 基线 22.0→46.2 cm，GRU 6.2→19.2 cm），被移动物体位置误差保持在 9.5→10.9 cm。"
+        ],
+        "reproducibility": "模型体量仅 30M 参数，训练与推理显存门槛极低，涵盖 LIBERO、OGBench 与 Push-T 多基准验证协议。",
+        "limitations_and_takeaways": [
+          "启发 1：在 JEPA 世界模型中将前向状态预测器直接改造为“盲走航位推算 + 偶发视觉纠偏”的状态滤波器，用极小参数量换来了对丢帧/噪声的压倒性鲁棒性。",
+          "局限性：对于未在动作因果链上的外部突发动态干扰（如他人盲区搬走物体），无视觉期间的航位推算无法感知外部状态突变。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.35193/fig_1.jpg",
+              "caption": "(a) 执行阶段四类不可靠视觉干扰（缺帧、延迟、损坏、扰动）；(b) DR-JEPA 潜空间“预测-校准-控制”机制：丢帧时靠动作前向推算信念状态，迟到帧到达时回溯校准并向前重演，损坏帧则由门控权重 κ≈0 自动屏蔽，同时由逆向动力学持续生成动作直至抵达信念子目标。",
+              "alt": "不可靠视觉退化场景分类与 DR-JEPA 潜空间航位推算原理图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.35193/fig_2.jpg",
+              "caption": "LIBERO-10 与 LIBERO-Goal 在闭环、每 25/50 步一帧及随机丢帧（仅保留 20%/10%）下的成功率（%）：在最严苛的每 50 步一帧与 0.1 随机留存率下，DR-JEPA 分别取得 60.7%/57.2%（LIBERO-10）与 83.3%/84.7%（LIBERO-Goal），大幅领先 Hold、Chunking、GRU 与 Expert BC 基线。",
+              "alt": "DR-JEPA 与多类基线在稀疏及随机丢帧设置下的 LIBERO 成功率对比表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.24777",
+      "slug": "slap-predicting-semantic-latents-wam",
+      "title": "Predicting Semantic Latents for Robust and Efficient World-Action Models",
+      "short_title": "SLAP：预测语义潜表征实现高鲁棒、低数据高效世界动作模型",
+      "published": "2026-12-15",
+      "authors": "Yiming Gong, Peter Schaldenbrand, Sandeep S. Zachariah, Kaihua Chen, Tarasha Khurana, Deva Ramanan",
+      "institutions": [
+        "卡内基梅隆大学 (CMU Robotics Institute)",
+        "Bosch",
+        "牛津大学 (University of Oxford)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
+      "endorsement": "CMU Deva Ramanan 组 + Bosch + 牛津联合提出，1/50 训练数据且推理提速 >2×",
+      "experiment_badge": "LIBERO-Plus 持平 SOTA 且仅用 2% 数据 (>2× 速度) | 真机每任务 30 示教 OOD 超越 π0.5",
+      "tldr": "指出像素生成虽适合视频基座预训练，但作为机器人策略后训练目标会令模型过度敏感于光照和背景等无关外观噪声；提出语义潜动作后训练范式 SLAP，改为单次前向预测未来冻结 DINO/SigLIP 语义潜表征并缓存视频 Transformer 中间层 KV 来直接引导动作去噪。仅用 1/50 机器人数据即可在 LIBERO-Plus 追平 Flex-π 且推理快 2.2×，真机每任务仅 30 条示教在 OOD 光照/位姿扰动下超越 π0.5。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.24777",
+        "project": "https://nickgong1.github.io/slap-project/"
+      },
+      "deep_read": {
+        "motivation": "基于视频生成模型（VGM）改造的世界动作模型通常保留了像素级未来帧预测或联合视频去噪，不仅导致推理时耗时冗长，且像素重建损失迫使策略浪费容量拟合桌面纹理、光照阴影等控制无关干扰因子，损害域外泛化。",
+        "method": [
+          "语义潜表征替代像素目标：后训练阶段放弃预测原始 RGB 像素，转为回归未来帧的冻结视觉语义编码（如 DINO / SigLIP 特征），天生免疫光照与表面纹理微扰。",
+          "单次前向逆向动力学（Single-Pass IDM）：彻底移除运行期高开销的多步迭代视频去噪，在单次前向传播中完成未来语义潜表征预测，并将动作头条件建立在缓存的中间层 Key/Value 之上。",
+          "早层截断读出（Early-Layer Readout）：从视频 Transformer 中间层（如第 15 层）直接读出语义表征并丢弃后续冗余深层，同步提升动作预测精度与前向推理速度。"
+        ],
+        "experiments": [
+          "LIBERO-Plus 域外鲁棒性评测：在仅使用并发最优模型 1/50（2%）机器人训练数据的前提下，成功追平 Flex-π（joint）任务成功率，同时推理速度达到 Flex-π 的 2.2×、Fast-WAM 的约 1.9×。",
+          "真机少样本 OOD 泛化（摆杯子、理线缆等高精度桌面任务）：每任务仅采集 30 条真实示教，在桌面外观/光照剧变及夹爪初始位姿偏移测试下均显著超越强基线 π0.5。"
+        ],
+        "reproducibility": "已开通项目主页（nickgong1.github.io/slap-project/）展示真机测试视频与架构解析，代码随审稿周期逐步释出。",
+        "limitations_and_takeaways": [
+          "启发 1：“像素重建预训练 + 语义潜空间后训练 + 中间层 KV 截断读出”清晰划定了视频大模型向高频实用机器人控制器演化的高性价比路径。",
+          "局限性：丢弃深层像素解码器后无法在部署时直接渲染可视化未来想象帧用于人类直觉监控。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.24777/fig_1.jpg",
+              "caption": "SLAP 单次前向推理架构：视频分支仅以前 15 层 DiT 执行 1 次前向传播预测未来语义潜表征并缓存 KV；动作分支随后仅基于该 15 层缓存以 10 步去噪生成动作，彻底消除多步视频迭代去噪开销。",
+              "alt": "SLAP 视频分支单次语义前向与缓存引导动作去噪架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.24777/fig_2.jpg",
+              "caption": "视觉监督目标与读出层数消融：(a) DINO（97.3%/80.8%）、SigLIP（96.7%/79.9%）与 V-JEPA（96.9%/81.8%）等语义潜表征在 LIBERO-Plus 域外泛化上显著优于像素级 Video FM（74.3%）；(b) 从第 15 中间层截断读出（97.3%/80.8%）在精度与速度上均优于全层（30 层 75.8%）。",
+              "alt": "SLAP 视觉监督表征空间与 DiT 读出层深度消融结果表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.21677",
+      "slug": "actalign-action-aware-vla-alignment",
+      "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+      "short_title": "ActAlign：面向强泛化 VLA 的动作感知表征对齐框架",
+      "published": "2026-12-14",
+      "authors": "Yiyuan Yang, Guodong Long, Xiangpeng Yang, Dikai Liu, Qinghua Lu, Jing Jiang",
+      "institutions": [
+        "悉尼科技大学 (UTS)",
+        "澳大利亚联邦科学与工业研究组织 (CSIRO)"
+      ],
+      "tags": [
+        "VLA/WAM/JEPA",
+        "机械臂操作"
+      ],
+      "endorsement": "UTS + CSIRO 联合开源，UR 真机跨相机视角移位成功率 90% vs QwenGR00T 50%",
+      "experiment_badge": "LIBERO-Plus 78.4% (+4.3%) | RoboTwin 2.0 Random 91.6% | UR 跨视角真机 9/10 (90%)",
+      "tldr": "针对互联网预训练 VLM 主干偏向静态物体语义而模糊细粒度动作动力学表征的问题，提出无需任何额外数据或人工标注的动作感知表征对齐框架 ActAlign：利用连续动作轨迹作为稠密监督，通过与扩散动作头共享的动作解码器把 VLM 视觉-语言隐层显式对齐到动作空间。LIBERO-Plus 域外均值达 78.4%（+4.3%），RoboTwin 2.0 Random 达 91.6%，在 6-DoF UR 真机未见相机视角测试中取得 9/10（90%）超越 π0.5（80%）与 QwenGR00T（50%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.21677",
+        "project": "https://lydia-yang.github.io/ActAlign/",
+        "code": "https://github.com/Lydia-yang/ActAlign"
+      },
+      "deep_read": {
+        "motivation": "现有 VLA 模型直接继承互联网图文预训练 VLM 的特征分布，这些特征擅长识别物体类别与静态语义，却对机器人初始位姿变化与相机外参视角偏移下的动作几何映射极为脆弱。",
+        "method": [
+          "零额外数据动作表征对齐：直接复用已有机器人示教中的连续动作轨迹作为稠密监督信号，显式约束 VLM 内部视觉-语言表征的动作可解码性。",
+          "共享动作解码器统一空间（Shared Action Decoder）：让表征对齐分支与下游扩散策略动作头共享同一个动作解码器，迫使视觉语义特征与连续控制流形在统一潜空间内对齐，有效消除多视角下的方向漂移。"
+        ],
+        "experiments": [
+          "LIBERO-Plus 扰动评测（涵盖布局、视角、光照与噪声）：域外平均成功率达到 78.4%，较未对齐基线 QwenGR00T（74.1%）提升 +4.3 pp，视角与噪声抗干扰优势尤为显著。",
+          "RoboTwin 2.0 随机化基准：在 Random 域随机化设置下取得 91.6% 成功率，领先 VLAct-GR00T 基线（87.4%）+4.2 pp。",
+          "6-DoF UR 真机跨视角抓取放置：面对训练期从未见过的相机视角偏移，ActAlign 达成 9/10（90%）成功率，全面优于 π0.5 的 8/10（80%）与同骨干未对齐模型 QwenGR00T 的 5/10（50%）。"
+        ],
+        "reproducibility": "已同步公开项目主页（lydia-yang.github.io/ActAlign/）与 GitHub 官方代码仓库（github.com/Lydia-yang/ActAlign），无需额外标注即可插入现有扩散头 VLA 训练。",
+        "limitations_and_takeaways": [
+          "启发 1：只需在训练损失中加入共享动作解码器的重建对齐约束，就能在不增加任何数据采集成本的情况下大幅修复 VLM 在跨视角下的控制漂移。",
+          "局限性：对齐过程高度依赖现有动作头对应的机器人本体空间，跨不同自由度机械臂构型的通用对齐仍需进一步探索。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.21677/fig_1.jpg",
+              "caption": "ActAlign 训练与推理流水线：训练时将 VLM 输出的动作块 CLS 表征投影至动作感知潜空间，并通过与扩散动作头共享的动作解码器 f_φ' 重构真实动作（L_align）以对齐表征；推理阶段仅保留主干与流匹配动作预测分支，零额外延迟开销。",
+              "alt": "ActAlign 共享动作解码器表征对齐与零开销推理架构图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.21677/fig_2.jpg",
+              "caption": "LIBERO-Plus 7 大扰动维度域外泛化对比表：基于标准 LIBERO 训练后直接评测，ActAlign 平均成功率达 78.4%，领先同骨干未对齐基线 QwenGR00T（74.1%）+4.3 个百分点，并在机械臂构型、指令、光照、噪声与布局五项维度上刷新最优。",
+              "alt": "ActAlign 与主流 VLA 模型在 LIBERO-Plus 七类扰动下的泛化对比表"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2612.20185",
+      "slug": "said-intent-driven-shared-autonomy-dexterous",
+      "title": "Intent-Driven Shared Autonomy Enables In-Hand Manipulation in Dexterous Teleoperation",
+      "short_title": "SAID：基于操作意图解码的灵巧手共享自主在手遥操作框架",
+      "published": "2026-12-12",
+      "authors": "Han Yang, Ziling Chen, Matteo Grimaldi, Tong Jian, Gregory R. Freeburn, Chuang Gan, Tao Yu, Saleh Nabi",
+      "institutions": [
+        "麻省大学阿默斯特分校 (UMass Amherst)",
+        "Analog Devices",
+        "Dexterous AI Group"
+      ],
+      "tags": [
+        "灵巧手",
+        "具身智能"
+      ],
+      "endorsement": "UMass Amherst（Chuang Gan 参与）+ Analog 联合研究，13 项真机未见物体任务 88/130 vs 6/130",
+      "experiment_badge": "13 项真机未见物体在手操作 88/130 (67.7%) vs 直接运动学遥操作 6/130 (4.6%)",
+      "tldr": "针对缺少力反馈且人手-机械手构型异构导致传统运动学遥操作极难完成在手旋转/滑动的瓶颈，提出即插即用共享自主框架 SAID：人类操作员仅通过手势表达高层旋转/平移/保持等“操作意图”及方向速度，由基于数百个程序化物体强化学习并蒸馏至点云学生策略的通用灵巧控制器自主协同多指完成精细接触调控。在 13 项固定与机械臂搭载真机未见物体任务中达成 88/130（67.7%）成功率，碾压传统运动学遥操作的 6/130（4.6%）。",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.20185",
+        "project": "https://hanyangclarence.github.io/said/"
+      },
+      "deep_read": {
+        "motivation": "在手重定位、翻转与滑动是采集灵巧手高质量真实示教的关键难题；然而缺乏力觉反馈加上人手与多指机器手关节运动学错位，使得直接关节映射遥操作在复杂在手操作上成功率往往不足 5%。",
+        "method": [
+          "意图解码器（Intent Decoder）：实时解析人类操作员的裸手姿态与运动，将其映射为预定义“操作词表”中的高层语义指令（绕指定轴旋转、平移或稳定持握及其方向/速度）。",
+          "点云通用灵巧控制器（General RL Controller）：先在仿真中面向数百个程序化生成物体通过强化学习训练全知手指协调策略，再蒸馏为仅需真实点云输入的学生策略，响应解码意图完成多指步态协调。",
+          "即插即用无缝切换：操作员可在需要精细在手调整时一键激活共享自主辅助，完成后即刻切回常规直接控制，兼顾采集自由度与局部稳定性。"
+        ],
+        "experiments": [
+          "13 项真机高难度在手操作评测（覆盖桌面固定灵巧手与机械臂末端搭载两种构型，包含方块翻转、锤子旋转与平移等未见物体）：SAID 总计完成 88/130 次试验（67.7% 成功率）。",
+          "对比基线碾压优势：同批操作员使用传统直接运动学映射遥操作仅完成 6/130 次试验（4.6%），SAID 将复杂在手遥操作可用性提升近 15 倍。"
+        ],
+        "reproducibility": "已上线项目主页（hanyangclarence.github.io/said/）展示全套 13 项真机任务演示视频与系统工作流，工程管线清晰易复现。",
+        "limitations_and_takeaways": [
+          "启发 1：高质量灵巧操作真机数据采集不该强求“1:1 手指关节复刻”，通过高层意图词表 + 仿真 RL 底层手指协同的共享自主，能瞬间解锁人类操作员采集精细在手示教的能力。",
+          "局限性：目前受限于预定义刚体平移/旋转意图词表，面对非刚性捏合或工具扳机扣动等异形动作仍需切换回直接控制。"
+        ],
+        "figures": {
+          "method": [
+            {
+              "src": "assets/figures/2612.20185/fig_1.jpg",
+              "caption": "SAID 三段式流水线：(a) 采集操作员跟随指令示范的手部动捕数据训练意图解码器；(b) 在并行仿真中基于特权状态训练“任意抓取到任意抓取”PPO 教师策略并用 DAgger 蒸馏为点云学生策略；(c) 部署时融合腕部点云、手部运动学目标与意图速度指令实时驱动真实灵巧手。",
+              "alt": "SAID 意图解码器训练、教师-学生策略蒸馏与真机部署流水线图"
+            }
+          ],
+          "experiments": [
+            {
+              "src": "assets/figures/2612.20185/fig_2.jpg",
+              "caption": "13 项真机高难度在手操作任务逐项对比（每项 10 次试验）：机械臂搭载手构型（苹果 360° 旋转、锤子/螺丝刀在手重定位使用）SAID 达 20/30 vs 直接运动学 5/30；固定手正立/掌心朝下构型 SAID 达 68/100 vs 直接运动学 1/100，全部任务一致碾压基线。",
+              "alt": "SAID 与直接运动学遥操作在 13 项真机未见物体任务上的成功率对比表"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

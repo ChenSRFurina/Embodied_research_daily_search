@@ -1,5 +1,6 @@
 {
   "days": [
+    "2026-12-31",
     "2026-12-30",
     "2026-12-29",
     "2026-12-28",
@@ -8,6 +9,54 @@
     "2026-12-25"
   ],
   "papers": [
+    {
+      "id": "2612.47051",
+      "slug": "softskill-soft-hand-online-dexterous-learning",
+      "title": "Unlocking reliable dexterous manipulation from real-world online learning through a soft hand",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.46910",
+      "slug": "robox-scaffolding-end-to-end-robot-agents",
+      "title": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.41181",
+      "slug": "when-should-robot-use-agents-forget",
+      "title": "When Should Robot-Use Agents Forget?",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.38679",
+      "slug": "agent-guided-rl-robot-policy-improvement",
+      "title": "Agent-Guided Reinforcement Learning for Robot Policy Improvement",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.35193",
+      "slug": "dr-jepa-dead-reckoning-world-models",
+      "title": "DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.24777",
+      "slug": "slap-predicting-semantic-latents-wam",
+      "title": "Predicting Semantic Latents for Robust and Efficient World-Action Models",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.21677",
+      "slug": "actalign-action-aware-vla-alignment",
+      "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "2612.20185",
+      "slug": "said-intent-driven-shared-autonomy-dexterous",
+      "title": "Intent-Driven Shared Autonomy Enables In-Hand Manipulation in Dexterous Teleoperation",
+      "date": "2026-12-31"
+    },
     {
       "id": "2612.45387",
       "slug": "look-ahead-together-shared-predictive-brain",
